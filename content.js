@@ -154,7 +154,7 @@ const SITE = {
   team: [
     { wide: true, photo: 'pic_git.jpeg', name: 'Abdul Aziz Mandal', role: 'Me',
       desc: 'PhD student working on Computational (Bio)physical Chemistry.',
-      link: 'https://azizsimx.github.io/', linkLabel: 'Visit Me →' },
+      link: 'https://github.com/AzizSimX', linkLabel: 'Visit Me →' },
     { photo: 'pic_Ranjit-Sir_git.jpg.webp', name: 'Prof. Ranjit Biswas', role: 'Principal Investigator',
       desc: 'Professor at S. N. Bose National Centre for Basic Sciences. Research interests span ultrafast spectroscopy, ionic liquids, and biophysical chemistry of complex systems.',
       link: 'https://pccplab.yolasite.com', linkLabel: 'Lab Website →' },
