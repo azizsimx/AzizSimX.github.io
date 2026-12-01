@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<!-- My Website — page structure. Edit your content in content.js -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" id="themeColorMeta" content="#070b14" />
+<!-- Theme: dark is the default; a saved choice (from the toggle) is applied before the page paints -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+      if (saved === 'light') document.getElementById('themeColorMeta').setAttribute('content', '#f5f7fb');
+    } catch (e) {}
+  })();
+</script>
+<!-- ===== Search engines & link previews ===== -->
+<title>Abdul Aziz Mandal (AzizSimX) — Computational Biophysical Chemistry · SNBNCBS</title>
+<meta name="description" content="Abdul Aziz Mandal (AzizSimX) — PhD research scholar at S. N. Bose National Centre for Basic Sciences, Kolkata. Molecular dynamics simulations of amyloid aggregation and its inhibition by small molecules, enhanced sampling and machine learning." />
+<meta name="author" content="Abdul Aziz Mandal" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://azizsimx.github.io/" />
+
+<!-- Replace PASTE_CODE_HERE with the code Google Search Console gives you (Search Console → HTML tag) -->
+<meta name="google-site-verification" content="PASTE_CODE_HERE" />
+
+<!-- How the link looks when shared on WhatsApp, LinkedIn, X, etc. -->
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Abdul Aziz Mandal (AzizSimX) — Computational Biophysical Chemistry" />
+<meta property="og:description" content="Molecular dynamics of amyloid aggregation and its inhibition · SNBNCBS, Kolkata" />
+<meta property="og:url" content="https://azizsimx.github.io/" />
+<meta property="og:image" content="https://azizsimx.github.io/pic_git.jpeg" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@abdulazizmandal" />
+
+<!-- Tells Google who you are and links all your profiles together -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Abdul Aziz Mandal",
+  "alternateName": "AzizSimX",
+  "url": "https://azizsimx.github.io/",
+  "image": "https://azizsimx.github.io/pic_git.jpeg",
+  "jobTitle": "PhD Research Scholar, Computational (Bio)Physical Chemistry",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "S. N. Bose National Centre for Basic Sciences",
+    "url": "https://www.bose.res.in"
+  },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Calcutta" },
+  "knowsAbout": ["Molecular Dynamics", "Amyloid Aggregation", "Enhanced Sampling",
+                 "Free Energy Methods", "Machine Learning", "Biophysical Chemistry"],
+  "sameAs": [
+    "https://github.com/AzizSimX",
+    "https://orcid.org/0009-0007-1778-5261",
+    "https://scholar.google.com/citations?user=kKbvQUEAAAAJ",
+    "https://www.researchgate.net/profile/Abdul-Mandal",
+    "https://www.linkedin.com/in/abdul-aziz-mandal-804a48206",
+    "https://x.com/abdulazizmandal"
+  ]
+}
+</script>
+<!-- ===== end SEO ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- 3Dmol.js is loaded on demand by the 3D viewer script at the end of the page (with a fallback host) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://files.rcsb.org" crossorigin />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= SECTION: NAVIGATION ================= -->
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">AzizSimX</span>
+  <ul class="nav-links" id="desktopNav">
+    <li><button onclick="showPage('home')" data-page="home">Home</button></li>
+    <li><button onclick="showPage('about')" data-page="about">About</button></li>
+    <li><button onclick="showPage('research')" data-page="research">Research</button></li>
+    <li><button onclick="showPage('publications')" data-page="publications">Publications</button></li>
+    <li><button onclick="showPage('team')" data-page="team">Team</button></li>
+    <li><button onclick="showPage('positions')" data-page="positions">Software &amp; Tutorials</button></li>
+    <li><button onclick="showPage('collaborators')" data-page="collaborators">Collaborators</button></li>
+    <li><button onclick="showPage('contact')" data-page="contact">Contact</button></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="showPage('home');toggleMobile()" data-mob="home">Home</button>
+  <button onclick="showPage('about');toggleMobile()" data-mob="about">About</button>
+  <button onclick="showPage('research');toggleMobile()" data-mob="research">Research</button>
+  <button onclick="showPage('publications');toggleMobile()" data-mob="publications">Publications</button>
+  <button onclick="showPage('team');toggleMobile()" data-mob="team">Team</button>
+  <button onclick="showPage('positions');toggleMobile()" data-mob="positions">Software &amp; Tutorials</button>
+  <button onclick="showPage('collaborators');toggleMobile()" data-mob="collaborators">Collaborators</button>
+  <button onclick="showPage('contact');toggleMobile()" data-mob="contact">Contact</button>
+</div>
+
+<!-- ================= SECTION: HOME ================= -->
+<div class="page active" id="page-home">
+  <div class="home-canvas"></div>
+  <div class="home-grid"></div>
+
+  <div class="molecule" style="left:8%; width:4px; height:4px; animation-duration:16s; animation-delay:0s;"></div>
+  <div class="molecule" style="left:22%; width:6px; height:6px; animation-duration:20s; animation-delay:3s;"></div>
+  <div class="molecule" style="left:40%; width:3px; height:3px; animation-duration:13s; animation-delay:7s;"></div>
+  <div class="molecule" style="left:58%; width:8px; height:8px; animation-duration:18s; animation-delay:1s; opacity:0.12;"></div>
+  <div class="molecule" style="left:74%; width:5px; height:5px; animation-duration:22s; animation-delay:5s;"></div>
+  <div class="molecule" style="left:88%; width:4px; height:4px; animation-duration:14s; animation-delay:9s;"></div>
+
+  <div class="home-content">
+    <div>
+      <p class="eyebrow">Computational (Bio)physical Chemistry · SNBNCBS · Est. 2023</p>
+      <h1 class="home-title">Decode Life<br>at the<br>Molecular Level</h1>
+      <p class="home-name">Abdul Aziz Mandal — Research Scholar</p>
+      <p class="home-desc">
+        Working at the intersection of Computational (Bio)physical Chemistry, Biophysics, and Machine Learning (ML)
+        to unravel Molecular Aggregation pathways and Interactions of complex biological systems at
+        S. N. Bose National Centre for Basic Sciences, Kolkata.
+      </p>
+
+      <!-- ===== Molecule → Model animation ===== -->
+      <!-- its styles are at the end of style.css -->
+      <div class="m2m-card">
+        <div class="m2m-head"><span>From molecules to models</span><span class="m2m-tag">MD → ML</span><b>Live</b></div>
+    <svg class="m2m-svg" viewBox="0 0 600 174" role="img" aria-label="Animation: a molecule's atoms rearrange into a neural network for ML-based inhibitor screening, then fold back into the molecule">
+      <defs>
+        <radialGradient id="m2mGlow"><stop offset="0" class="m2m-glow-a"/><stop offset="1" class="m2m-glow-b"/></radialGradient>
+      </defs>
+      <ellipse cx="286" cy="86" rx="260" ry="95" fill="url(#m2mGlow)"/>
+      <g class="m2m-edges" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.37;0.48;0.82;0.90;1"/><g class="m2m-flow"><animate attributeName="stroke-dashoffset" values="0;-26" dur="1.2s" begin="0s" repeatCount="indefinite"/><line x1="150" y1="109" x2="286" y2="155"/><line x1="150" y1="109" x2="286" y2="17"/><line x1="150" y1="109" x2="286" y2="63"/><line x1="150" y1="109" x2="286" y2="109"/><line x1="150" y1="63" x2="286" y2="155"/><line x1="150" y1="63" x2="286" y2="17"/><line x1="150" y1="63" x2="286" y2="63"/><line x1="150" y1="63" x2="286" y2="109"/><line x1="286" y1="155" x2="422" y2="132"/><line x1="286" y1="155" x2="422" y2="40"/><line x1="286" y1="155" x2="422" y2="86"/><line x1="286" y1="17" x2="422" y2="132"/><line x1="286" y1="17" x2="422" y2="40"/><line x1="286" y1="17" x2="422" y2="86"/><line x1="286" y1="63" x2="422" y2="132"/><line x1="286" y1="63" x2="422" y2="40"/><line x1="286" y1="63" x2="422" y2="86"/><line x1="286" y1="109" x2="422" y2="132"/><line x1="286" y1="109" x2="422" y2="40"/><line x1="286" y1="109" x2="422" y2="86"/></g></g>
+      <g class="m2m-pulses" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.37;0.48;0.82;0.90;1"/><circle r="3.8"><animateMotion dur="2s" begin="-0.00s" repeatCount="indefinite" path="M150,109 L286,155 L422,132"/></circle><circle r="3.8"><animateMotion dur="2s" begin="-0.28s" repeatCount="indefinite" path="M150,63 L286,17 L422,86"/></circle><circle r="3.8"><animateMotion dur="2s" begin="-0.56s" repeatCount="indefinite" path="M150,63 L286,63 L422,86"/></circle><circle r="3.8"><animateMotion dur="2s" begin="-0.84s" repeatCount="indefinite" path="M150,109 L286,155 L422,86"/></circle><circle r="3.8"><animateMotion dur="2s" begin="-1.12s" repeatCount="indefinite" path="M150,109 L286,109 L422,86"/></circle><circle r="3.8"><animateMotion dur="2s" begin="-1.40s" repeatCount="indefinite" path="M150,63 L286,63 L422,86"/></circle><circle r="3.8"><animateMotion dur="2s" begin="-1.68s" repeatCount="indefinite" path="M150,63 L286,63 L422,132"/></circle></g>
+      <g transform="translate(286,86)"><g><animateTransform attributeName="transform" type="scale" dur="12s" begin="0s" repeatCount="indefinite" values="1;1.04;1;1" keyTimes="0;0.17;0.34;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;0 0 1 1"/><g transform="translate(-286,-86)">
+        <g class="m2m-arom"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle cx="256.8" cy="86.0" r="20"/><circle cx="315.8" cy="86.0" r="14"/></g>
+        <g class="m2m-bonds"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><line x1="289.7" y1="105.0" x2="256.8" y2="124.0"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="124.0;124.0;155;155;124.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line><line x1="256.8" y1="124.0" x2="223.9" y2="105.0"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="124.0;124.0;155;155;124.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line><line x1="223.9" y1="105.0" x2="223.9" y2="67.0"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line><line x1="223.9" y1="67.0" x2="256.8" y2="48.0"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="48.0;48.0;17;17;48.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line><line x1="256.8" y1="48.0" x2="289.7" y2="67.0"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="48.0;48.0;17;17;48.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line><line x1="289.7" y1="67.0" x2="289.7" y2="105.0"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line><line x1="289.7" y1="105.0" x2="325.8" y2="116.7"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="116.7;116.7;132;132;116.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line><line x1="325.8" y1="116.7" x2="348.1" y2="86.0"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="116.7;116.7;132;132;116.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="348.1;348.1;422;422;348.1" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="86.0;86.0;86;86;86.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line><line x1="348.1" y1="86.0" x2="325.8" y2="55.3"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="348.1;348.1;422;422;348.1" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="86.0;86.0;86;86;86.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="55.3;55.3;40;40;55.3" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line><line x1="325.8" y1="55.3" x2="289.7" y2="67.0"><animate attributeName="x1" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y1" dur="12s" repeatCount="indefinite" values="55.3;55.3;40;40;55.3" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="x2" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="y2" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></line></g>
+        <g class="m2m-l1" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="289.7" cy="105.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="289.7" cy="105.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-c"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="289.7" cy="105.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="289.7" cy="105.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-l1" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="256.8" cy="124.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="124.0;124.0;155;155;124.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="256.8" cy="124.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="124.0;124.0;155;155;124.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-c"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="256.8" cy="124.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="124.0;124.0;155;155;124.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="256.8" cy="124.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="124.0;124.0;155;155;124.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-l0" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="223.9" cy="105.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="223.9" cy="105.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-c"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="223.9" cy="105.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="223.9" cy="105.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="105.0;105.0;109;109;105.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-l0" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="223.9" cy="67.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="223.9" cy="67.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-c"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="223.9" cy="67.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="223.9" cy="67.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="223.9;223.9;150;150;223.9" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-l1" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="256.8" cy="48.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="48.0;48.0;17;17;48.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="256.8" cy="48.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="48.0;48.0;17;17;48.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-c"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="256.8" cy="48.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="48.0;48.0;17;17;48.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="256.8" cy="48.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="256.8;256.8;286;286;256.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="48.0;48.0;17;17;48.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-l1" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="289.7" cy="67.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="289.7" cy="67.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-c"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="289.7" cy="67.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="289.7" cy="67.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="289.7;289.7;286;286;289.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="67.0;67.0;63;63;67.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-l2" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="325.8" cy="116.7" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="116.7;116.7;132;132;116.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="325.8" cy="116.7" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="116.7;116.7;132;132;116.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-c"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="325.8" cy="116.7" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="116.7;116.7;132;132;116.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="325.8" cy="116.7" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="116.7;116.7;132;132;116.7" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-l2" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="348.1" cy="86.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="348.1;348.1;422;422;348.1" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="86.0;86.0;86;86;86.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="348.1" cy="86.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="348.1;348.1;422;422;348.1" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="86.0;86.0;86;86;86.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-c"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="348.1" cy="86.0" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="348.1;348.1;422;422;348.1" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="86.0;86.0;86;86;86.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="348.1" cy="86.0" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="348.1;348.1;422;422;348.1" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="86.0;86.0;86;86;86.0" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-l2" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="325.8" cy="55.3" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="55.3;55.3;40;40;55.3" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="325.8" cy="55.3" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="55.3;55.3;40;40;55.3" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g><g class="m2m-n"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1;1" keyTimes="0;0.33;0.42;0.88;0.97;1"/><circle class="m2m-ring" cx="325.8" cy="55.3" r="10.5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="55.3;55.3;40;40;55.3" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle><circle class="m2m-core" cx="325.8" cy="55.3" r="5"><animate attributeName="cx" dur="12s" repeatCount="indefinite" values="325.8;325.8;422;422;325.8" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/><animate attributeName="cy" dur="12s" repeatCount="indefinite" values="55.3;55.3;40;40;55.3" keyTimes="0;0.34;0.5;0.84;1" calcMode="spline" keySplines=".55 0 .3 1;.55 0 .3 1;.55 0 .3 1;.55 0 .3 1"/></circle></g>
+      </g></g></g>
+      <g class="m2m-pill m2m-pill-in" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.37;0.48;0.82;0.90;1"/><rect x="84.6" y="50.0" width="47.4" height="26" rx="13"/><text x="108.3" y="68.5" text-anchor="middle">MD</text></g><g class="m2m-pill m2m-pill-in" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.37;0.48;0.82;0.90;1"/><rect x="80.5" y="96.0" width="51.5" height="26" rx="13"/><text x="106.2" y="114.5" text-anchor="middle">CVs</text></g><g class="m2m-pill m2m-pill-out" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.37;0.48;0.82;0.90;1"/><rect x="440.0" y="27.0" width="84.5" height="26" rx="13"/><text x="482.3" y="45.5" text-anchor="middle">Binding</text></g><g class="m2m-pill m2m-pill-out" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.37;0.48;0.82;0.90;1"/><rect x="440.0" y="73.0" width="43.9" height="26" rx="13"/><text x="462.0" y="91.5" text-anchor="middle">ΔG</text></g><g class="m2m-pill m2m-pill-out" opacity="0"><animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.37;0.48;0.82;0.90;1"/><rect x="440.0" y="119.0" width="110.6" height="26" rx="13"/><text x="495.3" y="137.5" text-anchor="middle">Inhibitor ✓</text></g>
+    </svg>
+      </div>
+      <!-- ===== end Molecule → Model ===== -->
+
+      <div class="home-cta">
+        <button class="btn-primary" onclick="showPage('about')">About Me</button>
+        <button class="btn-primary" onclick="showPage('research')">Explore Research</button>
+        <button class="btn-primary" onclick="showPage('publications')">Publications &amp; Preprints</button>
+      </div>
+    </div>
+
+    <div class="home-photo-card">
+      <div class="home-photo-frame"><img src="./pic_git.jpeg" alt="Abdul Aziz Mandal"></div>
+      <div class="home-info-chips">
+        <div class="chip"><div class="chip-dot"></div>PhD Scholar, S. N. Bose National Centre for Basic Sciences</div>
+        <div class="chip"><div class="chip-dot"></div>Kolkata, India</div>
+        <div class="chip"><div class="chip-dot"></div>MD Simulation · ML · Enhanced Sampling</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</div>
+
+<!-- ================= SECTION: ABOUT ================= -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <p class="section-label">About Me</p>
+    <h1 class="page-title">At the <em>Interface</em> of Chemistry,<br>Physics &amp; Biology</h1>
+  </div>
+
+  <div class="page-body">
+    <div class="about-layout">
+      <!-- Sidebar / Photo Card -->
+      <div class="about-photo-wrap">
+        <div class="about-photo-card">
+          <div class="about-photo-frame">
+            <img src="./pic_git.jpeg" alt="Abdul Aziz Mandal">
+          </div>
+        </div>
+        <div class="about-photo-meta">
+          <div class="meta-name">Abdul Aziz Mandal</div>
+          <div class="meta-role">Research Scholar &mdash; PhD</div>
+          <div class="meta-links">
+            <a href="mailto:abdulazizcaluniv@gmail.com" class="meta-link"><span>✉</span> abdulazizcaluniv@gmail.com</a>
+            <a href="mailto:abdulaziz.mandal@bose.res.in" class="meta-link"><span>✉</span> abdulaziz.mandal@bose.res.in</a>
+          </div>
+          <div class="icon-row" id="aboutSocial"><!-- filled from content.js → SITE.social --></div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="about-content">
+        <!-- Intro -->
+        <div class="glass-card about-intro-card">
+          <div class="about-intro-tag"><span class="about-live-dot"></span> Computational (Bio)Physical Chemistry · MD Simulation</div>
+          <h2 class="about-intro-title"> Love to Explore Molecular Processes <span>Through Computation</span></h2>
+          <p class="about-intro-text">
+            I am a <strong>Research Scholar</strong> in Computational (Bio)Physical Chemistry (Molecular Dynamics Simulation) at the
+            <strong>S. N. Bose National Centre for Basic Sciences (SNBNCBS)</strong>, Kolkata.
+            My work lies at the interface of <strong>physical chemistry</strong>, <strong>biophysics</strong>, and <strong>computational science</strong>.
+          </p>
+          <p class="about-intro-text">
+            My research focuses on understanding <strong>molecular aggregation pathways</strong> and molecular interactions in complex biological systems, particularly disease-linked peptide and protein aggregation processes and their modulation by <strong>small organic molecules</strong> and <strong>metal ions</strong>.
+          </p>
+        </div>
+
+        <!-- Research Snapshots -->
+        <div class="about-mini-grid" id="snapshotGrid"><!-- filled from content.js → SITE.snapshots --></div>
+
+        <!-- Research Interests -->
+        <div class="about-subsection">
+          <div class="about-section-head">
+            <div>
+              <div class="about-small-tag">Research Profile</div>
+              <h3 class="about-section-title">Research <em>Interests</em></h3>
+            </div>
+          </div>
+          <div class="research-pill-wrap" id="interestList"><!-- filled from content.js → SITE.interests --></div>
+        </div>
+        <div class="about-divider"></div>
+
+        <!-- Education -->
+        <section class="about-subsection">
+          <div class="about-section-head">
+            <div>
+              <div class="about-small-tag">Education</div>
+              <h3 class="about-section-title">Academic <em>Qualifications</em></h3>
+            </div>
+          </div>
+          <div class="education-list" id="educationList"><!-- filled from content.js → SITE.education --></div>
+        </section>
+        <div class="about-divider"></div>
+
+        <!-- Awards -->
+        <section class="about-subsection">
+          <div class="about-section-head">
+            <div>
+              <div class="about-small-tag">Achievements &amp; Awards</div>
+              <h3 class="about-section-title">Honours &amp; <em>Recognition</em></h3>
+            </div>
+          </div>
+          <div class="award-grid" id="awardList"><!-- filled from content.js → SITE.awards --></div>
+        </section>
+        <div class="about-divider"></div>
+
+        <!-- Conferences -->
+        <section class="about-subsection">
+          <div class="about-section-head">
+            <div>
+              <div class="about-small-tag">Scientific Meetings</div>
+              <h3 class="about-section-title">Conferences &amp; <em>Presentations</em></h3>
+            </div>
+          </div>
+          <div class="conference-list" id="conferenceList"><!-- filled from content.js → SITE.conferences --></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SECTION: RESEARCH ================= -->
+<div class="page" id="page-research">
+  <div class="page-header">
+    <p class="section-label">Research Themes</p>
+    <h1 class="page-title">Core <em>Focus Areas</em></h1>
+    <p class="page-sub">Using Atomistic Molecular Dynamics Simulations, Statistical Mechanics, and emerging Machine-Learning (ML) approaches to understand Biomolecular Aggregation, Molecular Recognition, and Inhibition.</p>
+  </div>
+
+  <div class="page-body">
+    <!-- Viewer -->
+    <div class="glass-card viewer-card">
+      <div class="viewer-copy">
+        <div class="research-small-tag">Interactive Molecular Structure</div>
+        <h3>Lysozyme Protein <span class="viewer-title-gradient">in 3D</span></h3>
+        <p>Interactive cartoon representation of lysozyme (<strong>PDB: 1AKI</strong>) rendered in real time using 3Dmol.js. Molecular visualization tools such as this are useful for inspecting protein structures, simulation trajectories, intermolecular interactions, and aggregation intermediates.</p>
+        <div class="viewer-controls">
+          <span class="viewer-control">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><circle cx="12" cy="12" r="3"/></svg> Drag to rotate
+          </span>
+          <span class="viewer-control">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="20" rx="4"/><path d="M12 6v4"/></svg> Scroll to zoom
+          </span>
+        </div>
+      </div>
+      <div class="viewer-visual">
+        <div class="viewer-label"><span class="viewer-live-dot"></span> LIVE STRUCTURE</div>
+        <div id="viewer-mount"><div class="viewer-loading">loading molecular structure…</div></div>
+      </div>
+    </div>
+
+    <!-- Themes Grid -->
+    <div class="research-section-heading">
+      <div>
+        <div class="research-small-tag">What I Study</div>
+        <h2 class="research-section-title">Research <em>Directions</em></h2>
+      </div>
+      <p>My research interests span molecular aggregation, biomolecular interactions, solvation, enhanced sampling, and computational free-energy methods.</p>
+    </div>
+
+    <div class="research-grid" id="researchGrid"><!-- filled from content.js → SITE.research --></div>
+
+    <!-- Software & Tools -->
+    <section class="research-tools-section">
+      <div class="research-section-heading">
+        <div>
+          <div class="research-small-tag">Computational Toolkit</div>
+          <h2 class="research-section-title">Tools &amp; <em>Software</em></h2>
+        </div>
+        <p>Software and programming environments used for molecular simulation, trajectory analysis, visualization, and scientific computing.</p>
+      </div>
+      <div class="tools-grid" id="toolsGrid"><!-- filled from content.js → SITE.tools --></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= SECTION: PUBLICATIONS ================= -->
+<div class="page" id="page-publications">
+  <div class="page-header">
+    <p class="section-label">Selected Work</p>
+    <h1 class="page-title">Publications &amp; <em>Preprints</em></h1>
+  </div>
+
+  <div class="page-body">
+    <div class="pub-filters" aria-label="Publication filters">
+      <button class="pub-filter-btn active" data-filter="all">All</button>
+      <button class="pub-filter-btn" data-filter="journal">Journal Articles</button>
+      <button class="pub-filter-btn" data-filter="upcoming">Upcoming</button>
+      <button class="pub-filter-btn" data-filter="preprints">Preprints</button>
+      <button class="pub-filter-btn" data-filter="conference">Conference</button>
+    </div>
+
+    <!-- filled from content.js → SITE.publications -->
+    <div id="publicationList"></div>
+
+    <div class="mt-3">
+      <a href="https://scholar.google.com/citations?user=kKbvQUEAAAAJ&hl=en&authuser=2" target="_blank" rel="noopener noreferrer" class="view-paper">View on Google Scholar <span>↗</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SECTION: TEAM ================= -->
+<div class="page" id="page-team">
+  <div class="page-header">
+    <p class="section-label">People</p>
+    <h1 class="page-title">The <em>Team</em></h1>
+  </div>
+  <div class="page-body">
+    <div class="team-grid" id="teamGrid"><!-- filled from content.js → SITE.team --></div>
+  </div>
+</div>
+
+<!-- ================= SECTION: RESOURCES ================= -->
+<div class="page" id="page-positions">
+  <div class="page-header">
+    <p class="section-label">Resources</p>
+    <h1 class="page-title">Software &amp; <em>Tutorials</em></h1>
+  </div>
+  <div class="page-body">
+    
+    <!-- MY CUSTOM APP SECTION -->
+<h2 style="margin-bottom: 1.5rem; margin-top: 1rem;">My Applications</h2>
+<div class="positions-grid" id="appGrid" style="margin-bottom: 3rem;"><!-- filled from content.js → SITE.myApps --></div>
+
+     
+    <!-- EXTERNAL RESOURCES SECTION -->
+    <h2 style="margin-bottom: 1.5rem;">External Software &amp; Tools</h2>
+    <div class="positions-grid" id="resourceGrid"><!-- filled from content.js → SITE.resources --></div>
+  </div>
+</div>
+
+<!-- ================= SECTION: COLLABORATORS ================= -->
+<div class="page" id="page-collaborators">
+  <div class="page-header">
+    <p class="section-label">Network</p>
+    <h1 class="page-title">Collaborators &amp; <em>Partners</em></h1>
+  </div>
+  <div class="page-body">
+    <div class="collab-grid" id="collabGrid"><!-- filled from content.js → SITE.collaborators --></div>
+  </div>
+</div>
+
+   
+<!-- ================= SECTION: CONTACT ================= -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <p class="section-label">Find Me</p>
+    <h1 class="page-title">Get in <em>Touch</em></h1>
+  </div>
+  <div class="page-body">
+    <div class="contact-layout">
+      <!-- Left Column: Boxed Contact Information -->
+      <div class="glass-card contact-box" id="contactInfo"><!-- filled from content.js → SITE.contact --></div>
+
+      <!-- Right Column: Collaboration Box -->
+      <div class="glass-card contact-box">
+        <h3>Interested in Collaborating?</h3>
+        <p>I am open to research collaborations, and discussions on computational biophysical chemistry.</p>
+        <p>For research-related inquiries, please include a brief introduction and a short description of the topic you would like to discuss. I typically respond within 3–5 working days.</p>
+        <a href="mailto:abdulazizcaluniv@gmail.com" class="btn-primary">
+          Send an Email
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GLOBAL FOOTER ================= -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">AzizSimX</span>
+    <span class="footer-copy">© 2026 Abdul Aziz Mandal. SNBNCBS, Kolkata.</span>
+  </div>
+</footer>
+
+<!-- ================= UNIFIED SCRIPTS ================= -->
+<script src="content.js"></script>   <!-- all your editable content -->
+<script src="app.js"></script>       <!-- builds the cards + runs the site -->
+</body>
+</html>
