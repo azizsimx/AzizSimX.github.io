@@ -895,3 +895,119 @@ html[data-theme="light"] .m2m-glow-a{ stop-opacity:.18; }
 @media (max-width:520px){ .m2m-head{ font-size:0.6rem; letter-spacing:0.12em; gap:10px; } .m2m-head>span:first-child{ display:none; } .m2m-svg{ width:116%; margin-left:-8%; } }
 @media (prefers-reduced-motion:reduce){ .m2m-card,.m2m-head b::before{ animation:none; } }
 /* ===== end Molecule → Model ===== */
+/* ==========================================================================
+   Education cards — colourful version
+   Each card gets its own pair of accent colours (--a1 → --a2, as "R,G,B").
+   The completion year is the big gradient number; change colours here only.
+   ========================================================================== */
+#educationList .education-card{ --a1:34,211,238;  --a2:167,139,250; }                        /* 1 · cyan → violet  */
+#educationList .education-card:nth-child(5n+2){ --a1:244,114,182; --a2:167,139,250; }        /* 2 · pink → violet  */
+#educationList .education-card:nth-child(5n+3){ --a1:251,191,36;  --a2:244,114,182; }        /* 3 · amber → pink   */
+#educationList .education-card:nth-child(5n+4){ --a1:96,165,250;  --a2:34,211,238; }         /* 4 · blue → cyan    */
+#educationList .education-card:nth-child(5n+5){ --a1:167,139,250; --a2:96,165,250; }         /* 5 · violet → blue  */
+
+#educationList .education-card{
+  border-color:rgba(var(--a1),0.20);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(var(--a1),0.11), transparent 55%),
+    radial-gradient(90% 120% at 100% 100%, rgba(var(--a2),0.08), transparent 60%),
+    linear-gradient(155deg,rgba(255,255,255,0.035),rgba(255,255,255,0.005)), var(--surface);
+}
+#educationList .education-card::after{ background:rgb(var(--a2)); opacity:0.20; }
+#educationList .education-card:hover{
+  transform:translateX(4px) translateY(-2px); border-color:rgba(var(--a1),0.50);
+  box-shadow:0 20px 44px -16px rgba(var(--a1),0.50), 0 0 0 1px rgba(var(--a2),0.12);
+}
+#educationList .education-card::before{
+  width:3px; height:auto; top:18px; bottom:18px; border-radius:3px; opacity:1;
+  background:linear-gradient(to bottom, rgb(var(--a1)), rgb(var(--a2)));
+  box-shadow:0 0 14px rgba(var(--a1),0.65);
+}
+#educationList .education-info{ position:relative; z-index:1; }
+
+/* year box: gradient border, tinted glass, glowing completion year */
+#educationList .education-date{
+  position:relative; z-index:1; width:88px; min-height:104px; padding:10px 6px; border-radius:18px;
+  border:1.5px solid transparent;
+  background:
+    linear-gradient(150deg, rgba(var(--a1),0.22), rgba(var(--a2),0.12)) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, rgb(var(--a1)), rgb(var(--a2))) border-box;
+  box-shadow:0 12px 28px -14px rgba(var(--a1),0.75), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+#educationList .edu-from{ color:#a3aec2; font-size:12px; font-weight:600; letter-spacing:1px; }
+#educationList .edu-line{ width:2px; height:14px; margin:5px 0; border-radius:2px;
+  background:linear-gradient(to bottom, rgba(var(--a1),0.25), rgb(var(--a1))); }
+#educationList .edu-to{
+  font-size:25px; font-weight:800; line-height:1.05; letter-spacing:0.3px;
+  background:linear-gradient(135deg, rgb(var(--a1)) 10%, rgb(var(--a2)) 90%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 10px rgba(var(--a1),0.40));
+}
+#educationList .education-date:not(.current)::after{
+  content:"Completed"; margin-top:6px; padding:2px 7px; border-radius:999px;
+  font-size:7.5px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase;
+  color:rgb(var(--a1)); background:rgba(var(--a1),0.12); border:1px solid rgba(var(--a1),0.28);
+}
+/* the degree in progress: "Present" + a soft pulsing ring */
+#educationList .education-date.current .edu-to{ font-size:14px; letter-spacing:1.6px; text-transform:uppercase; }
+#educationList .education-date.current{ animation:eduPulse 2.6s ease-in-out infinite; }
+@keyframes eduPulse{
+  0%,100%{ box-shadow:0 12px 28px -14px rgba(var(--a1),0.75), 0 0 0 0 rgba(var(--a1),0.45); }
+  60%    { box-shadow:0 12px 28px -14px rgba(var(--a1),0.75), 0 0 0 9px rgba(var(--a1),0); }
+}
+
+/* text accents follow each card's colours */
+#educationList .education-level{ display:inline-flex; align-items:center; gap:7px; color:rgb(var(--a1)); font-size:9.5px; }
+#educationList .education-level::before{ content:""; width:6px; height:6px; border-radius:50%;
+  background:rgb(var(--a1)); box-shadow:0 0 9px rgb(var(--a1)); }
+#educationList .education-degree{ font-size:20px; }
+#educationList .current-badge{ align-items:center; gap:5px; }
+#educationList .current-badge::before{ content:""; width:5px; height:5px; border-radius:50%; background:#4ade80;
+  box-shadow:0 0 6px #4ade80; animation:m2mBlink 1.4s ease-in-out infinite; }
+#educationList .education-detail-box{
+  background:linear-gradient(135deg, rgba(var(--a1),0.07), rgba(var(--a2),0.04));
+  border-color:rgba(var(--a1),0.16); border-left:2px solid rgba(var(--a1),0.55);
+}
+#educationList .detail-label{ color:rgb(var(--a1)); }
+
+/* light theme: deeper versions of the same colours */
+html[data-theme="light"] #educationList .education-card{ --a1:8,145,178;   --a2:124,58,237; }
+html[data-theme="light"] #educationList .education-card:nth-child(5n+2){ --a1:219,39,119; --a2:124,58,237; }
+html[data-theme="light"] #educationList .education-card:nth-child(5n+3){ --a1:217,119,6;  --a2:219,39,119; }
+html[data-theme="light"] #educationList .education-card:nth-child(5n+4){ --a1:37,99,235;  --a2:8,145,178; }
+html[data-theme="light"] #educationList .education-card:nth-child(5n+5){ --a1:124,58,237; --a2:37,99,235; }
+html[data-theme="light"] #educationList .education-card{
+  border-color:rgba(var(--a1),0.18);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(var(--a1),0.07), transparent 55%),
+    radial-gradient(90% 120% at 100% 100%, rgba(var(--a2),0.05), transparent 60%), #ffffff;
+}
+html[data-theme="light"] #educationList .education-card::after{ opacity:0.10; }
+html[data-theme="light"] #educationList .education-card:hover{ box-shadow:0 20px 40px -18px rgba(var(--a1),0.45), 0 0 0 1px rgba(var(--a2),0.10); }
+html[data-theme="light"] #educationList .education-date{
+  background:
+    linear-gradient(150deg, rgba(var(--a1),0.10), rgba(var(--a2),0.06)) padding-box,
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, rgb(var(--a1)), rgb(var(--a2))) border-box;
+  box-shadow:0 12px 24px -16px rgba(var(--a1),0.60);
+}
+html[data-theme="light"] #educationList .edu-from{ color:#64748b; }
+html[data-theme="light"] #educationList .edu-to{ filter:none; }
+html[data-theme="light"] #educationList .education-detail-box{
+  background:linear-gradient(135deg, rgba(var(--a1),0.05), rgba(var(--a2),0.03)); border-color:rgba(var(--a1),0.14);
+  border-left-color:rgba(var(--a1),0.55);
+}
+
+/* phones: the year box becomes one row  "2020 — 2022  COMPLETED" */
+@media (max-width:760px){
+  #educationList .education-date{ width:100%; min-height:auto; flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; padding:10px 14px; }
+  #educationList .edu-line{ width:18px; height:2px; margin:0;
+    background:linear-gradient(90deg, rgba(var(--a1),0.25), rgb(var(--a1))); }
+  #educationList .edu-to{ font-size:22px; }
+  #educationList .education-date:not(.current)::after{ margin:0 0 0 auto; }
+}
+@media (prefers-reduced-motion:reduce){
+  #educationList .education-date.current, #educationList .current-badge::before{ animation:none; }
+}
+/* ===== end Education cards ===== */
