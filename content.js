@@ -167,6 +167,10 @@ const SITE = {
 
   /* =================== SOFTWARE & TUTORIALS PAGE =================== */
   myApps: [
+
+    { name: 'MD Protocol Wizard', subtitle: 'Simulation Set-up for GROMACS & AMBER',
+      desc: 'Protein, protein–ligand and aggregation + inhibitor systems — matching ligand parameters to your force field, estimating wall time and trajectory size, and copying the whole pipeline as one bash script.',
+      url: 'MD Protocol Wizard.html', button: 'Open MD Wizard' },
     { name: 'VAMD', subtitle: 'Visual Analysis of Molecular Dynamics',
       desc: 'A lightweight, independent, browser-based molecular structure &amp; trajectory viewer.',
       url: 'vamd.html', button: 'Open VAMD' },
