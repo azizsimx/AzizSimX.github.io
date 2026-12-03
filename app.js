@@ -245,7 +245,10 @@ const PAGES = ['home','about','research','publications','team','positions','coll
 let mobileOpen = false;
 
 // Page Navigation Logic
-function showPage(id) {
+// mode: 'push' (a click — default) adds a history step so the browser's Back button returns to the
+// previous section; 'replace' is used on first load; 'history' is used when Back/Forward is pressed.
+function showPage(id, mode) {
+  if (!PAGES.includes(id)) id = 'home';
   PAGES.forEach(p => {
     const el = document.getElementById('page-' + p);
     if (el) el.classList.remove('active');
@@ -257,7 +260,8 @@ function showPage(id) {
   }
   document.querySelectorAll('[data-page]').forEach(btn => btn.classList.toggle('active', btn.dataset.page === id));
   document.querySelectorAll('[data-mob]').forEach(btn => btn.classList.toggle('active', btn.dataset.mob === id));
-  history.replaceState(null, '', '#' + id);
+  if (mode === 'replace') history.replaceState(null, '', '#' + id);
+  else if (mode !== 'history' && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
   if (id === 'research') {
     if (viewerState === 'error') viewerState = 'idle'; // retry automatically on each visit
     initViewer();
@@ -549,7 +553,13 @@ function applyViewerTheme() {
 function setupPublicationFilters() {
   const filterButtons = document.querySelectorAll(".pub-filter-btn");
   const publications = document.querySelectorAll(".publication-card");
-  
+
+  // Hide a filter button while it has nothing to show (it appears by itself once you add an item of that category)
+  filterButtons.forEach(btn => {
+    const f = btn.getAttribute("data-filter");
+    if (f !== "all" && !document.querySelector('.publication-card[data-category="' + f + '"]')) btn.style.display = "none";
+  });
+
   filterButtons.forEach(button => {
     button.addEventListener("click", function () {
       filterButtons.forEach(btn => btn.classList.remove("active"));
@@ -573,17 +583,33 @@ window.addEventListener('DOMContentLoaded', () => {
   splitHeroTitle();
   splitPageTitles();
   const hash = window.location.hash.replace('#', '');
-  showPage(PAGES.includes(hash) ? hash : 'home');
+  showPage(PAGES.includes(hash) ? hash : 'home', 'replace');
   layoutHeroChars();
   setupPublicationFilters();
   updateThemeButton();
 });
 
-// Warm up the 3D viewer in the background once the page has loaded, so Research opens instantly
+// Browser Back / Forward buttons move between the sections of the site
+window.addEventListener('popstate', () => {
+  showPage(window.location.hash.replace('#', ''), 'history');
+});
+
+// The 3D viewer library (~0.5 MB) and the protein file are only fetched when they are likely to be needed:
+// as soon as a visitor points at / taps a "Research" button, and — on large screens with a normal
+// connection — quietly in the background a few seconds after the page has loaded. Phones never
+// download it unless the Research page is opened.
+document.querySelectorAll('[data-page="research"], [data-mob="research"], button[onclick*="\'research\'"]').forEach(btn => {
+  ['pointerenter', 'touchstart', 'focus'].forEach(ev => btn.addEventListener(ev, () => initViewer(), { once: true, passive: true }));
+});
 window.addEventListener('load', () => {
+  const conn = navigator.connection || {};
+  const bigScreen = window.matchMedia && window.matchMedia('(min-width: 1000px) and (pointer: fine)').matches;
+  if (!bigScreen || conn.saveData || /2g/.test(conn.effectiveType || '')) return;
   const warm = () => initViewer();
-  if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 });
-  else setTimeout(warm, 2000);
+  setTimeout(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 6000 });
+    else warm();
+  }, 4000);
 });
 
 document.addEventListener('click', (e) => {

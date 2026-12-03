@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://azizsimx.github.io/</loc><lastmod>2026-12-01</lastmod><priority>1.0</priority></url>
+  <url><loc>https://azizsimx.github.io/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
+  <url><loc>https://azizsimx.github.io/CV_AAM.pdf</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azizsimx.github.io/MD%20Protocol%20Wizard.html</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azizsimx.github.io/vamd.html</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azizsimx.github.io/Scientific%20Unit%20Converter.html</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azizsimx.github.io/VIBGYOR.html</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azizsimx.github.io/Palette_Lab.html</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://azizsimx.github.io/AAM_FPC2026.pdf</loc><lastmod>2026-12-01</lastmod><priority>0.5</priority></url>
   <url><loc>https://azizsimx.github.io/AAM_A0_Bengali_TRP_Poster.pdf</loc><lastmod>2026-12-01</lastmod><priority>0.5</priority></url>
 </urlset>

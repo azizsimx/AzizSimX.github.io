@@ -110,6 +110,12 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.spectrum button:hover{transform:none}}
 .foot{margin-top:28px;color:var(--ink2);font-size:12.5px;max-width:90ch}
 </style>
+<meta name="description" content="VIBGYOR Color Studio — colour library for manuscript figures with contrast grades, colour-blind previews and export to matplotlib, VMD, PyMOL and ChimeraX. By Abdul Aziz Mandal (AzizSimX)." />
+<meta name="author" content="Abdul Aziz Mandal" />
+<link rel="canonical" href="https://azizsimx.github.io/VIBGYOR.html" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
 <body>
 <div class="wrap">
@@ -423,5 +429,16 @@ function renderAll(){renderLibrary();renderEditor();renderPal()}
 const first=lib.find(c=>c.h==="#1D4E89")||lib[0];sel=first?first.id:null;if(first)draft={h:first.h,n:first.n};
 renderAll();
 </script>
+
+<!-- Link back to the main website (AzizSimX) -->
+<a href="./" class="aam-home" title="Back to azizsimx.github.io" aria-label="Back to AzizSimX, the website of Abdul Aziz Mandal">← AzizSimX</a>
+<style>
+.aam-home{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.02em;color:#e2e8f0;text-decoration:none;
+  background:rgba(15,23,42,.84);border:1px solid rgba(148,163,184,.38);box-shadow:0 8px 22px -10px rgba(0,0,0,.6);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:.9;transition:opacity .2s,transform .2s,border-color .2s}
+.aam-home:hover,.aam-home:focus-visible{opacity:1;transform:translateY(-2px);border-color:#22d3ee;color:#fff}
+@media print{.aam-home{display:none}}
+</style>
 </body>
 </html>

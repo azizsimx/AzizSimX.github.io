@@ -18,8 +18,8 @@ const SITE = {
     { icon: 'github',       label: 'GitHub',         url: 'https://github.com/AzizSimX' },
     { icon: 'linkedin',     label: 'LinkedIn',       url: 'https://www.linkedin.com/in/abdul-aziz-mandal-804a48206' },
     { icon: 'x',            label: 'X (Twitter)',    url: 'https://x.com/abdulazizmandal/', contactOnly: true },
-    { icon: 'scholar',      label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=kKbvQUEAAAAJ&hl=en&authuser=2' },
-    { icon: 'researchgate', label: 'ResearchGate',   url: 'https://www.researchgate.net/profile/Abdul-Mandal?ev=hdr_xprf' },
+    { icon: 'scholar',      label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=kKbvQUEAAAAJ&hl=en' },
+    { icon: 'researchgate', label: 'ResearchGate',   url: 'https://www.researchgate.net/profile/Abdul-Mandal' },
     { icon: 'orcid',        label: 'ORCID',          url: 'https://orcid.org/0009-0007-1778-5261' }
   ],
 
@@ -59,23 +59,27 @@ const SITE = {
       institution: 'Tapan High School, Tapan', affiliation: 'Affiliation: WBBSE' }
   ],
 
+  // newest first
   awards: [
-    { year: '2017', type: 'Scholarship',   title: 'INSPIRE Scholarship', desc: 'Awarded for ranking among the top 1% of students in the Higher Secondary Examination, West Bengal.' },
+    { year: '2026', type: 'Award',         title: 'Best Poster Award',   desc: 'Frontier Research in Basic Sciences &amp; Development of Advanced Technologies in India, IEM Gurukul Campus — for work on inhibiting tryptophan self-assembly.' },
     { year: '2023', type: 'Fellowship',    title: 'INSPIRE Fellowship',  desc: 'Awarded Junior Research Fellowship (JRF) for doctoral studies at SNBNCBS, Kolkata.' },
-    { year: '2025', type: 'Certification', title: 'Python Bootcamp',     desc: 'The Complete Python Bootcamp — From Zero to Hero, Udemy course.' }
+    { year: '2017', type: 'Scholarship',   title: 'INSPIRE Scholarship', desc: 'Awarded for ranking among the top 1% of students in the Higher Secondary Examination, West Bengal.' }
+    // A course certificate is not an honour, so it is hidden here. To show it again, remove the // in front of the next line
+    // (and put a comma after the line above):
+    // { year: '2025', type: 'Certification', title: 'Python Bootcamp', desc: 'The Complete Python Bootcamp — From Zero to Hero, Udemy course.' }
   ],
 
-  // award: optional text → gold card + 🏆 badge
+  // award: optional text → gold card + 🏆 badge · newest first
   conferences: [
-    { day: '24', month: 'MAR', year: '2026', type: 'Oral Presentation', event: 'BOSE FEST 2026',
-      title: 'Molecular Dynamics Unravel Tannic Acid-Mediated Inhibition of Tryptophan Amyloid Aggregation: A Comparative Efficacy with Polyols.',
-      location: 'SNBNCBS' },
-    { day: '13', month: 'SEP', year: '2026', type: 'Poster Presentation', award: 'Best Poster Award',
-      event: 'ভারতে মৌলিক বিজ্ঞান গবেষণা ও উন্নত প্রযুক্তির বিকাশ (Frontier Research in Basic Sciences and Development of Advanced Technologies in India)',
-      title: 'ট্রিপটোফ্যান স্ব-সংযোজন প্রতিরোধে বিভিন্ন কার্যকরী গ্রুপের প্রক্রিয়াগত ভূমিকা:অ্যারোম্যাটিক ও নন-অ্যারোম্যাটিক হাইড্রক্সিল-সমৃদ্ধ যৌগের তুলনামূলক অধ্যয়ন (Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds)',
-      location: 'IEM, Gurukul Campus' },
     { day: '30', month: 'OCT', year: '2026', type: 'Poster Presentation', event: 'Frontier of Physical Chemistry, 2026',
       title: 'Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds',
+      location: 'SNBNCBS' },
+    { day: '13', month: 'SEP', year: '2026', type: 'Poster Presentation', award: 'Best Poster Award',
+      event: 'Frontier Research in Basic Sciences &amp; Advanced Technologies in India',
+      title: 'ট্রিপটোফ্যান স্ব-সংযোজন প্রতিরোধে বিভিন্ন কার্যকরী গ্রুপের প্রক্রিয়াগত ভূমিকা:অ্যারোম্যাটিক ও নন-অ্যারোম্যাটিক হাইড্রক্সিল-সমৃদ্ধ যৌগের তুলনামূলক অধ্যয়ন (Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds)',
+      location: 'IEM, Gurukul Campus' },
+    { day: '24', month: 'MAR', year: '2026', type: 'Oral Presentation', event: 'BOSE FEST 2026',
+      title: 'Molecular Dynamics Unravel Tannic Acid-Mediated Inhibition of Tryptophan Amyloid Aggregation: A Comparative Efficacy with Polyols.',
       location: 'SNBNCBS' }
   ],
 
@@ -98,10 +102,12 @@ const SITE = {
       desc: 'Characterising interactions between small organic molecules and aggregation-prone biomolecules through molecular docking, molecular dynamics, structural analysis, and free-energy-based approaches.',
       tags: ['Binding', 'Docking', 'MD Simulation'],
       icon: '<path d="M7 4l4 2.3v4.6L7 13.2 3 10.9V6.3L7 4z"/><path d="M17 10.8l4 2.3v4.6L17 20l-4-2.3v-4.6l4-2.3z"/><path d="M10.5 10.5l3 3"/><circle cx="12" cy="12" r="1.2"/>' },
+    /* Hidden to match the GitHub README — to show it again, delete this line and the "end hidden" line below
     { label: 'Conformational Ensembles', title: 'Intrinsically Disordered', sub: 'Proteins',
       desc: 'Investigating heterogeneous conformational ensembles, intermolecular contacts, and aggregation propensities of intrinsically disordered peptides and protein regions using all-atom simulations.',
       tags: ['IDPs', 'Ensembles', 'Biophysics'],
       icon: '<path d="M3 7 C6 2, 8 12, 11 8 S15 5, 16 10 S18 18, 21 14"/><circle cx="3" cy="7" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="7" r="1.4"/><circle cx="17" cy="13" r="1.4"/><circle cx="21" cy="14" r="1.4"/>' },
+    end hidden */
     { label: 'Statistical Mechanics', title: 'Free Energy', sub: 'Methods',
       desc: 'Learning and applying umbrella sampling, metadynamics, thermodynamic integration, and reweighting approaches to characterise conformational free-energy landscapes and molecular association processes.',
       tags: ['PMF', 'Umbrella Sampling', 'MBAR'],
@@ -134,25 +140,25 @@ const SITE = {
       authors: ['Abdul Aziz Mandal', 'Sudipta Mitra', 'Suman Chakrabarty', 'Ranjit Biswas*'],
       venue: 'The Journal of Physical Chemistry B', details: '130(35) : 8794-8804',
       link: 'https://doi.org/10.1021/acs.jpcb.6c03238', linkLabel: 'View Publication' },
+    { category: 'conference', day: '30', month: 'OCT', year: '2026',
+      badge: 'Poster Presentation',
+      title: 'Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds',
+      authors: ['Abdul Aziz Mandal*', 'Sudipta Mitra', 'Suman Chakrabarty', 'Ranjit Biswas'],
+      venue: 'Frontiers of Physical Chemistry (FPC 2026)', details: 'SNBNCBS',
+      link: 'AAM_FPC2026.pdf', linkLabel: 'View Poster PDF' },
     { category: 'conference', day: '13', month: 'SEP', year: '2026',
       badge: 'Poster Presentation', award: 'Best Poster Award',
       title: 'ট্রিপটোফ্যান স্ব-সংযোজন প্রতিরোধে বিভিন্ন কার্যকরী গ্রুপের প্রক্রিয়াগত ভূমিকা: অ্যারোম্যাটিক ও নন-অ্যারোম্যাটিক হাইড্রক্সিল-সমৃদ্ধ যৌগের তুলনামূলক অধ্যয়ন',
       translation: '(Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds)',
       authors: ['Abdul Aziz Mandal*', 'Sudipta Mitra', 'Suman Chakrabarty', 'Ranjit Biswas'],
       venue: 'Frontier Research in Basic Sciences &amp; Development of Advanced Technologies', details: 'IEM, Gurukul Campus',
-      link: 'AAM_A0_Bengali_TRP_Poster.pdf', linkLabel: 'View Poster PDF' },
-    { category: 'conference', day: '30', month: 'OCT', year: '2026',
-      badge: 'Poster Presentation',
-      title: 'Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds',
-      authors: ['Abdul Aziz Mandal*', 'Sudipta Mitra', 'Suman Chakrabarty', 'Ranjit Biswas'],
-      venue: 'Frontiers of Physical Chemistry (FPC 2026)', details: 'SNBNCBS',
-      link: 'AAM_FPC2026.pdf', linkLabel: 'View Poster PDF' }
+      link: 'AAM_A0_Bengali_TRP_Poster.pdf', linkLabel: 'View Poster PDF' }
   ],
 
   /* =================== TEAM PAGE =================== */
   // wide: true → full-width card (photo left, text right). link is optional.
   team: [
-    { wide: true, photo: 'pic_git.jpeg', name: 'Abdul Aziz Mandal', role: 'Me',
+    { wide: true, photo: 'pic_git.jpeg', name: 'Abdul Aziz Mandal', role: 'PhD Scholar',
       desc: 'PhD student working on Computational (Bio)physical Chemistry.',
       link: 'https://github.com/AzizSimX', linkLabel: 'Visit Me →' },
     { photo: 'pic_Ranjit-Sir_git.jpg.webp', name: 'Prof. Ranjit Biswas', role: 'Principal Investigator',
@@ -168,20 +174,20 @@ const SITE = {
   /* =================== SOFTWARE & TUTORIALS PAGE =================== */
   myApps: [
 
-    { name: 'MD Protocol Wizard', subtitle: 'Simulation Set-up for GROMACS & AMBER',
-      desc: 'Protein, protein–ligand and aggregation + inhibitor systems — matching ligand parameters to your force field, estimating wall time and trajectory size, and copying the whole pipeline as one bash script.',
+    { name: 'MD Protocol Wizard', subtitle: 'Simulation Set-up for GROMACS &amp; AMBER',
+      desc: 'Commands and input files for every stage, from a raw PDB through topology, solvation, minimisation, NVT/NPT equilibration and production to analysis. Change one setting and every command, .mdp and mdin file rewrites itself; copy the whole pipeline as one bash script.',
       url: 'MD Protocol Wizard.html', button: 'Open MD Wizard' },
     { name: 'VAMD', subtitle: 'Visual Analysis of Molecular Dynamics',
-      desc: 'A lightweight, independent, browser-based molecular structure &amp; trajectory viewer.',
+      desc: 'A browser-based structure &amp; trajectory viewer: fetch any PDB ID or load PDB, SDF, MOL2 and XYZ files, view as cartoon, surface or ball-and-stick, play multi-model trajectories, measure distances and export PNGs — no install.',
       url: 'vamd.html', button: 'Open VAMD' },
     { name: 'Scientific Unit Converter', subtitle: 'Unit Conversion for Molecular Dynamics',
-      desc: 'A lightweight, independent, browser-based unit converter.',
+      desc: 'Everyday MD quantities with exact SI definitions and CODATA 2018 constants: k<sub>B</sub>T at any temperature, box volumes, molecules or ions for a target concentration, and ΔG° ⇄ K<sub>d</sub>.',
       url: 'Scientific Unit Converter.html', button: 'Open Unit Converter' },
-    { name: 'VIBGYOR Color Studio', subtitle: 'Advanced Color Palette Generator',
-      desc: 'A lightweight, independent, browser-based tool for exploring, creating, and managing color schemes.',
+    { name: 'VIBGYOR Color Studio', subtitle: 'Colour Library for Manuscript Figures',
+      desc: 'Every colour graded for contrast on white, with colour-blind previews. Build a palette and export it straight to matplotlib, VMD, PyMOL, ChimeraX, CSS or JSON.',
       url: 'VIBGYOR.html', button: 'Open Color Studio' },
-    { name: 'Figure Palette Lab', subtitle: 'Data Visualization Color Design',
-      desc: 'A specialized tool for generating accessible, publication-ready color palettes for scientific figures.',
+    { name: 'Figure Palette Lab', subtitle: 'Colour-blind-safe Palettes for Figures',
+      desc: 'One colour per data series, checked for normal and colour-blind readers, plus viridis / cividis-style colormaps for energy and contact maps. Export the figure as SVG or 600-dpi PNG.',
       url: 'Palette_Lab.html', button: 'Open Palette Lab' }
   ],
 
@@ -206,25 +212,25 @@ const SITE = {
     { tag: 'gmx_MMPBSA', title: 'gmx_MMPBSA Tutorials', desc: "gmx_MMPBSA is a tool based on AMBER's MMPBSA.py, built to perform end-state free energy calculations with GROMACS files.", links: [['Open Resource', 'https://valdes-tresanco-ms.github.io/gmx_MMPBSA/dev/']] },
     { tag: 'Amino Acid Mutation', title: 'PMX Tutorials', desc: 'Generate hybrid structures and topologies for amino acid mutations and perform alchemical free energy calculations using PMX.', links: [['Open Resource', 'https://github.com/deGrootLab/pmx']] },
     { tag: 'Coarse-Grained MD', title: 'MARTINI Tutorials', desc: 'Tutorials and examples for MARTINI coarse-grained simulations.', links: [['Open Tutorial', 'https://cgmartini.nl']] },
-    { tag: 'RCSB Protein Data Bank', title: 'RCSB PDB', desc: 'Single worldwide archive of structural data of biological macromolecules.', links: [['Open Tutorial', 'https://www.rcsb.org/']] },
+    { tag: 'RCSB Protein Data Bank', title: 'RCSB PDB', desc: 'Single worldwide archive of structural data of biological macromolecules.', links: [['Open Website', 'https://www.rcsb.org/']] },
     { tag: 'System Builder', title: 'CHARMM-GUI', desc: 'Web-based platform for preparing simulation-ready biomolecular systems.', links: [['Open Website', 'https://www.charmm-gui.org']] },
     { tag: 'Protein Structure', title: 'AlphaFold Database', desc: 'Predicted protein structures generated using AlphaFold.', links: [['Browse Database', 'https://alphafold.ebi.ac.uk']] },
     { tag: 'Chemistry News', title: 'C&amp;EN', desc: 'Latest news and developments in chemistry and related sciences.', links: [['Read News', 'https://cen.acs.org']] },
     { tag: 'LaTeX', title: 'Tables Generator', desc: 'Create publication-quality LaTeX tables online.', links: [['Open Tool', 'https://www.tablesgenerator.com']] },
     { tag: 'LaTeX', title: 'Special Characters Guide', desc: 'Reference for LaTeX symbols and special character formatting.', links: [['View Guide', 'https://en.wikibooks.org/wiki/LaTeX/Special_Characters']] },
     { tag: 'Nucleic Acids', title: 'Build DNA/RNA Structures', desc: 'Create custom DNA and RNA PDB structures from user-defined sequences.', links: [['NAFlex', 'https://mmb.irbbarcelona.org/NAFlex/']] },
-    { tag: 'Nucleic Acids', title: 'DNA Builder', desc: 'Generate canonical DNA structures for simulations and modeling.', links: [['Open Tool', 'http://www.scfbio-iitd.res.in/software/drugdesign/bdna.jsp']] },
-    { tag: 'Protein Analysis', title: 'MetaDisorder', desc: 'Predict intrinsically disordered regions in proteins.', links: [['Run Prediction', 'http://iimcb.genesilico.pl/metadisorder/']] },
+    { tag: 'Nucleic Acids', title: 'DNA Builder', desc: 'Generate canonical DNA structures for simulations and modeling.', links: [['Open Tool', 'https://scfbio-iitd.res.in/software/drugdesign/bdna.jsp']] },
+    { tag: 'Protein Analysis', title: 'MetaDisorder', desc: 'Predict intrinsically disordered regions in proteins.', links: [['Run Prediction', 'https://iimcb.genesilico.pl/metadisorder/']] },
     { tag: 'Phase Separation', title: 'PSPredictor', desc: 'Predict liquid–liquid phase separation propensity of proteins.', links: [['Run Prediction', 'http://www.pkumdl.cn:8000/PSPredictor/']] },
     { tag: 'Force Fields', title: 'CHARMM FF for GROMACS', desc: 'Official CHARMM force-field distributions compatible with GROMACS.', links: [['Download FF', 'http://mackerell.umaryland.edu/charmm_ff.shtml#gromacs']] },
-    { tag: 'Enhanced Sampling', title: 'PLUMED Documentation', desc: 'Comprehensive documentation for collective variables and enhanced sampling methods.', links: [['Read Docs', 'https://www.plumed.org/doc-v2.8/user-doc/html/index.html']] }
+    { tag: 'Enhanced Sampling', title: 'PLUMED Documentation', desc: 'Comprehensive documentation for collective variables and enhanced sampling methods.', links: [['Read Docs', 'https://www.plumed.org/doc-v2.10/user-doc/html/index.html']] }
   ],
 
   /* =================== COLLABORATORS PAGE =================== */
   // photo and link are optional (without a photo, initials are shown)
   collaborators: [
     { name: 'Anirban Bhunia', inst: 'Bose Institute · India', photo: 'abhunia.jpg',
-      link: 'https://sites.google.com/site/dranirbanbhuniaslab/website-builder?pli=1', linkLabel: 'Lab Website →' }
+      link: 'https://sites.google.com/site/dranirbanbhuniaslab/website-builder', linkLabel: 'Lab Website →' }
   ],
 
   /* =================== CONTACT PAGE =================== */
@@ -233,7 +239,7 @@ const SITE = {
     { icon: 'pin', label: 'Address', value: 'Department of Chemical &amp; Biological Sciences<br>S. N. Bose National Centre for Basic Sciences<br>JD Block, Sector III, Salt Lake<br>Kolkata — 700 106, West Bengal, India' },
     { icon: '✉️', label: 'Email (Personal)',  value: '<a href="mailto:abdulazizcaluniv@gmail.com">abdulazizcaluniv@gmail.com</a>' },
     { icon: '✉️', label: 'Email (Institute)', value: '<a href="mailto:abdulaziz.mandal@bose.res.in">abdulaziz.mandal@bose.res.in</a>' },
-    { icon: '📞', label: 'Phone',       value: '+91-XX-XXXX-XXXX' },
+    // { icon: '📞', label: 'Phone', value: '+91-…' },   ← add your number and remove the // to show it
     { icon: '🔬', label: 'Institution', value: '<a href="https://www.bose.res.in" target="_blank">www.bose.res.in</a>' },
     { icon: '👁️', label: 'Profile Views', style: 'margin-top: 4px;',
       value: '<img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fazizsimx.github.io&label=VISITORS&labelColor=%231e293b&countColor=%232563eb&style=flat" alt="Visitor Count" />' }
