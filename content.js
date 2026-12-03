@@ -36,7 +36,7 @@ const SITE = {
   // current: true → highlighted + CURRENT badge
   // details: optional list of [label, value]; cards without details are shown compact
   education: [
-    { from: '2023', to: 'Present', current: true, level: 'Doctoral Research',
+    { from: 'Present', to: '2023', current: true, level: 'Doctoral Research',
       degree: 'Ph.D. in Computational (Bio)Physical Chemistry',
       institution: 'S. N. Bose National Centre for Basic Sciences, Kolkata',
       affiliation: 'Affiliation: Jadavpur University',
@@ -44,18 +44,18 @@ const SITE = {
         ['Supervisor', 'Prof. Ranjit Biswas'],
         ['Research Focus', 'Molecular Thermodynamics and Kinetics of Some Disease-linked Peptide and Protein Aggregation Processes: Modulation by Small Organic Molecules and Metal Ions.']
       ] },
-    { from: '2020', to: '2022', level: 'Postgraduate', degree: 'M.Sc. in Chemistry',
+    { from: '2022', to: '2020', level: 'Postgraduate', degree: 'M.Sc. in Chemistry',
       institution: 'University of Calcutta, Kolkata', affiliation: 'Campus: Rajabazar Science College',
       details: [
         ['Specialization', 'Physical Chemistry'],
         ['Supervisor', 'Prof. Swapan Chakrabarti'],
         ['Project', 'Quantum Cryptography: An IBMQ Experience']
       ] },
-    { from: '2017', to: '2020', level: 'Undergraduate', degree: 'B.Sc. in Chemistry (Hons.)',
+    { from: '2020', to: '2017', level: 'Undergraduate', degree: 'B.Sc. in Chemistry (Hons.)',
       institution: 'Maulana Azad College, Kolkata', affiliation: 'Affiliation: University of Calcutta' },
-    { from: '2016', to: '2017', level: 'Higher Secondary', degree: 'Higher Secondary Education',
+    { from: '2017', to: '2016', level: 'Higher Secondary', degree: 'Higher Secondary Education',
       institution: 'Tapan High School, Tapan', affiliation: 'Affiliation: WBCHSE' },
-    { from: '2014', to: '2015', level: 'Secondary', degree: 'Secondary Education',
+    { from: '2015', to: '2014', level: 'Secondary', degree: 'Secondary Education',
       institution: 'Tapan High School, Tapan', affiliation: 'Affiliation: WBBSE' }
   ],
 
