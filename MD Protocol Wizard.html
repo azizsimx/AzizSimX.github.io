@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD Protocol Wizard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a bench reference for running MD, precise and calm
+   IDEA a lab run-sheet whose stages form a transit line you ride from PDB file to analysis
+   PICTURE the pipeline route across the blue band, one station per stage, a magenta token on the current step, run figures beneath
+   COLOUR white ground, oxford blue #0b1f4b band and code, magenta #e0115f for the current step and results, pale panel #eef2fa
+   TYPE Red Hat Display 800 + Red Hat Text, JetBrains Mono for commands
+   LAYOUT laptop: band (title+toggles, route, figures), then settings rail beside the step card; phone: title, route (swipe), figures, settings folded, step */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);
+--ink:light-dark(#0d1530,#e7ecf8);
+--mut:light-dark(#4b5675,#a7b2ce);
+--band:light-dark(#0b1f4b,#0c1e4d);
+--panel:light-dark(#eef2fa,#0d1838);
+--line:light-dark(#d3dbec,#25366a);
+--mag:light-dark(#d10f58,#ff4d8d);
+--code:light-dark(#0b1f4b,#040a1c);
+--cink:#e8eefc;--ccom:#93a6da;--ckey:#ffc2d8;--cadd:#ff8fb8}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Red Hat Display',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.2vw,40px)}
+h3{font-size:20px;line-height:1.2}
+a{color:var(--mag)}
+code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+.band{padding-block:clamp(26px,3.6vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--band);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+.hero p{margin:12px 0 0;color:#c9d4f0;max-width:58ch;font-size:17px}
+.ctl{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:#dbe3f7;font:600 15px 'Red Hat Text',sans-serif;cursor:pointer}
+.seg button:hover{background:rgba(255,255,255,.1)}
+.seg button[aria-pressed=true]{background:#fff;color:#0b1f4b}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ff5c97;outline-offset:2px}
+.route{margin-top:clamp(26px,3vw,42px);overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.line{position:relative;min-width:max-content}
+.rail,.fill{position:absolute;top:30px;height:4px;border-radius:2px}
+.rail{background:rgba(255,255,255,.22)}
+.fill{background:#fff;transition:width .45s cubic-bezier(.3,.7,.2,1)}
+.stns{display:flex}
+.stn{position:relative;flex:1 0 98px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 4px;background:none;border:0;color:#c3cfee;font:600 14px 'Red Hat Text',sans-serif;cursor:pointer;text-align:center}
+.dot{position:relative;z-index:1;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--band);border:3px solid rgba(255,255,255,.38);color:#fff}
+.stn.done .dot{border-color:#fff;background:#173576}
+.stn:hover .dot{border-color:#ff8fb8}
+.stn[aria-current=step]{color:#fff}
+.dot svg,.tok svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tok{position:absolute;top:0;left:0;z-index:2;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#e0115f;color:#fff;box-shadow:0 0 0 6px rgba(224,17,95,.28);pointer-events:none;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:14px 28px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
+.fg b{display:block;font:800 clamp(26px,3.2vw,38px)/1.05 'Red Hat Display',sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fg:first-child b{color:#ff6aa1}
+.fg span{display:block;margin-top:4px;color:#c4cfeb;font-size:14px}
+.nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:9;padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto}
+.nav a:first-child{padding-left:0}
+.nav a{flex:none;padding:14px 12px 11px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.nav a:hover{border-color:var(--mag)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.work{display:grid;grid-template-columns:320px minmax(0,1fr);gap:36px;align-items:start}
+.cfg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px 18px}
+.cfg summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font:800 19px 'Red Hat Display',sans-serif}
+.cfg summary::-webkit-details-marker{display:none}
+.cfg summary::after{content:"Hide";font:600 14px 'Red Hat Text',sans-serif;color:var(--mut)}
+.cfg:not([open]) summary::after{content:"Show"}
+@media(min-width:901px){.cfg{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}}
+fieldset{border:0;padding:0;margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
+legend{font:700 15px 'Red Hat Display',sans-serif;padding:0;float:left;width:100%}
+label{display:grid;gap:4px;margin-top:10px;font-size:14px;color:var(--mut);clear:both}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;align-items:end;clear:both}
+.two label{clear:none}
+input,select{width:100%;min-height:44px;padding:0 10px;font:16px 'Red Hat Text',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--mag);outline-offset:1px}
+.note{margin:8px 0 0;font-size:13.5px;color:var(--mut)}
+[hidden]{display:none!important}
+.sh{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end}
+.pn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pn span{color:var(--mut);font-size:14px;white-space:nowrap;margin-right:4px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px 'Red Hat Text',sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--mag)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--mag);border-color:var(--mag);color:#fff}
+.why{margin:14px 0 0;max-width:72ch;font-size:17px}
+.blk{margin-top:22px}
+.bh{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 16px;background:var(--code);color:var(--cink);border-radius:12px 12px 0 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.bh b{font:600 14px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.bh small{color:var(--ccom);font-size:13px;margin-right:auto;white-space:nowrap}
+.cp{min-height:44px;min-width:76px;padding:0 14px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:transparent;color:#fff;font:600 14px 'Red Hat Text',sans-serif;cursor:pointer}
+.cp:hover{background:rgba(255,255,255,.12)}
+pre{margin:0;padding:14px 16px 18px;background:var(--code);color:var(--cink);border-radius:0 0 12px 12px;font:13.5px/1.62 'JetBrains Mono',ui-monospace,monospace;overflow-x:auto;tab-size:4}
+pre .c{color:var(--ccom)}
+pre .k{color:var(--ckey);font-weight:600}
+pre .a{color:var(--cadd);font-weight:600}
+.chk{margin-top:24px;padding:16px 20px;background:var(--panel);border-radius:12px}
+.chk h3{font-size:17px}
+.chk ul{margin:8px 0 0;padding:0;list-style:none}
+.chk li{position:relative;padding:5px 0 5px 28px}
+.chk li::before{content:"";position:absolute;left:2px;top:11px;width:12px;height:7px;border-left:2.5px solid var(--mag);border-bottom:2.5px solid var(--mag);transform:rotate(-45deg)}
+.src{margin:14px 0 0;font-size:14px;color:var(--mut);max-width:80ch}
+.src a{color:var(--mag)}
+.whole{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.whole summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.whole .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
+.sec{border-top:1px solid var(--line)}
+.sec>.wrap>p{max-width:72ch;font-size:17px;margin:12px 0 0}
+.card{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:16px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.card:last-child{border-bottom:0}
+.card p{margin:8px 0 0;color:var(--mut)}
+.card .blk:first-child{margin-top:0}
+.tbl{overflow-x:auto;margin-top:22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:700 14px 'Red Hat Display',sans-serif;border-bottom:2px solid var(--ink)}
+td code{white-space:normal}
+tr.on td{background:var(--panel)}
+tr.on td:first-child{box-shadow:inset 4px 0 0 var(--mag)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 32px;margin-top:22px}
+.rules div{padding:12px 0;border-top:1px solid var(--line)}
+.rules b{display:block;font-family:'Red Hat Display',sans-serif;font-size:17px}
+.rules span{color:var(--mut)}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.find input{max-width:420px}
+.err{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.err code{font-size:14px;color:var(--mag);font-weight:600}
+.err .tg{display:inline-block;margin-top:6px;font-size:13px;color:var(--mut)}
+.err p{margin:0}
+.err p+p{margin-top:6px}
+.refs{columns:3 17em;column-gap:32px;margin:20px 0 0;padding:0;list-style:none}
+.refs li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line)}
+.refs span{display:block;color:var(--mut);font-size:14px}
+footer{background:var(--band);color:#c9d4f0;font-size:14px}
+footer a{color:#fff}
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px 28px;margin-top:26px;align-items:start}
+.calc{padding:16px 20px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.calc h3{font-size:18px}
+.calc>p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr));gap:0 12px}
+.cg label{margin-top:8px;clear:none}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px;margin:16px 0 0;font-size:15px}
+.res dt{color:var(--mut)}
+.res dd{margin:0;font-weight:700;text-align:right;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;font-variant-numeric:tabular-nums}
+.res dd.hi{color:var(--mag)}
+.warn{margin:24px 0 0;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--mag);border-radius:0 12px 12px 0;background:var(--panel)}
+.warn b{font-family:'Red Hat Display',sans-serif}
+.warn p{margin:6px 0 0;font-size:15.5px}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.card,.err{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .stn{flex-basis:84px;font-size:13px}
+ table{font-size:13px}
+ th,td{padding:6px 4px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}
+ .stack td::before{content:attr(data-l);font-weight:700;flex:none;width:7.5em}
+ tr.on td:first-child{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.tok,.fill{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-prep" viewBox="0 0 24 24"><path d="M3 18c3 0 3-12 6-12s3 12 6 12 3-12 6-12"/></symbol>
+ <symbol id="i-lig" viewBox="0 0 24 24"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+ <symbol id="i-top" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17.5" r="2.5"/><path d="M8.5 7h7M7.3 9.2l3.4 6M16.7 9.2l-3.4 6"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+ <symbol id="i-ions" viewBox="0 0 24 24"><circle cx="8" cy="13" r="5"/><circle cx="17.5" cy="7.5" r="3.5"/><path d="M6 13h4M8 11v4M16 7.5h3"/></symbol>
+ <symbol id="i-leap" viewBox="0 0 24 24"><path d="M10 3l7 4v8l-7 4-7-4V7z"/><path d="M3 7l7 4 7-4M10 11v8M20 14v7M16.5 17.5h7"/></symbol>
+ <symbol id="i-em" viewBox="0 0 24 24"><path d="M3 4c3 0 4 14 9 14s6-9 9-9"/><circle cx="12" cy="18" r="1.6"/></symbol>
+ <symbol id="i-nvt" viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0v10.5a4 4 0 1 1-4 0z"/><path d="M12 9v8"/></symbol>
+ <symbol id="i-npt" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.4"/></symbol>
+ <symbol id="i-md" viewBox="0 0 24 24"><path d="M2 12h3l2.5-6 4 12 3-9 2 3H22"/></symbol>
+ <symbol id="i-ana" viewBox="0 0 24 24"><path d="M5 19v-8M11 19V5M17 19v-6M3 20h18"/></symbol>
+</svg>
+
+<header class="hero band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>MD Protocol Wizard</h1>
+    <p>Commands and input files for every stage of a GROMACS or AMBER simulation, from a raw PDB to analysis. Change a setting and every command, .mdp and mdin file below rewrites itself.</p>
+   </div>
+   <div class="ctl">
+    <div class="seg" role="group" aria-label="MD engine" id="engSeg">
+     <button type="button" data-v="gmx">GROMACS</button>
+     <button type="button" data-v="amber">AMBER</button>
+    </div>
+    <div class="seg" role="group" aria-label="System type" id="sysSeg">
+     <button type="button" data-v="prot">Protein</button>
+     <button type="button" data-v="complex">Protein + ligand</button>
+     <button type="button" data-v="agg">Aggregation + inhibitor</button>
+    </div>
+   </div>
+  </div>
+  <div class="route" id="route" aria-label="Workflow stages">
+   <div class="line" id="line">
+    <div class="rail" id="rail"></div><div class="fill" id="fill"></div>
+    <div class="stns" id="stns"></div>
+    <div class="tok" id="tok" aria-hidden="true"><svg><use id="tokuse" href="#i-prep"/></svg></div>
+   </div>
+  </div>
+  <div class="figs" aria-live="polite">
+   <div class="fg"><b id="fSteps">–</b><span id="lSteps">production steps</span></div>
+   <div class="fg"><b id="fFrames">–</b><span id="lFrames">frames saved</span></div>
+   <div class="fg"><b id="fTime">–</b><span id="lTime">wall time</span></div>
+   <div class="fg"><b id="fDisk">–</b><span id="lDisk">trajectory size</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+ <a href="#workflow">Workflow</a><a href="#calc">Calculators</a><a href="#ligand">Ligand parameters</a><a href="#ff">Force fields</a><a href="#es">Enhanced sampling</a><a href="#ml">ML and AI</a><a href="#analysis">Analysis</a><a href="#compare">GROMACS vs AMBER</a><a href="#fix">Troubleshooting</a><a href="#refs">References</a>
+</div></nav>
+
+<main>
+<section class="band" id="workflow">
+ <div class="wrap work">
+  <details class="cfg" id="cfg" open>
+   <summary>Settings</summary>
+   <form id="form" autocomplete="off">
+    <fieldset>
+     <legend>System</legend>
+     <label>Input structure (PDB)<input id="pdb" type="text" spellcheck="false"></label>
+     <div class="two" data-lig="1">
+      <label>Ligand residue<input id="lig" type="text" maxlength="3" spellcheck="false"></label>
+      <label>Net charge<input id="q" type="number" step="1" min="-6" max="6"></label>
+     </div>
+     <div class="two" data-sys="agg">
+      <label>Peptide copies<input id="npep" type="number" min="2" max="200" step="1"></label>
+      <label>Inhibitor copies<input id="nlig" type="number" min="0" max="200" step="1"></label>
+     </div>
+     <label data-sys="agg">Cubic box edge (nm)<input id="boxnm" type="number" min="3" max="30" step="0.5"></label>
+     <p class="note" id="conc" data-sys="agg"></p>
+    </fieldset>
+    <fieldset>
+     <legend>Force field</legend>
+     <label data-eng="gmx">Protein force field<select id="ffg">
+      <option value="charmm36">CHARMM36m (Feb 2026 port, CGenFF 5.0)</option>
+      <option value="amber19sb">AMBER19SB + OPC (port, GROMACS 2026)</option>
+      <option value="amber14sb">AMBER14SB + TIP3P (port, GROMACS 2026)</option>
+      <option value="amber99sbildn">AMBER99SB-ILDN</option>
+      <option value="oplsaa">OPLS-AA/L</option>
+      <option value="gromos54a7">GROMOS 54A7 (united atom)</option>
+     </select></label>
+     <label data-eng="gmx">Water model<select id="water">
+      <option value="tip3p">TIP3P</option><option value="spce">SPC/E</option><option value="spc">SPC</option><option value="tip4p">TIP4P</option><option value="tip4pew">TIP4P-Ew</option><option value="opc">OPC (4-site)</option><option value="opc3">OPC3 (3-site)</option>
+     </select></label>
+     <label data-eng="amber">Protein + water<select id="ffa">
+      <option value="ff19sb">ff19SB + OPC (Amber's recommendation)</option>
+      <option value="ff14sb">ff14SB + TIP3P</option>
+      <option value="ff14sbonlysc">ff14SBonlysc + OPC3 (cheapest 3-site)</option>
+     </select></label>
+     <p class="note" data-eng="gmx" id="ffNote"></p>
+     <p class="note" data-eng="amber">Amber recommends ff19SB with OPC; it costs up to 33% more time than ff14SB/TIP3P.</p>
+    </fieldset>
+    <fieldset>
+     <legend>Box and ions</legend>
+     <label data-eng="gmx" data-sys="prot complex">Box shape<select id="bt">
+      <option value="dodecahedron">Rhombic dodecahedron (fewest waters)</option>
+      <option value="octahedron">Truncated octahedron</option>
+      <option value="cubic">Cubic</option>
+     </select></label>
+     <label data-eng="amber" data-sys="prot complex">Box shape<select id="bta">
+      <option value="oct">Truncated octahedron</option>
+      <option value="box">Rectangular</option>
+     </select></label>
+     <div class="two">
+      <label>Solute–edge gap (nm)<input id="buf" type="number" min="0.8" max="3" step="0.1"></label>
+      <label>Salt (M NaCl)<input id="salt" type="number" min="0" max="1" step="0.01"></label>
+     </div>
+     <label data-eng="amber">Waters tleap added<input id="nwat" type="number" min="0" step="1"></label>
+     <p class="note" data-eng="amber" id="ionNote"></p>
+    </fieldset>
+    <fieldset>
+     <legend>Run</legend>
+     <div class="two">
+      <label>Temperature (K)<input id="T" type="number" min="250" max="400" step="1"></label>
+      <label>Production (ns)<input id="ns" type="number" min="0.1" step="any"></label>
+     </div>
+     <div class="two">
+      <label>NVT / heating (ps)<input id="nvt" type="number" min="10" step="10"></label>
+      <label>NPT (ps)<input id="npt" type="number" min="10" step="10"></label>
+     </div>
+     <div class="two">
+      <label>Time step<select id="dt"><option value="2">2 fs</option><option value="4">4 fs (HMR)</option><option value="1">1 fs</option></select></label>
+      <label>Save every<select id="every"><option value="1">1 ps</option><option value="2">2 ps</option><option value="5">5 ps</option><option value="10">10 ps</option><option value="20">20 ps</option><option value="50">50 ps</option><option value="100">100 ps</option></select></label>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend>Hardware</legend>
+     <label>Run on<select id="hw"><option value="gpu">NVIDIA GPU (CUDA)</option><option value="cpu">CPU only (laptop, Apple silicon, cluster node)</option></select></label>
+     <div class="two">
+      <label>CPU threads<input id="nt" type="number" min="1" max="256" step="1"></label>
+      <label>Speed (ns/day)<input id="perf" type="number" min="0.1" step="any"></label>
+     </div>
+     <label>Atoms in the solvated system<input id="atoms" type="number" min="100" step="100"></label>
+     <p class="note">Speed and atom count only feed the estimates in the blue band; read the real ns/day from the end of your log.</p>
+     <p class="note" data-eng="amber">pmemd (CPU and GPU) comes with Amber, free for non-commercial use under its own licence; sander is in the free AmberTools.</p>
+    </fieldset>
+    <p class="note"><button type="button" class="btn" id="reset">Reset all settings</button></p>
+   </form>
+  </details>
+
+  <div>
+   <div class="sh">
+    <h2 id="sTitle">Prepare the structure</h2>
+    <div class="pn"><span id="sCount"></span><button type="button" class="btn" id="prev">Previous</button><button type="button" class="btn pri" id="next">Next step</button></div>
+   </div>
+   <p class="why" id="sWhy"></p>
+   <div id="sBlocks"></div>
+   <div class="chk"><h3>Check before moving on</h3><ul id="sChk"></ul></div>
+   <p class="src" id="sSrc"></p>
+   <details class="whole">
+    <summary>The whole pipeline as one bash script</summary>
+    <div class="row"><button type="button" class="btn pri" id="cpAll">Copy script</button><span class="note">Files are written with here-documents; manual edits pause the script; optional commands stay commented out.</span></div>
+    <pre id="allPre"></pre>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section class="sec band" id="calc">
+ <div class="wrap">
+  <h2>Calculators: steps, wall time, ladders, windows</h2>
+  <p>Each box starts from your Settings above and recomputes as you type; changing a value here that also exists in Settings updates the whole page. Every formula is written out, so you can check any number by hand.</p>
+  <div class="calcs" id="calcs"></div>
+  <div id="ladBox"></div>
+ </div>
+</section>
+
+<section class="sec band" id="ligand">
+ <div class="wrap">
+  <h2>Ligand parameters: match the protein force field</h2>
+  <p>A ligand must come from the same force-field family as the protein, with charges derived the way that family expects. The highlighted row follows your current force field; the Ligand step in the workflow gives its commands.</p>
+  <div class="tbl"><table class="stack">
+   <thead><tr><th>Protein force field</th><th>Ligand force field</th><th>Charges</th><th>Tools</th><th>Watch for</th></tr></thead>
+   <tbody>
+    <tr data-fam="amber"><td data-l="Protein">AMBER ff19SB, ff14SB, 99SB-ILDN</td><td data-l="Ligand">GAFF2</td><td data-l="Charges">AM1-BCC; RESP (HF/6-31G*) or ABCG2 as alternatives</td><td data-l="Tools"><code>antechamber</code>, <code>parmchk2</code>, <code>tleap</code>; <code>acpype</code> for GROMACS</td><td data-l="Watch for">“ATTN, need revision” lines in the .frcmod</td></tr>
+    <tr data-fam="charmm"><td data-l="Protein">CHARMM36m</td><td data-l="Ligand">CGenFF</td><td data-l="Charges">By analogy (CGenFF program)</td><td data-l="Tools">CGenFF server or program, CHARMM-GUI Ligand Reader, <code>cgenff_charmm2gmx</code></td><td data-l="Watch for">Penalties above 10; CGenFF version of the .str must match the port</td></tr>
+    <tr data-fam="gromos"><td data-l="Protein">GROMOS 54A7</td><td data-l="Ligand">ATB topology</td><td data-l="Charges">QM-derived, united atom</td><td data-l="Tools">Automated Topology Builder</td><td data-l="Watch for">Molecule name and ATB’s own optimised geometry</td></tr>
+    <tr data-fam="opls"><td data-l="Protein">OPLS-AA</td><td data-l="Ligand">OPLS-AA</td><td data-l="Charges">1.14×CM1A-LBCC (neutral) or 1.14×CM1A</td><td data-l="Tools">LigParGen (up to 200 atoms)</td><td data-l="Watch for">Residue named UNK; re-optimised geometry</td></tr>
+   </tbody>
+  </table></div>
+  <div class="rules">
+   <div><b>Start from bond orders</b><span>Use an SDF or MOL2 (PubChem 3D conformer, RCSB “ideal” ligand file). PDB HETATM records carry no bond orders, so tools have to guess them.</span></div>
+   <div><b>Settle protonation and tautomer first</b><span>Charges are fitted to one state. Phenolic OH groups mostly stay protonated at pH 7.4, but check catechol and galloyl pKa values; β-diketones such as curcumin sit mainly in the enol form.</span></div>
+   <div><b>Net charge is an integer</b><span>The <code>-nc</code> you give antechamber must equal the formal charge of the state you drew. A non-integer total in grompp or tleap almost always traces back here.</span></div>
+   <div><b>Never mix families</b><span>A GAFF2 ligand inside CHARMM36m, or CGenFF inside AMBER, combines incompatible charge and Lennard-Jones philosophies.</span></div>
+   <div><b>Validate a new ligand</b><span>Run it alone in water for a few ns and compare torsions and ring puckers with QM or crystal geometries before trusting a complex.</span></div>
+   <div><b>Special chemistry needs special tools</b><span>Metal sites (MCPB.py in AmberTools), covalent inhibitors and unusual groups need dedicated parameters; general force fields are not enough.</span></div>
+  </div>
+  <div id="respBox"></div>
+ </div>
+</section>
+
+<section class="sec band" id="ff">
+ <div class="wrap">
+  <h2>Force fields: what to pick, and what it was fitted with</h2>
+  <p>A force field is only defined together with its water model and its charge scheme. The highlighted row is your current choice; <code>Where</code> says how to get it for each engine.</p>
+  <div class="tbl"><table class="stack">
+   <thead><tr><th>Force field</th><th>Water</th><th>Where</th><th>What it is for</th></tr></thead>
+   <tbody id="ffBody"></tbody>
+  </table></div>
+  <div class="warn">
+   <b>Aggregation is the hardest test of a force field</b>
+   <p>For amyloid peptides the choice of force field changes the simulated aggregation pathway more than mutating the peptide does, and common force fields fail to separate aggregating from non-aggregating sequences. Benchmarks on A&beta;<sub>16&ndash;22</sub> and on the PHF6 (VQIVYK) fragment find CHARMM36m and the AMBER ff14SB family usable for aggregation, while GROMOS 54A7 and OPLS-AA over-stabilise &beta;-sheet or collapse the oligomers. For full-length A&beta;, a Markov-state comparison of seven force fields over 30 &micro;s found a99SB-<i>disp</i> and a99SB-ILDN with TIP4P-D the two suitable combinations. Run your control (peptide alone) and your inhibitor system in the same force field, and state the force field in every figure caption.</p>
+  </div>
+  <div class="rules">
+   <div><b>Water is part of the force field</b><span>ff19SB was fitted with OPC, ff14SB with TIP3P, CHARMM36m with CHARMM-modified TIP3P. Swapping water models silently changes the model you are reporting. TIP4P-D exists because 3-site waters under-solvate disordered chains.</span></div>
+   <div><b>CMAPs and ported files</b><span>ff19SB adds amino-acid-specific backbone CMAP terms, which is why its GROMACS port needs both the LEaP dihedral reordering in grompp and correct residue naming from pdb2gmx. Ports lag behind the originals: check the port date against the force-field release.</span></div>
+   <div><b>Ligand charges follow the protein family</b><span>AM1-BCC or ABCG2 for GAFF2, charges by analogy for CGenFF, 1.14*CM1A for OPLS. RESP at HF/6-31G* remains the reference for a publication-quality ligand.</span></div>
+   <div><b>ML force fields now cover whole molecules</b><span>espaloma-0.3.2 is a graph network that assigns ordinary MM parameters, so the result still runs at MM speed; ANI-2x and MACE-OFF23 replace the energy function itself for a subsystem and run through an ML/MM interface.</span></div>
+   <div><b>Ions matter at your salt concentration</b><span>Monovalent ion parameters are water-model specific (Joung&ndash;Cheatham sets in AMBER, matching sets in the ports). Mixing an ion set fitted for TIP3P into OPC changes ion pairing, which is exactly what aggregation studies measure.</span></div>
+   <div><b>Report the version, not the family</b><span>&ldquo;CHARMM36m, Feb 2026 port with CGenFF 5.0&rdquo; and &ldquo;ff19SB/OPC, Amber 24&rdquo; are reproducible; &ldquo;CHARMM&rdquo; and &ldquo;AMBER&rdquo; are not.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec band" id="es">
+ <div class="wrap">
+  <h2 id="esTitle">Enhanced sampling</h2>
+  <p id="esIntro"></p>
+  <div id="esCards"></div>
+ </div>
+</section>
+
+<section class="sec band" id="ml">
+ <div class="wrap">
+  <h2 id="mlTitle">Machine learning and AI around the simulation</h2>
+  <p id="mlIntro"></p>
+  <div id="mlCards"></div>
+ </div>
+</section>
+
+<section class="sec band" id="analysis">
+ <div class="wrap">
+  <h2 id="anaTitle">Analysis recipes</h2>
+  <p id="anaIntro"></p>
+  <div id="anaCards"></div>
+ </div>
+</section>
+
+<section class="sec band" id="compare">
+ <div class="wrap">
+  <h2>GROMACS and AMBER, side by side</h2>
+  <p>The same simulation in both engines. Useful when a protocol from a paper uses the other package, or when you move a system between them.</p>
+  <div class="tbl"><table class="stack">
+   <thead><tr><th>Task</th><th>GROMACS</th><th>AMBER</th></tr></thead>
+   <tbody id="cmpBody"></tbody>
+  </table></div>
+  <div id="convBox"></div>
+ </div>
+</section>
+
+<section class="sec band" id="fix">
+ <div class="wrap">
+  <h2>Troubleshooting: the errors everyone meets</h2>
+  <p>Search by a fragment of the message you see. Each entry says what usually causes it and what to do.</p>
+  <div class="find"><input id="q2" type="search" placeholder="e.g. LINCS, atomtypes, does not have a type" aria-label="Search errors"><span class="note" id="nFound"></span></div>
+  <div id="errs"></div>
+ </div>
+</section>
+
+<section class="sec band" id="refs">
+ <div class="wrap">
+  <h2>References and tools</h2>
+  <ul class="refs">
+   <li><a href="https://manual.gromacs.org/current/user-guide/mdp-options.html">GROMACS .mdp options</a><span>Every run parameter, with defaults</span></li>
+   <li><a href="http://www.mdtutorials.com/gmx/">GROMACS tutorials (J. Lemkul)</a><span>Lysozyme, protein–ligand, membranes, umbrella sampling</span></li>
+   <li><a href="https://ambermd.org/Manuals.php">Amber and AmberTools manuals</a><span>tleap, pmemd, cpptraj, MMPBSA.py</span></li>
+   <li><a href="https://ambermd.org/tutorials/">Amber tutorials</a><span>Basic setup, ligands, HMR, free energies</span></li>
+   <li><a href="https://github.com/alanwilter/acpype">ACPYPE</a><span>AMBER/GAFF topologies to GROMACS</span></li>
+   <li><a href="https://mackerell.umaryland.edu/charmm_ff.shtml">CHARMM36 port for GROMACS</a><span>Feb 2026 port and the cgenff_charmm2gmx script</span></li>
+   <li><a href="https://cgenff.silcsbio.com">CGenFF server</a><span>Ligand parameters for CHARMM (CGenFF 5.0)</span></li>
+   <li><a href="https://amberhub.chpc.utah.edu/cpptraj/">CPPTRAJ command reference</a><span>Syntax of every cpptraj action</span></li>
+   <li><a href="https://ambermd.org/AmberModels.php">Amber recommended force fields</a><span>ff19SB, GAFF2, water and ion pairing</span></li>
+   <li><a href="https://www.charmm-gui.org">CHARMM-GUI</a><span>Builds whole systems for GROMACS or AMBER; good cross-check</span></li>
+   <li><a href="https://atb.uq.edu.au">Automated Topology Builder</a><span>GROMOS ligand topologies</span></li>
+   <li><a href="https://traken.chem.yale.edu/ligpargen/">LigParGen</a><span>OPLS-AA ligand topologies</span></li>
+   <li><a href="https://valdes-tresanco-ms.github.io/gmx_MMPBSA/">gmx_MMPBSA</a><span>MM-PB/GBSA on GROMACS trajectories</span></li>
+   <li><a href="https://m3g.github.io/packmol/">PACKMOL</a><span>Random multi-molecule boxes</span></li>
+   <li><a href="https://github.com/openmm/pdbfixer">PDBFixer</a><span>Missing atoms and residues</span></li>
+   <li><a href="https://github.com/jensengroup/propka">PROPKA</a><span>pKa predictions</span></li>
+   <li><a href="https://www.mdanalysis.org">MDAnalysis</a><span>Python analysis for any engine</span></li>
+   <li><a href="https://parmed.github.io/ParmEd/">ParmEd</a><span>Topology conversion and HMR</span></li>
+   <li><a href="http://www.mdtutorials.com/gmx/umbrella/index.html">Umbrella sampling tutorial</a><span>Pull code, windows and gmx wham end to end</span></li>
+   <li><a href="https://tutorials.gromacs.org/docs/awh-basic.html">AWH tutorial</a><span>Adaptive biasing without windows</span></li>
+   <li><a href="https://www.virtualchemistry.org/remd-temperature-generator">REMD temperature generator</a><span>A ladder for a target exchange probability</span></li>
+   <li><a href="https://www.plumed.org/doc-master/">PLUMED documentation</a><span>Variables, METAD, OPES, PYTORCH_MODEL</span></li>
+   <li><a href="https://www.plumed-nest.org">PLUMED-NEST</a><span>Input files from published papers, ready to adapt</span></li>
+   <li><a href="https://colvars.github.io/master/colvars-refman-gromacs.html">Colvars for GROMACS</a><span>Restraints, ABF and metadynamics with no patching</span></li>
+   <li><a href="https://www.med.unc.edu/pharm/miaolab/resources/gamd/">GaMD and PyReweighting</a><span>Boost parameters and the reweighting toolkit</span></li>
+   <li><a href="http://membrane.urmc.rochester.edu/?page_id=126">Grossfield WHAM</a><span>PMF from Amber or any other umbrella data</span></li>
+   <li><a href="https://gromacs-manual.biophysics.kth.se/2026.2/reference-manual/special/nnpot.html">GROMACS NNPot</a><span>ML/MM with a TorchScript model</span></li>
+   <li><a href="https://github.com/openmm/openmm-ml">openmm-ml</a><span>ANI and MACE potentials on part of a system</span></li>
+   <li><a href="https://github.com/openmm/openmmforcefields">openmmforcefields</a><span>GAFF, OpenFF and espaloma template generators</span></li>
+   <li><a href="https://mlcolvar.readthedocs.io/en/latest/">mlcolvar</a><span>Learned collective variables for PLUMED</span></li>
+   <li><a href="https://deeptime-ml.github.io/">deeptime</a><span>TICA, clustering and Markov state models</span></li>
+   <li><a href="https://pypi.org/project/boltz/">Boltz</a><span>Co-folding with a binding-affinity head</span></li>
+   <li><a href="https://github.com/microsoft/BioEmu">BioEmu</a><span>Generated equilibrium ensembles for a monomer</span></li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+ Commands, flags and default values checked in December 2026 against the GROMACS 2024–2026 documentation, Amber/AmberTools 24–26 tutorials and the documentation of each tool; every step lists the pages it was checked against. Flags still change between versions: when a command fails, run <code>gmx &lt;tool&gt; -h</code> or <code>&lt;tool&gt; -h</code> first. Settings are remembered in this browser only.
+</div></footer>
+
+<script>
+{
+const R=String.raw;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const FFG={
+ charmm36:{dir:'charmm36-feb2026_cgenff-5.0',w:'tip3p',pos:'SOD',neg:'CLA',fam:'charmm',dl:true,lab:'CHARMM36m'},
+ amber19sb:{dir:'amber19sb',w:'opc',pos:'NA',neg:'CL',fam:'amber',lab:'AMBER19SB'},
+ amber14sb:{dir:'amber14sb',w:'tip3p',pos:'NA',neg:'CL',fam:'amber',lab:'AMBER14SB'},
+ amber99sbildn:{dir:'amber99sb-ildn',w:'tip3p',pos:'NA',neg:'CL',fam:'amber',lab:'AMBER99SB-ILDN'},
+ oplsaa:{dir:'oplsaa',w:'tip4p',pos:'NA',neg:'CL',fam:'opls',lab:'OPLS-AA/L'},
+ gromos54a7:{dir:'gromos54a7',w:'spc',pos:'NA',neg:'CL',fam:'gromos',lab:'GROMOS 54A7'}
+};
+const FFA={
+ ff19sb:{src:'leaprc.protein.ff19SB',wat:'leaprc.water.opc',box:'OPCBOX',lab:'ff19SB/OPC'},
+ ff14sb:{src:'leaprc.protein.ff14SB',wat:'leaprc.water.tip3p',box:'TIP3PBOX',lab:'ff14SB/TIP3P'},
+ ff14sbonlysc:{src:'leaprc.protein.ff14SBonlysc',wat:'leaprc.water.opc3',box:'OPC3BOX',lab:'ff14SBonlysc/OPC3'}
+};
+const PDB={prot:'protein.pdb',complex:'complex.pdb',agg:'peptide.pdb'};
+const FOUR=['tip4p','tip4pew','opc'];   /* 4-site models: solvate from tip4p.gro */
+const D={engine:'gmx',sys:'complex',pdb:'complex.pdb',lig:'LIG',q:0,npep:8,nlig:8,boxnm:8,ffg:'charmm36',water:'tip3p',ffa:'ff19sb',bt:'dodecahedron',bta:'oct',buf:1.0,salt:0.15,nwat:12000,T:300,nvt:100,npt:1000,ns:100,dt:2,every:10,hw:'gpu',nt:8,perf:150,atoms:60000,sid:'prep'};
+const NUM=['q','npep','nlig','boxnm','buf','salt','nwat','T','nvt','npt','ns','dt','every','nt','perf','atoms'];
+let S=Object.assign({},D);
+try{const s=JSON.parse(localStorage.getItem('mdwiz1')||'null');if(s&&typeof s==='object')for(const k in D)if(k in s)S[k]=s[k]}catch(e){}
+const save=()=>{try{localStorage.setItem('mdwiz1',JSON.stringify(S))}catch(e){}};
+const hasLig=()=>S.sys==='complex'||(S.sys==='agg'&&S.nlig>0);
+const conc=n=>n/(0.6022*S.boxnm**3)*1000;
+
+const C=(name,body,lang='sh')=>({k:'cmd',name,body,lang});
+const O=(name,body,lang='sh')=>({k:'opt',name,body,lang});
+const F=(name,body,lang)=>({k:'file',name,body,lang});
+const E=(name,body)=>({k:'edit',name,body,lang:'diff'});
+const M=(name,body)=>({k:'man',name,body,lang:'sh'});
+
+/* ---------- GROMACS input files ---------- */
+function nb(){
+ const fam=FFG[S.ffg].fam;
+ if(fam==='charmm')return `cutoff-scheme   = Verlet
+nstlist         = 20
+coulombtype     = PME
+rcoulomb        = 1.2
+vdwtype         = Cut-off
+vdw-modifier    = Force-switch    ; CHARMM36 Lennard-Jones treatment
+rvdw-switch     = 1.0
+rvdw            = 1.2
+DispCorr        = no`;
+ if(fam==='gromos')return `cutoff-scheme   = Verlet
+nstlist         = 10
+coulombtype     = PME
+rcoulomb        = 1.4
+vdwtype         = Cut-off
+rvdw            = 1.4             ; GROMOS-96 was parameterised with a 1.4 nm LJ cut-off`;
+ return `cutoff-scheme   = Verlet
+nstlist         = 10
+coulombtype     = PME
+rcoulomb        = 1.0
+vdwtype         = Cut-off
+rvdw            = 1.0
+DispCorr        = EnerPres`;
+}
+function mdp(k){
+ const lig=hasLig(),T=S.T,pr=k==='md';
+ const head={em:'; em.mdp: steepest-descent energy minimisation',ions:'; ions.mdp: only used to build ions.tpr for genion',nvt:`; nvt.mdp: ${S.nvt} ps NVT, heavy atoms restrained`,npt:`; npt.mdp: ${S.npt} ps NPT, heavy atoms restrained`,md:`; md.mdp: ${S.ns} ns production`}[k];
+ if(k==='em'||k==='ions')return `${head}
+integrator      = steep
+emtol           = 1000.0          ; stop when Fmax < 1000 kJ/mol/nm
+emstep          = 0.01
+nsteps          = 50000
+${nb()}
+pbc             = xyz`;
+ const dt=pr?S.dt/1000:0.002;
+ const n=pr?Math.round(S.ns*1e6/S.dt):Math.round((k==='nvt'?S.nvt:S.npt)*500);
+ const out=pr?Math.round(S.every*1000/S.dt):5000;
+ const L=[head];
+ if(!pr)L.push('define          = -DPOSRES'+(lig?' -DPOSRES_LIG':''));
+ L.push(`integrator      = md
+dt              = ${dt.toFixed(3)}           ; ps
+nsteps          = ${n}${pr?'    ; '+S.ns+' ns':''}
+nstxout         = 0
+nstvout         = 0
+nstfout         = 0
+nstxout-compressed = ${out}${pr?'     ; every '+S.every+' ps':''}
+compressed-x-grps  = System
+nstenergy       = ${pr?out:500}
+nstlog          = ${pr?out:500}
+continuation    = ${k==='nvt'?'no':'yes'}
+constraint-algorithm = lincs
+constraints     = h-bonds
+lincs-iter      = 1
+lincs-order     = 4`);
+ if(pr&&S.dt===4)L.push('mass-repartition-factor = 3     ; hydrogen mass repartitioning for 4 fs (GROMACS 2024+)');
+ L.push(nb());
+ L.push(`tcoupl          = V-rescale
+tc-grps         = System          ; one group is fine with V-rescale
+tau-t           = 1.0
+ref-t           = ${T}`);
+ if(k==='nvt')L.push('pcoupl          = no');
+ else L.push(`pcoupl          = C-rescale       ; ${pr?'samples correct volume fluctuations; fine for production':'robust while the density settles'}
+pcoupltype      = isotropic
+tau-p           = 5.0             ; GROMACS default since 2024
+ref-p           = 1.0
+compressibility = 4.5e-5`+(pr?'':'\nrefcoord-scaling = com'));
+ L.push('pbc             = xyz');
+ L.push(k==='nvt'?`gen-vel         = yes
+gen-temp        = ${T}
+gen-seed        = -1              ; new random velocities for every replica`:'gen-vel         = no');
+ return L.join('\n');
+}
+
+/* ---------- GROMACS workflow ---------- */
+function gmxSteps(){
+ const f=FFG[S.ffg],L=S.lig,lg=L.toLowerCase(),lig=hasLig(),agg=S.sys==='agg',cx=S.sys==='complex';
+ const mol=agg?'peptide':'protein',inp=S.pdb,fam=f.fam;
+ const cs=FOUR.includes(S.water)?'tip4p.gro':'spc216.gro';
+ const gpu=S.hw==='gpu';
+ const eq=gpu?` -ntmpi 1 -ntomp ${S.nt} -nb gpu -pme gpu -bonded gpu`:` -nt ${S.nt}`;
+ const pr=gpu?eq+' -update gpu':eq;
+ const ff=(f.dl?'./':'')+f.dir+'.ff';
+ const st=[];
+
+ const p=[];
+ if(cx)p.push(R`# Split the complex: protein atoms vs. the ligand (residue ${L})
+grep -E '^(ATOM|TER)' ${inp} > protein_clean.pdb
+grep '^HETATM' ${inp} | grep ' ${L} ' > ${L}.pdb`);
+ else p.push(R`# Keep protein atoms only: drops crystal waters, ions and other HETATM records
+grep -E '^(ATOM|TER)' ${inp} > ${mol}_clean.pdb`);
+ p.push(R`# Rebuild missing heavy atoms${agg?'':' and short missing segments'} (OpenMM PDBFixer)
+pdbfixer ${mol}_clean.pdb --add-atoms=heavy${agg?'':' --add-residues'} --output=${mol}_fixed.pdb
+
+# pKa estimates for His/Asp/Glu/Lys at your pH (results in ${mol}_fixed.pka)
+propka3 ${mol}_fixed.pdb`);
+ if(agg&&lig)p.push(R`# Inhibitor: save a 3D structure with bond orders as ${L}.sdf
+# (PubChem "3D Conformer" SDF, or draw it and export from Avogadro)`);
+ st.push({id:'prep',icon:'prep',lab:'Prepare',title:agg?'Prepare the monomer':'Prepare the structure',
+  why:agg?'Aggregation runs start from many copies of one monomer, so fix it once here: missing atoms, protonation and termini. Every copy inherits whatever is wrong.':'Clean the PDB before any force field sees it. Missing atoms, alternate conformers, crystal waters and wrong protonation states cause most failed or misleading runs.',
+  blocks:[C('Clean and check',p.join('\n\n'))],
+  check:['No gaps left inside the chain; an unrepaired gap becomes two artificial termini.','Histidine states chosen from the pKa output (pdb2gmx -his lets you pick each one).',agg?'Termini decided: short amyloid fragments (KLVFFA, GNNQQNY …) are often capped to mimic the full chain; pick caps or charged ends with pdb2gmx -ter.':'Only one alternate conformer kept per residue.','Disulfide bonds identified; pdb2gmx links close cysteine pairs, -ss lets you confirm them.']});
+
+ if(lig){
+  const src=agg?L+'.sdf':L+'.pdb';
+  const h=R`# 1. Add hydrogens for pH 7.4 and write MOL2 (check the protonation by eye)
+obabel ${src} -O ${L}_h.mol2 -p 7.4`;
+  const restr=R`# Heavy-atom position restraints for equilibration
+printf '0 & ! a H*\nq\n' | gmx make_ndx -f ${L}.gro -o index_${L}.ndx
+echo 3 | gmx genrestr -f ${L}.gro -n index_${L}.ndx -o posre_${L}.itp -fc 1000 1000 1000`;
+  const split=(file)=>R`awk '/^\[ atomtypes \]/{f=1} /^\[ moleculetype \]/{f=0} f' ${file} > ${L}_atomtypes.itp
+awk '/^\[ moleculetype \]/{f=1} f' ${file} > ${L}.itp`;
+  let body='',why,ck,man=null,after='';
+  if(fam==='amber'){
+   body=R`${h}
+
+# 2. GAFF2 atom types + AM1-BCC charges; -nc must equal the net charge you chose
+antechamber -i ${L}_h.mol2 -fi mol2 -o ${L}.mol2 -fo mol2 -c bcc -nc ${S.q} -at gaff2 -rn ${L} -pf y
+
+# 3. Parameters GAFF2 lacks (acpype repeats this; look for "ATTN, need revision")
+parmchk2 -i ${L}.mol2 -f mol2 -o ${L}.frcmod -s gaff2
+
+# 4. Convert to GROMACS, keeping the AM1-BCC charges
+acpype -i ${L}.mol2 -c user -a gaff2 -n ${S.q} -b ${L}
+
+# 5. Atom types must precede every [ moleculetype ]: split them out
+${split(L+'.acpype/'+L+'_GMX.itp')}
+cp ${L}.acpype/${L}_GMX.gro ${L}.gro
+
+${restr}`;
+   why='GAFF2 with AM1-BCC charges is the standard partner for AMBER-family protein force fields. ACPYPE translates the AMBER-format result into a GROMACS .itp and .gro.';
+   ck='No unexamined “ATTN, need revision” lines in '+L+'.frcmod.';
+  }else if(fam==='charmm'){
+   body=R`${h}
+
+# 2. The converter expects bonds listed in order
+perl sort_mol2_bonds.pl ${L}_h.mol2 ${L}_sorted.mol2`;
+   man=M('Get CGenFF parameters',R`# Upload ${L}_sorted.mol2 to the CGenFF server (cgenff.silcsbio.com), CGenFF version 5.0,
+# and save the result as ${L}.str. Do NOT tick "Include parameters that are already in CGenFF".
+# The CGenFF version in ${L}.str must match the port (here charmm36-feb2026_cgenff-5.0);
+# an older .str duplicates dihedrals already in ffbonded.itp.
+# Read the penalties in ${L}.str:  <10 fine · 10–50 validate · >50 re-parameterise (ffTK, FFParam)`);
+   after=R`# Convert to GROMACS with the script from the MacKerell lab page (python3 + networkx)
+# The residue name (${L}) must be identical in the .mol2 and the .str
+python3 cgenff_charmm2gmx.py ${L} ${L}_sorted.mol2 ${L}.str ${f.dir}.ff
+#   writes ${lg}.itp, ${lg}.prm and ${lg}_ini.pdb
+gmx editconf -f ${lg}_ini.pdb -o ${L}.gro
+
+${restr}`;
+   why='CHARMM36m pairs with CGenFF. Its parameters are assigned by analogy and come with penalty scores, so read the penalties before trusting the ligand. The February 2026 port ships for CGenFF 4.6 and 5.0, each with force-switch and LJ-PME variants; the CGenFF server now defaults to 5.0.';
+   ck='CGenFF penalties below 10, or the high-penalty terms checked against QM.';
+  }else if(fam==='gromos'){
+   man=M('Get the ATB topology',R`# Upload ${src} (protonated as you intend) to the Automated Topology Builder (atb.uq.edu.au)
+# Download the "GROMACS G54A7FF united-atom" .itp and the optimised .pdb
+# ATB returns its own geometry: superpose it on your pose (PyMOL pair_fit) and keep its atom names`);
+   after=R`cp downloaded_ua.itp ${L}.itp          # set the [ moleculetype ] name to ${L}
+gmx editconf -f downloaded_ua.pdb -o ${L}.gro
+
+${restr}`;
+   why='GROMOS 54A7 is a united-atom force field: non-polar hydrogens are merged into carbons. The ATB server builds compatible ligand topologies from QM calculations.';
+   ck='The ligand uses united-atom CH, CH2, CH3 groups like the protein.';
+  }else{
+   man=M('Get the LigParGen files',R`# Upload ${src} to LigParGen (traken.chem.yale.edu/ligpargen), charge ${S.q}, at most 200 atoms
+# Charge model: 1.14*CM1A-LBCC for neutral molecules, 1.14*CM1A for charged ones (charged: not scaled)
+# Download the GROMACS .itp and .gro and save them as ${L}_lpg.itp and ${L}_lpg.gro
+# LigParGen re-optimises the geometry: superpose ${L}_lpg.gro on your pose before merging`);
+   after=R`# LigParGen names the residue UNK: rename it
+sed -i.bak 's/UNK/${L}/g' ${L}_lpg.itp ${L}_lpg.gro
+
+# Atom types must precede every [ moleculetype ]: split them out
+${split(L+'_lpg.itp')}
+cp ${L}_lpg.gro ${L}.gro
+
+${restr}`;
+   why='OPLS-AA pairs with LigParGen, which assigns OPLS atom types and CM1A-based charges.';
+   ck='Residue and molecule renamed from UNK to '+L+' everywhere.';
+  }
+  const bl=[];
+  if(body)bl.push(C(man?'Prepare '+L:'Parameterise '+L,body));
+  if(man)bl.push(man);
+  if(after)bl.push(C(body?'Convert and restrain':'Install and restrain',after));
+  if(fam==='amber')bl.push(O('Optional: RESP or ABCG2 instead of AM1-BCC',resp()));
+  st.push({id:'lig',icon:'lig',lab:'Ligand',title:'Parameterise the ligand',why:why+' Never mix families.',blocks:bl,
+   check:['Net charge is an integer and matches the protonation you intend.','Tautomer and protonation are chemically right for pH 7.4 (see the rules under Ligand parameters).',ck,agg?'One ligand copy is enough: insert-molecules makes the rest.':'The ligand keeps its crystal or docked coordinates, in the same frame as the protein.']});
+ }
+
+ const tb=[];
+ if(f.dl)tb.push(R`# ${f.dir}.ff is not bundled with GROMACS: download the CHARMM36 port
+# from the MacKerell lab page and unpack it in this folder first`);
+ tb.push(R`# Add -his to choose each histidine state${agg?', -ter for capped or charged termini':''}
+gmx pdb2gmx -f ${mol}_fixed.pdb -o ${mol}.gro -p topol.top -i posre.itp -ff ${f.dir} -water ${S.water} -ignh`);
+ if(cx)tb.push(R`# Merge protein + ligand coordinates (the ligand keeps its pose)
+gmx editconf -f protein.gro -o protein_h.pdb
+gmx editconf -f ${L}.gro -o ${L}_h.pdb
+grep -hE '^(ATOM|HETATM)' protein_h.pdb ${L}_h.pdb > complex_h.pdb
+gmx editconf -f complex_h.pdb -o complex.gro`);
+ const tbl=[C('Build the topology',tb.join('\n\n'))];
+ if(lig||agg){
+  const typ=fam==='charmm'?lg+'.prm':fam==='gromos'?'':L+'_atomtypes.itp';
+  const molf=fam==='charmm'?lg+'.itp':L+'.itp';
+  const d=[`  ; Include forcefield parameters`,`  #include "${ff}/forcefield.itp"`];
+  if(lig&&typ)d.push(`+ `,`+ ; Ligand atom types and parameters`,`+ #include "${typ}"`);
+  d.push(`  `,`  [ moleculetype ]`,`  ; Name            nrexcl`,`  Protein_chain_A     3`,`  ...                 (protein topology, unchanged)`,`  `,`  ; Include Position restraint file`,`  #ifdef POSRES`,`  #include "posre.itp"`,`  #endif`);
+  if(lig)d.push(`+ `,`+ ; Ligand topology and its restraints`,`+ #include "${molf}"`,`+ #ifdef POSRES_LIG`,`+ #include "posre_${L}.itp"`,`+ #endif`);
+  d.push(`  `,`  ; Include water topology`,`  #include "${ff}/${S.water}.itp"`,`  ...`,`  `,`  [ molecules ]`,`  ; Compound        #mols`);
+  if(agg)d.push(`+ Protein_chain_A     ${S.npep}`);else d.push(`  Protein_chain_A     1`);
+  if(lig)d.push(`+ ${L.padEnd(19)} ${agg?S.nlig:1}`);
+  tbl.push(E('topol.top',d.join('\n')));
+ }
+ st.push({id:'top',icon:'top',lab:'Topology',title:'Build the topology',
+  why:'pdb2gmx adds hydrogens and writes the protein topology for '+f.lab+'.'+(lig?' The ligand is then wired in by hand: its atom types go right after the force field, its molecule after the protein.':'')+(agg?' One topology serves every peptide copy: [ molecules ] only says how many.':''),
+  blocks:tbl,
+  check:['pdb2gmx ends by printing the total charge; genion will neutralise it.',lig?'Order in topol.top: force field → ligand types → protein → ligand → water → ions.':'The water model matches the force field family.',agg?'The name under [ molecules ] matches [ moleculetype ]: Protein_chain_A, or Protein if the PDB had no chain ID.':'posre.itp was written; the NVT and NPT steps restrain heavy atoms with it.']});
+
+ const bx=[];
+ if(agg){
+  bx.push(R`# ${S.npep} peptides at random positions and orientations in a cube of ${S.boxnm} nm edge
+gmx insert-molecules -ci peptide.gro -nmol ${S.npep} -box ${S.boxnm} ${S.boxnm} ${S.boxnm} -try 200 -o pep_box.gro`);
+  if(lig)bx.push(R`# ${S.nlig} inhibitor copies into the remaining space
+gmx insert-molecules -f pep_box.gro -ci ${L}.gro -nmol ${S.nlig} -try 200 -o pep_lig_box.gro`);
+  bx.push(R`# Fill the box with ${S.water.toUpperCase()} water
+gmx solvate -cp ${lig?'pep_lig_box':'pep_box'}.gro -cs ${cs} -o solv.gro -p topol.top`);
+ }else{
+  bx.push(R`# Centre the solute, ${S.buf} nm to every face (keeps periodic images beyond the cut-off)
+gmx editconf -f ${cx?'complex':'protein'}.gro -o box.gro -c -d ${S.buf} -bt ${S.bt}
+
+# Fill with water (${FOUR.includes(S.water)?'4-site box; GROMACS ships no opc.gro, so tip4p.gro is the starting geometry':'spc216.gro serves every 3-site model'})
+gmx solvate -cp box.gro -cs ${cs} -o solv.gro -p topol.top`);
+ }
+ st.push({id:'box',icon:'box',lab:'Box',title:agg?'Pack the box':'Define the box and solvate',
+  why:agg?`This gives about ${conc(S.npep).toFixed(1)} mM peptide${lig?` and ${conc(S.nlig).toFixed(1)} mM inhibitor`:' (a no-inhibitor control, which every inhibitor run needs)'}. MD aggregation boxes are far more concentrated than experiments so that encounters happen within nanoseconds to microseconds.`:'The box must be large enough that the solute never sees its own periodic image within the cut-off. For the same image distance d, a rhombic dodecahedron has 0.707 d³ and a truncated octahedron 0.770 d³ of volume, against d³ for a cube.',
+  blocks:[C(agg?'Insert and solvate':'Box and water',bx.join('\n\n'))],
+  check:agg?['insert-molecules reports “Added N molecules (out of N requested)”; if fewer, enlarge the box or raise -try.','gmx solvate appended a SOL line to [ molecules ].','Several independent boxes (different random placements) planned as replicas.']:['gmx solvate appended a SOL line to [ molecules ].','Box vectors in solv.gro are at least twice the longest cut-off plus the protein size.']});
+
+ st.push({id:'ions',icon:'ions',lab:'Ions',title:'Neutralise and add salt',
+  why:`genion swaps water molecules for ${f.pos}⁺ and ${f.neg}⁻ (the ion names ${f.lab} uses) until the system is neutral and at ${S.salt} M.`,
+  blocks:[F('ions.mdp',mdp('ions'),'mdp'),C('Add ions',R`# A throw-away run input, only so genion knows the topology
+gmx grompp -f ions.mdp -c solv.gro -p topol.top -o ions.tpr
+
+# Replace water with ions: neutralise, then add ${S.salt} M salt
+echo SOL | gmx genion -s ions.tpr -o ions.gro -p topol.top -pname ${f.pos} -nname ${f.neg} -neutral -conc ${S.salt}`)],
+  check:[`[ molecules ] now ends with ${f.pos} and ${f.neg} lines.`,'The next grompp reports a total charge of 0.']});
+
+ st.push({id:'em',icon:'em',lab:'Minimise',title:'Energy minimisation',
+  why:'Steepest descent removes the clashes created by solvation and ion placement before any velocity is assigned.',
+  blocks:[F('em.mdp',mdp('em'),'mdp'),C('Minimise',R`gmx grompp -f em.mdp -c ions.gro -p topol.top -o em.tpr
+gmx mdrun -v -deffnm em${gpu?'':' -nt '+S.nt}
+
+# Potential energy should fall and level off
+echo Potential | gmx energy -f em.edr -o potential.xvg`)],
+  check:['The log says it converged to Fmax < 1000.','Epot is negative, typically −10⁵ to −10⁶ kJ/mol for a solvated protein.',lig?'The atom with Fmax is not in the ligand; if it is, revisit the ligand geometry or parameters.':'The atom with Fmax is not stuck in a clash (look it up in em.gro).']});
+
+ st.push({id:'nvt',icon:'nvt',lab:'NVT',title:'NVT equilibration',
+  why:`Heavy atoms${lig?' of protein and ligand':''} stay restrained while water and ions relax around them and the temperature settles at ${S.T} K.`,
+  blocks:[F('nvt.mdp',mdp('nvt'),'mdp'),C('Run NVT',R`gmx grompp -f nvt.mdp -c em.gro -r em.gro -p topol.top -o nvt.tpr
+gmx mdrun -deffnm nvt${eq}
+
+echo Temperature | gmx energy -f nvt.edr -o temperature.xvg`)],
+  check:[`Temperature reaches ${S.T} K within the first tens of ps and fluctuates around it.`,'No LINCS warnings in nvt.log.']});
+
+ st.push({id:'npt',icon:'npt',lab:'NPT',title:'NPT equilibration',
+  why:'Pressure coupling lets the box find the right density, still with restraints on. -t passes the NVT velocities on through the checkpoint.',
+  blocks:[F('npt.mdp',mdp('npt'),'mdp'),C('Run NPT',R`gmx grompp -f npt.mdp -c nvt.gro -r nvt.gro -t nvt.cpt -p topol.top -o npt.tpr
+gmx mdrun -deffnm npt${eq}
+
+printf 'Pressure\nDensity\n0\n' | gmx energy -f npt.edr -o npt_props.xvg`)],
+  check:['Density has levelled off, typically 1000–1030 kg/m³ depending on water model and salt.','Pressure averages near 1 bar; swings of hundreds of bar are normal in small boxes.']});
+
+ st.push({id:'md',icon:'md',lab:'Production',title:'Production run',
+  why:`Restraints off, ${S.ns} ns at ${S.dt} fs.`+(S.dt===4?' The 4 fs step relies on mass-repartition-factor, available from GROMACS 2024; older versions need 2 fs.':'')+(gpu?' On the GPU, -update gpu also moves integration and constraints there, the biggest speed-up.':''),
+  blocks:[F('md.mdp',mdp('md'),'mdp'),C('Run production',R`gmx grompp -f md.mdp -c npt.gro -t npt.cpt -p topol.top -o md.tpr
+gmx mdrun -deffnm md${pr}`),O('Resume or extend',R`# Resume after a crash or a queue time limit (appends to md.xtc and md.edr)
+gmx mdrun -deffnm md -cpi md.cpt${pr}
+
+# Extend by 100 ns (the value is in ps), then continue
+gmx convert-tpr -s md.tpr -extend 100000 -o md.tpr
+gmx mdrun -deffnm md -cpi md.cpt${pr}`)],
+  check:['Replicas: repeat from NVT at least 3 times; gen-seed = -1 gives fresh velocities each time.','The end of md.log reports ns/day; put it in Settings to update the wall-time estimate.',agg?'Run the no-inhibitor control with the same length and number of replicas.':'Production length covers the process you care about (binding stability, loop motion), not just a flat RMSD.']});
+
+ st.push({id:'ana',icon:'ana',lab:'Analysis',title:'Fix periodicity, then analyse',
+  why:'Periodic boundaries split molecules across the box edge. Repair that once; every recipe in the Analysis section below starts from the corrected trajectory.',
+  blocks:[C('Prepare the trajectory',agg?R`# Aggregates cross box edges: make molecules whole, don't centre on one chain
+echo System | gmx trjconv -s md.tpr -f md.xtc -o md_whole.xtc -pbc mol
+
+# For viewing: keep the peptide cluster together in one image
+echo "Protein System" | gmx trjconv -s md.tpr -f md.xtc -o md_cluster.xtc -pbc cluster
+
+# First frame as topology for VMD, PyMOL or ChimeraX
+echo System | gmx trjconv -s md.tpr -f md_cluster.xtc -o start.pdb -dump 0
+# View it:  vmd start.pdb md_cluster.xtc`:R`# Make molecules whole and centre the protein in a compact box
+echo "Protein System" | gmx trjconv -s md.tpr -f md.xtc -o md_center.xtc -center -pbc mol -ur compact
+
+# First frame as topology for VMD, PyMOL or ChimeraX
+echo System | gmx trjconv -s md.tpr -f md_center.xtc -o start.pdb -dump 0
+# View it:  vmd start.pdb md_center.xtc`)],
+  check:['No molecules jump across the box when you play the movie.','Analyses start after the RMSD (or cluster size) has stopped drifting; discard the early part.']});
+ return st;
+}
+
+function resp(){return R`# RESP charges (HF/6-31G*, Gaussian). antechamber writes the Gaussian input;
+# check that its route line asks for HF/6-31G*, Pop=MK and the ESP iops before running
+antechamber -i ${S.lig}_h.mol2 -fi mol2 -o ${S.lig}.gjf -fo gcrt -nc ${S.q}
+g16 < ${S.lig}.gjf > ${S.lig}.log
+antechamber -i ${S.lig}.log -fi gout -o ${S.lig}.mol2 -fo mol2 -c resp -at gaff2 -rn ${S.lig} -nc ${S.q}
+parmchk2 -i ${S.lig}.mol2 -f mol2 -o ${S.lig}.frcmod -s gaff2
+
+# ABCG2 (AmberTools 24+): AM1-BCC re-fitted for GAFF2; better hydration free energies,
+# similar protein–ligand binding accuracy to AM1-BCC
+# antechamber -i ${S.lig}_h.mol2 -fi mol2 -o ${S.lig}.mol2 -fo mol2 -c abcg2 -at gaff2 -rn ${S.lig} -nc ${S.q}`;}
+
+/* ---------- AMBER workflow ---------- */
+function amberSteps(){
+ const a=FFA[S.ffa],L=S.lig,lig=hasLig(),agg=S.sys==='agg',cx=S.sys==='complex',inp=S.pdb;
+ const gpu=S.hw==='gpu',X=gpu?'pmemd.cuda':`mpirun -np ${S.nt} pmemd.MPI`;
+ const bufA=(S.buf*10).toFixed(1),mask=`'(!:WAT,Na+,Cl-)&(!@H=)'`;
+ const nIon=Math.max(0,Math.round(S.nwat*S.salt/55.5));
+ const nvtN=Math.round(S.nvt*500),nptN=Math.round(S.npt*500),prodN=Math.round(S.ns*1e6/S.dt),outN=Math.round(S.every*1000/S.dt);
+ const top=S.dt===4?'system_hmr.prmtop':'system.prmtop';
+ const st=[];
+
+ const p=[];
+ if(cx)p.push(R`# Split the complex: protein atoms vs. the ligand (residue ${L})
+grep -E '^(ATOM|TER)' ${inp} > protein_only.pdb
+grep '^HETATM' ${inp} | grep ' ${L} ' > ${L}.pdb`);
+ if(agg){
+  p.push(R`# Option A: your own monomer (drops water, adds H with reduce, renames HIS/CYS)
+pdb4amber -i ${inp} -o peptide_amber.pdb --dry --reduce
+
+# Option B: build a capped, linear peptide in tleap (edit the sequence in build_pep.leap)
+# tleap -f build_pep.leap`);
+  if(lig)p.push(R`# Inhibitor: save a 3D structure with bond orders as ${L}.sdf (e.g. PubChem 3D SDF)`);
+ }else p.push(R`${cx?'':R`grep -E '^(ATOM|TER)' ${inp} > protein_only.pdb
+`}# Amber naming: drops water, adds H with reduce (flips Asn/Gln/His), HIS → HID/HIE/HIP, CYS → CYX
+pdb4amber -i protein_only.pdb -o protein_amber.pdb --dry --reduce
+
+# pKa estimates for titratable residues
+propka3 protein_only.pdb`);
+ const pb=[C('Clean and check',p.join('\n\n'))];
+ if(agg)pb.push(F('build_pep.leap',`source ${a.src}
+pep = sequence { ACE LYS LEU VAL PHE PHE ALA NME }
+savepdb pep peptide_amber.pdb
+quit`,'leap'));
+ st.push({id:'prep',icon:'prep',lab:'Prepare',title:agg?'Prepare the monomer':'Prepare the structure',
+  why:'pdb4amber makes a PDB tleap will accept: AMBER residue names (HID/HIE/HIP, CYX for disulfides), no crystal waters, and hydrogens from reduce, which also flips Asn/Gln/His side chains to their best H-bonding orientation.',
+  blocks:pb,
+  check:['Read the pdb4amber summary: gaps, non-standard residues and disulfide pairs are listed there.','Histidine names match the pKa analysis at your pH.',agg?'Termini decided: capped (ACE/NME) or charged ends.':'Missing loops rebuilt (MODELLER or PDBFixer) before this step.']});
+
+ if(lig){
+  const src=agg?L+'.sdf':L+'.pdb';
+  let body=R`# 1. Add hydrogens for pH 7.4 and write MOL2 (check the protonation by eye)
+obabel ${src} -O ${L}_h.mol2 -p 7.4
+
+# 2. GAFF2 atom types + AM1-BCC charges; -nc must equal the net charge you chose
+antechamber -i ${L}_h.mol2 -fi mol2 -o ${L}.mol2 -fo mol2 -c bcc -nc ${S.q} -at gaff2 -rn ${L} -pf y
+
+# 3. Parameters GAFF2 lacks, estimated by analogy (inspect "ATTN, need revision")
+parmchk2 -i ${L}.mol2 -f mol2 -o ${L}.frcmod -s gaff2`;
+  if(agg)body+=R`
+
+# 4. A PDB whose atom names match ${L}.mol2, for packmol
+antechamber -i ${L}.mol2 -fi mol2 -o ${L}_amb.pdb -fo pdb`;
+  st.push({id:'lig',icon:'lig',lab:'Ligand',title:'Parameterise the ligand',
+   why:'GAFF2 atom types with AM1-BCC charges match the AMBER protein force fields. tleap reads the charged MOL2 directly, plus the .frcmod for any missing terms.',
+   blocks:[C('Parameterise '+L,body),O('Optional: RESP or ABCG2 instead of AM1-BCC',resp())],
+   check:['Net charge is an integer and matches the protonation you intend.','No unexamined “ATTN, need revision” lines in '+L+'.frcmod.',agg?'Atom names in '+L+'_amb.pdb match '+L+'.mol2.':'The ligand keeps its crystal or docked coordinates (loadmol2 keeps them).']});
+ }
+
+ const lp=[`source ${a.src}`,`source ${a.wat}`];
+ if(lig)lp.push(`source leaprc.gaff2`,``,`loadamberparams ${L}.frcmod`,`${L} = loadmol2 ${L}.mol2`);
+ lp.push('');
+ if(cx)lp.push(`rec = loadpdb protein_amber.pdb`,`# disulfides: pairs are listed in protein_amber_sslink`,`# bond rec.12.SG rec.45.SG`,`mol = combine { rec ${L} }`);
+ else if(agg)lp.push(`mol = loadpdb pep_box.pdb`);
+ else lp.push(`mol = loadpdb protein_amber.pdb`,`# disulfides: pairs are listed in protein_amber_sslink`,`# bond mol.12.SG mol.45.SG`);
+ lp.push(`check mol`,`charge mol`,'');
+ if(agg)lp.push(`solvateBox mol ${a.box} ${bufA} iso`);
+ else lp.push(`${S.bta==='oct'?'solvateOct':'solvateBox'} mol ${a.box} ${bufA}`);
+ lp.push(`addIonsRand mol Na+ 0`,`addIonsRand mol Cl- 0`);
+ if(nIon>0)lp.push(`addIonsRand mol Na+ ${nIon} Cl- ${nIon}`);
+ lp.push('',`saveamberparm mol system.prmtop system.inpcrd`,`savepdb mol system.pdb`,`quit`);
+ const edge=Math.max(10,S.boxnm*10-2*S.buf*10).toFixed(1);
+ const lb=[];
+ if(agg){
+  let pk=`tolerance 2.0
+filetype pdb
+output pep_box.pdb
+add_amber_ter
+seed -1
+
+structure peptide_amber.pdb
+  number ${S.npep}
+  inside cube 0. 0. 0. ${edge}
+end structure`;
+  if(lig)pk+=`
+
+structure ${L}_amb.pdb
+  number ${S.nlig}
+  inside cube 0. 0. 0. ${edge}
+end structure`;
+  lb.push(F('pack.inp',pk,'leap'));
+ }
+ lb.push(F('system.leap',lp.join('\n'),'leap'));
+ lb.push(C('Build',(agg?R`# Random placement of ${S.npep} peptides${lig?` and ${S.nlig} inhibitors`:''}
+packmol < pack.inp
+
+`:'')+R`tleap -f system.leap | tee leap.log
+
+# Salt: count the waters ("Added N residues"), enter N in Settings, re-run tleap
+grep "Added" leap.log`));
+ st.push({id:'leap',icon:'leap',lab:'tleap',title:agg?'Pack, solvate and build':'Build topology, box and ions',
+  why:'tleap does in one script what takes four GROMACS tools: load force fields and molecules, solvate, add ions, and write the prmtop and inpcrd.'+(agg?` The box holds about ${conc(S.npep).toFixed(1)} mM peptide${lig?` and ${conc(S.nlig).toFixed(1)} mM inhibitor`:', the no-inhibitor control every inhibitor run needs'}.`:''),
+  blocks:lb,
+  check:['“check mol” shows no missing parameters; long-bond warnings mean a bad input geometry.',`Ions: ${nIon} NaCl pairs from ${fmt(S.nwat)} waters (waters × ${S.salt} / 55.5); update the water count after the first tleap run.`,'Disulfides bonded explicitly (residues renamed CYX).','Open system.pdb in VMD or ChimeraX once: solute centred, box full.']});
+
+ const m1=`Minimise water and ions; solute heavy atoms restrained
+ &cntrl
+  imin=1, maxcyc=5000, ncyc=2500,
+  ntb=1, cut=10.0,
+  ntr=1, restraint_wt=10.0,
+  restraintmask=${mask},
+  ntpr=500,
+ /`;
+ const m2=`Minimise everything, no restraints
+ &cntrl
+  imin=1, maxcyc=10000, ncyc=5000,
+  ntb=1, cut=10.0,
+  ntpr=500,
+ /`;
+ st.push({id:'em',icon:'em',lab:'Minimise',title:'Energy minimisation',
+  why:'Two stages: first only water and ions move, then everything. Restraint masks select the solute heavy atoms.',
+  blocks:[F('min1.in',m1,'amber'),F('min2.in',m2,'amber'),C('Minimise',R`${X} -O -i min1.in -o min1.out -p system.prmtop -c system.inpcrd -r min1.rst7 -ref system.inpcrd
+${X} -O -i min2.in -o min2.out -p system.prmtop -c min1.rst7 -r min2.rst7`)],
+  check:['Energies in min2.out fall and level off.','If pmemd.cuda stops on huge forces, run min1 with sander on the CPU, which tolerates bad contacts better.']});
+
+ const heat=`Heat 0 -> ${S.T} K over ${S.nvt} ps at constant volume, solute restrained
+ &cntrl
+  imin=0, irest=0, ntx=1,
+  nstlim=${nvtN}, dt=0.002,
+  ntc=2, ntf=2, cut=10.0, ntb=1,
+  ntt=3, gamma_ln=2.0, ig=-1,
+  tempi=0.0, temp0=${S.T},
+  ntr=1, restraint_wt=5.0,
+  restraintmask=${mask},
+  ntpr=1000, ntwx=5000, ntwr=10000,
+  nmropt=1,
+ /
+ &wt type='TEMP0', istep1=0, istep2=${Math.round(nvtN*0.8)}, value1=0.0, value2=${S.T}, /
+ &wt type='END', /`;
+ st.push({id:'heat',icon:'nvt',lab:'Heat',title:'Heating (NVT)',
+  why:`A linear ramp from 0 to ${S.T} K over the first 80% of ${S.nvt} ps with a Langevin thermostat, solute held by weak restraints.`,
+  blocks:[F('heat.in',heat,'amber'),C('Heat',R`${X} -O -i heat.in -o heat.out -p system.prmtop -c min2.rst7 -r heat.rst7 -x heat.nc -ref min2.rst7
+
+# Temperature, energies etc. as summary.* files
+process_mdout.perl heat.out`)],
+  check:[`summary.TEMP reaches ${S.T} K and stays there.`,'No “vlimit exceeded” lines in heat.out.']});
+
+ const eqi=`NPT density equilibration, ${S.npt} ps, light restraints
+ &cntrl
+  imin=0, irest=1, ntx=5,
+  nstlim=${nptN}, dt=0.002,
+  ntc=2, ntf=2, cut=10.0,
+  ntb=2, ntp=1, barostat=2, pres0=1.0,
+  ntt=3, gamma_ln=2.0, temp0=${S.T}, ig=-1,
+  ntr=1, restraint_wt=1.0,
+  restraintmask=${mask},
+  ntpr=5000, ntwx=5000, ntwr=50000,
+ /`;
+ st.push({id:'npt',icon:'npt',lab:'Density',title:'Density equilibration (NPT)',
+  why:'The Monte Carlo barostat lets the box shrink to the right density while restraints are weakened.',
+  blocks:[F('equil.in',eqi,'amber'),C('Equilibrate',R`${X} -O -i equil.in -o equil.out -p system.prmtop -c heat.rst7 -r equil.rst7 -x equil.nc -ref heat.rst7
+
+grep "Density" equil.out | tail -5`)],
+  check:['Density levels off near 1.0–1.03 g/cm³.','“Periodic box dimensions have changed too much”: normal early on; restart from the last .rst7 and run NPT in shorter pieces.']});
+
+ const prod=`Production NPT, ${S.ns} ns
+ &cntrl
+  imin=0, irest=1, ntx=5,
+  nstlim=${prodN}, dt=${(S.dt/1000).toFixed(3)},
+  ntc=2, ntf=2, cut=10.0,
+  ntb=2, ntp=1, barostat=2, pres0=1.0,
+  ntt=3, gamma_ln=1.0, temp0=${S.T}, ig=-1,
+  ntpr=${outN}, ntwx=${outN}, ntwr=${outN*10},
+  ioutfm=1, ntxo=2,
+ /`;
+ const pbk=[F('prod.in',prod,'amber')];
+ if(S.dt===4)pbk.push(F('hmr.parmed',`HMassRepartition
+outparm system_hmr.prmtop
+quit`,'leap'));
+ pbk.push(C('Run production',(S.dt===4?R`# Hydrogen mass repartitioning (H masses ~3 Da) makes a 4 fs step stable
+parmed -O -p system.prmtop -i hmr.parmed
+
+`:'')+R`${X} -O -i prod.in -o prod.out -p ${top} -c equil.rst7 -r prod.rst7 -x prod.nc`));
+ pbk.push(O('Next segment',R`# pmemd has no append: chain segments, each starting from the previous restart
+${X} -O -i prod.in -o prod2.out -p ${top} -c prod.rst7 -r prod2.rst7 -x prod2.nc`));
+ st.push({id:'md',icon:'md',lab:'Production',title:'Production run',
+  why:`Restraints off, ${S.ns} ns at ${S.dt} fs on ${gpu?'the GPU with pmemd.cuda':S.nt+' CPU cores'}. Langevin friction is lowered to 1 ps⁻¹: a large γ slows diffusion, which matters for binding and aggregation rates.`,
+  blocks:pbk,
+  check:['Replicas: repeat from heating with ig=-1 (random seed) at least 3 times.',agg?'Run the no-inhibitor control with the same length and number of replicas.':'Production length covers the process you care about, not just a flat RMSD.','List every segment (prod.nc, prod2.nc …) as trajin lines in cpptraj.']});
+
+ st.push({id:'ana',icon:'ana',lab:'Analysis',title:'Re-image, then analyse',
+  why:'cpptraj fixes periodic imaging and strips water for viewing. The Analysis section below has full recipes.',
+  blocks:[F('image.cpptraj',`parm system.prmtop
+trajin prod.nc
+autoimage
+strip :WAT,Na+,Cl- outprefix dry
+trajout prod_dry.nc
+run`,'leap'),C('Prepare the trajectory',R`cpptraj -i image.cpptraj
+
+# View it:  vmd -parm7 dry.system.prmtop -netcdf prod_dry.nc`)],
+  check:['Molecules stay whole and centred when you play the movie.','Analyses start after the early drift; discard the beginning.']});
+ return st;
+}
+
+/* ---------- analysis cards ---------- */
+function anaCards(){
+ const gm=S.engine==='gmx',lig=hasLig(),agg=S.sys==='agg',cx=S.sys==='complex',L=S.lig;
+ const T=agg?'md_whole.xtc':'md_center.xtc',cards=[];
+ const py=R`import numpy as np, networkx as nx, MDAnalysis as mda
+from MDAnalysis.lib.distances import capped_distance
+
+u = mda.Universe(${gm?'"md.tpr", "md_whole.xtc"':'"system.prmtop", "prod.nc"'})
+heavy = u.select_atoms("protein and not name H*")
+pid = heavy.fragindices                 # which peptide each atom belongs to
+peps = np.unique(pid)
+
+with open("aggregation.dat", "w") as out:
+    out.write("# time_ns  largest_cluster  n_clusters\n")
+    for ts in u.trajectory:
+        pairs = capped_distance(heavy.positions, heavy.positions, max_cutoff=4.0,
+                                box=u.dimensions, return_distances=False)
+        i, j = pid[pairs[:, 0]], pid[pairs[:, 1]]
+        g = nx.Graph(); g.add_nodes_from(peps)
+        g.add_edges_from(zip(i[i != j], j[i != j]))
+        sizes = sorted(map(len, nx.connected_components(g)), reverse=True)
+        out.write(f"{ts.time/1000:8.2f} {sizes[0]:4d} {len(sizes):4d}\n")`;
+ const mm=`MM-GBSA on every 10th frame
+&general
+  startframe=1, interval=10, verbose=1,
+/
+&gb
+  igb=5, saltcon=${S.salt.toFixed(3)},
+/`;
+ if(gm){
+  if(!agg)cards.push({t:'Is it stable?',s:['dssp'],d:'RMSD plateau, flexible regions, compactness, surface and secondary structure: the first figures of any paper.',b:[C('Stability',R`# Backbone RMSD vs. the start (a plateau means equilibrated)
+echo "Backbone Backbone" | gmx rms -s md.tpr -f ${T} -o rmsd.xvg -tu ns
+
+# Per-residue flexibility (Cα RMSF)
+echo C-alpha | gmx rmsf -s md.tpr -f ${T} -o rmsf.xvg -res
+
+# Radius of gyration and solvent-accessible surface
+echo Protein | gmx gyrate -s md.tpr -f ${T} -o gyrate.xvg
+echo Protein | gmx sasa -s md.tpr -f ${T} -o sasa.xvg -tu ns
+
+# Secondary structure per residue and counts over time (GROMACS 2023+)
+gmx dssp -s md.tpr -f ${T} -o dssp.dat -num dssp_num.xvg`)]});
+  if(cx)cards.push({t:'Does the ligand stay bound?',s:['hbond'],d:'Pose stability in the protein frame, contacts, hydrogen bonds and short-range interaction energy.',b:[C('Binding',R`# Ligand RMSD after fitting on the protein backbone
+echo "Backbone ${L}" | gmx rms -s md.tpr -f md_center.xtc -o lig_rmsd.xvg -tu ns
+
+# Closest distance and number of protein atoms within 0.4 nm
+echo "Protein ${L}" | gmx mindist -s md.tpr -f md_center.xtc -od mindist.xvg -on numcont.xvg -d 0.4 -tu ns
+
+# Protein–ligand hydrogen bonds (new gmx hbond, GROMACS 2024+; older syntax: gmx hbond-legacy)
+gmx hbond -s md.tpr -f md_center.xtc -r Protein -t ${L} -num hbnum.xvg`)]});
+  if(agg)cards.push({t:'Is it aggregating, and does the inhibitor stop it?',s:['clustsize','dssp'],d:'Largest cluster and number of clusters over time, β-sheet content, contact maps and inhibitor contacts. Compare every curve with the no-inhibitor control.',b:[C('Aggregation',R`# Cluster sizes (peptides count as one when any atoms are within 0.35 nm)
+echo Protein | gmx clustsize -s md.tpr -f md.xtc -mol -cut 0.35 -mc maxclust.xvg -nc nclust.xvg -ac avclust.xvg -hc histo-clust.xvg
+
+# β-sheet growth: per-residue DSSP and counts over time (GROMACS 2023+)
+gmx dssp -s md.tpr -f md_whole.xtc -o dssp.dat -num dssp_num.xvg
+
+# Residue–residue contact map (mean smallest distance)
+echo Protein | gmx mdmat -s md.tpr -f md_whole.xtc -mean dm.xpm -t 0.6
+gmx xpm2ps -f dm.xpm -o dm.eps
+
+# Total peptide surface falls as hydrophobic faces bury
+echo Protein | gmx sasa -s md.tpr -f md_whole.xtc -o sasa.xvg -tu ns`+(lig?R`
+
+# Inhibitor–peptide closest distance and contacts within 0.4 nm
+echo "Protein ${L}" | gmx mindist -s md.tpr -f md_whole.xtc -od mindist.xvg -on numcont.xvg -d 0.4 -tu ns`:'')),F('aggregation.py (any engine)',py,'py')]});
+  if(lig)cards.push({t:'How strongly do they interact?',s:['egrp'],d:'Coulomb and Lennard-Jones energies between protein and '+L+'. Energy groups do not run on GPUs, so this is a CPU rerun of the saved trajectory.',b:[C('Interaction energy',R`cp md.mdp rerun.mdp && echo "energygrps = Protein ${L}" >> rerun.mdp
+gmx grompp -f rerun.mdp -c npt.gro -t npt.cpt -p topol.top -o rerun.tpr
+gmx mdrun -s rerun.tpr -rerun md.xtc -deffnm rerun -nb cpu
+
+printf 'Coul-SR:Protein-${L}\nLJ-SR:Protein-${L}\n0\n' | gmx energy -f rerun.edr -o interaction.xvg`)]});
+  if(!agg)cards.push({t:'Which shapes does it visit?',s:['sham'],d:'Representative structures by clustering, and a free-energy landscape on the first two principal components.',b:[C('Clusters and landscape',R`# GROMOS clustering on backbone RMSD (0.2 nm cut-off), every 100 ps
+echo "Backbone Protein" | gmx cluster -s md.tpr -f md_center.xtc -method gromos -cutoff 0.2 -dt 100 -g cluster.log -cl clusters.pdb
+
+# PCA on Cα atoms, projection on PC1/PC2, then the free-energy surface
+echo "C-alpha C-alpha" | gmx covar -s md.tpr -f md_center.xtc -o eigenval.xvg -v eigenvec.trr
+echo "C-alpha C-alpha" | gmx anaeig -s md.tpr -f md_center.xtc -v eigenvec.trr -first 1 -last 2 -2d pc12.xvg
+gmx sham -f pc12.xvg -ls fel.xpm -notime
+gmx xpm2ps -f fel.xpm -o fel.eps -rainbow red`)]});
+  if(cx)cards.push({t:'Binding free energy (MM-GBSA)',s:['gmmpbsa'],d:'gmx_MMPBSA estimates ΔG from the trajectory. Use it to rank ligands against each other; absolute values are not reliable. Its developers had not fully tested GROMACS 2026 in early 2026, and CHARMM systems need its CHARMM radii and extra care.',b:[F('mmpbsa.in',mm,'leap'),C('gmx_MMPBSA',R`# Default groups: note the numbers of Protein (usually 1) and ${L}
+echo q | gmx make_ndx -f em.gro -o index.ndx
+
+# -cg <receptor group> <ligand group>: replace 13 with the ${L} number printed above
+gmx_MMPBSA -O -i mmpbsa.in -cs md.tpr -ci index.ndx -cg 1 13 -ct md_center.xtc -cp topol.top -o FINAL_RESULTS_MMPBSA.dat -eo FINAL_RESULTS_MMPBSA.csv -nogui`)]});
+ }else{
+  const P='(!:WAT,Na+,Cl-,'+L+')';
+  if(!agg)cards.push({t:'Is it stable?',s:['surf','cppstrip'],d:'RMSD, RMSF, radius of gyration, surface and secondary structure in one cpptraj pass. Add a trajin line for every production segment.',b:[F('stability.cpptraj',`parm system.prmtop
+trajin prod.nc
+autoimage
+rms ToFirst ${P}&@CA,C,N first out rmsd.dat mass
+atomicfluct out rmsf.dat ${P}&@CA byres
+radgyr Rg ${P}&!@H= out rg.dat mass nomax
+surf SASA ${P} out sasa.dat
+secstruct ${P} out dssp.gnu sumout dssp_sum.dat
+run`,'leap'),C('Run',R`cpptraj -i stability.cpptraj`)]});
+  if(cx)cards.push({t:'Does the ligand stay bound?',s:['nc','lie'],d:'Ligand RMSD in the protein frame, contacts, hydrogen bonds and linear-interaction-energy terms.',b:[F('ligand.cpptraj',`parm system.prmtop
+trajin prod.nc
+autoimage
+# fit on the protein backbone, then ligand RMSD without refitting
+rms Fit ${P}&@CA,C,N first
+rms LigRMSD :${L}&!@H= first nofit out lig_rmsd.dat
+# protein atoms within 4 Å of the ligand (native = present in frame 1)
+nativecontacts :${L} ${P} distance 4.0 out lig_contacts.dat
+# hydrogen bonds; rows with ${L} in hbavg.dat are the protein–ligand ones
+hbond HB (!:WAT,Na+,Cl-) out hbnum.dat avgout hbavg.dat
+# Coulomb and van der Waals interaction energy
+lie LIE :${L} ${P} out lie.dat
+run`,'leap'),C('Run',R`cpptraj -i ligand.cpptraj`)]});
+  if(agg)cards.push({t:'Is it aggregating, and does the inhibitor stop it?',s:['cppstrip','surf','nc'],d:'Secondary structure and surface from cpptraj; cluster sizes from the Python script, which reads AMBER files directly. Compare with the no-inhibitor control.',b:[F('agg.cpptraj',`parm system.prmtop
+trajin prod.nc
+autoimage
+secstruct ${P} out dssp.gnu sumout dssp_sum.dat
+surf SASA ${P} out sasa.dat`+(lig?`
+nativecontacts :${L} ${P} distance 4.0 out inhib_contacts.dat`:'')+`
+run`,'leap'),C('Run',R`cpptraj -i agg.cpptraj
+python aggregation.py          # needs MDAnalysis and networkx`),F('aggregation.py',py,'py')]});
+  if(!agg)cards.push({t:'Which shapes does it visit?',s:['cclust'],d:'k-means clustering on backbone atoms; representative structures are written as PDB files.',b:[F('cluster.cpptraj',`parm system.prmtop
+trajin prod.nc
+autoimage
+rms Fit ${P}&@CA,C,N first
+cluster C1 kmeans clusters 5 randompoint maxit 500 rms ${P}&@CA,C,N sieve 10 random out cnumvtime.dat summary clus_summary.dat repout rep repfmt pdb
+run`,'leap'),C('Run',R`cpptraj -i cluster.cpptraj`)]});
+  if(cx)cards.push({t:'Binding free energy (MM-GBSA)',s:['mmpbsa'],d:'MMPBSA.py on dry complex, receptor and ligand topologies. Use it to rank ligands; absolute values are not reliable.',b:[F('mmpbsa.in',mm,'leap'),C('MMPBSA.py',R`ante-MMPBSA.py -p system.prmtop -c complex.prmtop -r receptor.prmtop -l ligand.prmtop -s ':WAT,Na+,Cl-' -n ':${L}' --radii=mbondi2
+
+MMPBSA.py -O -i mmpbsa.in -o FINAL_RESULTS_MMPBSA.dat -sp system.prmtop -cp complex.prmtop -rp receptor.prmtop -lp ligand.prmtop -y prod.nc`)]});
+ }
+ return cards;
+}
+
+
+/* ---------- sources each step was checked against ---------- */
+const SRC={
+ gfield:['GROMACS user guide: force fields (CHARMM36 mdp settings, AMBER ports)','https://gromacs-manual.biophysics.kth.se/2026.0/user-guide/force-fields.html'],
+ gff:['GROMACS reference manual: force fields (GROMOS 1.4 nm cut-off)','https://manual.gromacs.org/2026.1/reference-manual/functions/force-field.html'],
+ g2026:['GROMACS 2026 release notes (AMBER14SB/19SB ports)','https://gromacs-manual.biophysics.kth.se/2026.3/release-notes/2026/major/features.html'],
+ pbc:['GROMACS reference manual: periodic boundary conditions','https://manual.gromacs.org/2023/reference-manual/algorithms/periodic-boundary-conditions.html'],
+ pdb2gmx:['gmx pdb2gmx manual page','https://www.mankier.com/1/gmx-pdb2gmx'],
+ genion:['gmx genion manual page','https://manpages.debian.org/testing/gromacs-data/gmx-genion.1'],
+ c36ions:['CHARMM36 ion names SOD/CLA (GROMACS forum)','https://gromacs.bioexcel.eu/t/error-no-such-moleculetype-na/4318'],
+ c36port:['CHARMM36 February 2026 port announcement','https://gromacs.bioexcel.eu/t/newest-charmm36-port-for-gromacs/868/41'],
+ c36asu:['pdb2gmx with charmm36-feb2026_cgenff-5.0 (ASU research computing)','https://docs.rc.asu.edu/gromacs-charmm36'],
+ cgenffver:['CGenFF version must match the port (J. Lemkul, GROMACS forum)','https://gromacs.bioexcel.eu/t/gromacs-2026-2-duplicate-type-9-dihedral-errors-with-charmm36-feb2026-and-cgenff-5-0/13570'],
+ mack:['MacKerell lab CHARMM force field page','https://mackerell.umaryland.edu/charmm_ff.shtml'],
+ taup:['GROMACS 2024 release notes: default tau-p 5 ps','https://manual.gromacs.org/2025.1/release-notes/2024/major/miscellaneous.html'],
+ tauadv:['tau-t 1 ps and tau-p 5 ps advice (GROMACS forum)','https://gromacs.bioexcel.eu/t/what-is-the-recommended-value-for-tau-p-and-tau-t-with-gromacs2023-0-when-using-pr-and-nh/5840/4'],
+ crescale:['C-rescale samples correct fluctuations (GROMACS forum)','https://gromacs.bioexcel.eu/t/box-size-fluctuations/2378'],
+ pr2025:['GROMACS 2025.4 release notes: Parrinello-Rahman volume fluctuations','https://gromacs-manual.biophysics.kth.se/2026.3/release-notes/2025/2025.4.html'],
+ hmr:['GROMACS 2024 release notes: mass-repartition-factor','https://manual.gromacs.org/2024.1/release-notes/2024/major/performance.html'],
+ hmrname:['mass-repartition-factor spelling (GROMACS forum)','https://gromacs.bioexcel.eu/t/unknown-left-hand-mass-repartitioning-factor-in-parameter-file/8843'],
+ egrp:['Energy groups need a CPU rerun (GROMACS forum)','https://gromacs.bioexcel.eu/t/multiple-energy-groups-is-not-implemented-for-gpus/1327'],
+ hbond:['gmx hbond manual page (2024+ implementation)','https://gromacs-manual.biophysics.kth.se/2026.1/onlinehelp/gmx-hbond.html'],
+ dssp:['gmx dssp manual page','https://manual.gromacs.org/2026.3/onlinehelp/gmx-dssp.html'],
+ clustsize:['gmx clustsize manual page','https://manual.gromacs.org/2023/onlinehelp/gmx-clustsize.html'],
+ sham:['gmx sham manual page','https://manual.gromacs.org/2023/onlinehelp/gmx-sham.html'],
+ gmmpbsa:['gmx_MMPBSA command line','https://valdes-tresanco-ms.github.io/gmx_MMPBSA/dev/gmx_MMPBSA_command-line'],
+ acpype:['ACPYPE usage','https://docs.alliancecan.ca/wiki/ACPYPE'],
+ gaff2:['antechamber and parmchk2 with GAFF2 (BioExcel)','https://docs.bioexcel.eu/2020_06_09_online_ambertools4cp2k/04-parameters/index.html'],
+ abcg2:['ABCG2 vs AM1-BCC in binding free energies (JCIM 2025)','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12606647/'],
+ resp:['RESP and ABCG2 workflow (Amber workshop 2026)','https://yorkgrouptutorials-db4433.gitlab.io/WorkshopTutorials/2026_Amber_Workshop_SSB/Day3/HandsOn6-Param.html'],
+ ligpargen:['LigParGen server','https://traken.chem.yale.edu/ligpargen/'],
+ atb:['Automated Topology Builder','https://atb.uq.edu.au'],
+ pdbfixer:['pdbfixer command-line options','https://manpages.ubuntu.com/manpages/noble/man1/pdbfixer.1.html'],
+ pdb4amber:['Amber: preparing PDB files with pdb4amber','https://ambermd.org/tutorials/basic/tutorial9/index.php'],
+ amb5:['Amber tutorial 5: pdb4amber --dry --reduce, antechamber','https://ambermd.org/tutorials/basic/tutorial5'],
+ ambff:['Amber protein force fields (ff19SB with OPC)','https://ambermd.org/AmberModels_proteins.php'],
+ leap:['Amber LEaP fundamentals (disulfide bonds)','https://ambermd.org/tutorials/pengfei/index.php'],
+ ions:['Salt from the water count; SLTCAP','https://computecanada.github.io/molmodsim-amber-md-lesson/12-Adding_Ions/index.html'],
+ packmol:['PACKMOL user guide','https://m3g.github.io/packmol/userguide.shtml'],
+ amb13:['Amber tutorial 13: minimisation and relaxation','https://ambermd.org/tutorials/basic/tutorial13/index.php'],
+ amb26:['Amber tutorial: TEMP0 heating ramp, density with barostat=2','https://ambermd.org/tutorials/advanced/tutorial26/section1.php'],
+ ambhmr:['Amber tutorial 12: hydrogen mass repartitioning','https://ambermd.org/tutorials/basic/tutorial12/index.php'],
+ parmed:['ParmEd command line','https://parmed.github.io/ParmEd/html/parmed.html'],
+ cppstrip:['cpptraj strip and secstruct','https://amberhub.chpc.utah.edu/category/cpptraj/action-commands/page/9'],
+ nc:['cpptraj nativecontacts','https://amberhub.chpc.utah.edu/nativecontacts/'],
+ lie:['cpptraj lie','https://amberhub.chpc.utah.edu/lie/'],
+ surf:['cpptraj surf','https://amberhub.chpc.utah.edu/surf/'],
+ cclust:['cpptraj cluster','https://amberhub.chpc.utah.edu/cluster/'],
+ mmpbsa:['Amber MMPBSA.py tutorial','https://ambermd.org/tutorials/advanced/tutorial3/py_script/section1.php'],
+ pull:['GROMACS reference manual: non-equilibrium pulling','https://manual.gromacs.org/2022/reference-manual/special/pulling.html'],
+ lemumb:['Umbrella sampling tutorial (J. Lemkul)','http://www.mdtutorials.com/gmx/umbrella/index.html'],
+ wham:['g_wham / gmx wham options','https://manpages.ubuntu.com/manpages/trusty/man1/g_wham.1.html'],
+ awhtut:['AWH tutorial: the basics','https://tutorials.gromacs.org/docs/awh-basic.html'],
+ awhmdp:['AWH .mdp options','https://manual.gromacs.org/current/user-guide/mdp-options.html'],
+ remd:['GROMACS replica exchange (algorithms)','https://manual.gromacs.org/current/reference-manual/algorithms/replica-exchange.html'],
+ tgen:['Temperature generator for REMD (Patriksson & van der Spoel)','https://www.virtualchemistry.org/remd-temperature-generator'],
+ demux:['demux.pl and trjcat -demux (GROMACS forum)','https://gromacs.bioexcel.eu/t/the-website-creating-remd-replicas-is-not-accessible/1174'],
+ plumedgmx:['GROMACS: using PLUMED (native interface)','https://gromacs-manual.biophysics.kth.se/2025.1/reference-manual/special/plumed.html'],
+ plumedlim:['Limitations of the bundled PLUMED interface (GROMACS 2026)','https://gromacs-manual.biophysics.kth.se/2026.3/reference-manual/special/plumed.html'],
+ plumedss:['PLUMED secondary-structure variables and OPES','https://www.plumed.org/doc-master/user-doc/html/module_pytorch/'],
+ hrex:['-hrex needs the patched interface, not the bundled one (GROMACS forum)','https://gromacs.bioexcel.eu/t/two-replicas-have-identical-temperatures-error-during-rest2-simulation-in-gromacs-2025/13386'],
+ rest2:['REST2 implementation not yet ported to recent GROMACS (PLUMED users)','https://groups.google.com/g/plumed-users/c/CFqS3QAc6SE'],
+ colvars:['GROMACS: Colvars module and its mdp options','https://manual.gromacs.org/2025.3/reference-manual/special/colvars.html'],
+ colvarsref:['Colvars reference manual for GROMACS','https://colvars.github.io/master/colvars-refman-gromacs.html'],
+ ambus:['Amber tutorial 17: umbrella sampling','https://ambermd.org/tutorials/advanced/tutorial17/section2.php'],
+ nmropt:['Time-varying NMR restraints (ifvari, r2a, rk2a)','https://structbio.vanderbilt.edu/archives/amber-archive/2007/2158.php'],
+ grossfield:['WHAM: the half-k convention and the metadata format','https://pmflib.ncbr.muni.cz/wiki6/index.php/Rst-wham'],
+ wham2:['Grossfield WHAM implementation','http://membrane.urmc.rochester.edu/?page_id=126'],
+ amremd:['Amber tutorial 7: replica exchange','https://ambermd.org/tutorials/advanced/tutorial7/index.php'],
+ gamd:['GaMD in Amber: tutorial and input parameters','https://www.med.unc.edu/pharm/miaolab/resources/gamd/tutorial'],
+ gamdman:['GaMD manual: the algorithm and the counters','https://www.med.unc.edu/pharm/miaolab/resources/gamd/manual/'],
+ pyrew:['PyReweighting: weights.dat format and command lines','https://www.med.unc.edu/pharm/miaolab/resources/PyReweighting'],
+ plumedamber:['PLUMED in pmemd: plumed=1, plumedfile','https://plumed.org/doc-v2.6/user-doc/html/amber18.html'],
+ nnpot:['GROMACS neural network potentials (NNPot)','https://gromacs-manual.biophysics.kth.se/2025.1/reference-manual/special/nnpot.html'],
+ nnpot26:['NNPot in GROMACS 2026: link atoms and LibTorch','https://gromacs-manual.biophysics.kth.se/2026.2/reference-manual/special/nnpot.html'],
+ nnpotfaq:['Running an ANI model in GROMACS 2025 (forum thread)','https://gromacs.bioexcel.eu/t/how-to-use-neural-network-potentials-in-gromacs-2025/12108'],
+ openmmml:['openmm-ml: createMixedSystem','https://github.com/openmm/openmm-ml'],
+ ani:['MACE-OFF23: elements covered and training level','https://arxiv.org/html/2312.15211v2'],
+ espaloma:['openmmforcefields: espaloma-0.3.2 generator','https://www.github.com/openmm/openmmforcefields'],
+ espalomapaper:['espaloma-0.3: ML molecular mechanics for proteins and ligands','https://arxiv.org/pdf/2307.07085'],
+ mlcolvar:['mlcolvar: training and deploying ML collective variables','https://mlcolvar.readthedocs.io/en/latest/'],
+ plumedtorch:['PLUMED pytorch module (PYTORCH_MODEL)','https://www.plumed.org/doc-master/user-doc/html/module_pytorch/'],
+ deeptime:['deeptime: maximum-likelihood MSMs','https://deeptime-ml.github.io/trunk/notebooks/mlmsm.html'],
+ deeptica:['deeptime TICA','https://deeptime-ml.github.io/trunk/api/generated/deeptime.decomposition.TICA.html'],
+ mda:['MDAnalysis','https://www.mdanalysis.org'],
+ sklearn:['scikit-learn: permutation importance','https://scikit-learn.org/stable/modules/permutation_importance.html'],
+ boltz:['Boltz: prediction with an affinity block','https://pypi.org/project/boltz/'],
+ bioemu:['BioEmu: sampling equilibrium ensembles','https://github.com/microsoft/BioEmu'],
+ af3:['AlphaFold 3 inference code','https://github.com/google-deepmind/alphafold3'],
+ ffagg:['Force fields change the simulated aggregation pathway (JCIM 2020)','https://www.pubmed.gov/33174726/'],
+ ffagg2:['Markov-state comparison of seven force fields for A-beta (Chem. Sci. 2021)','https://pubs.rsc.org/en/content/articlepdf/2021/sc/d0sc04657d'],
+ ambmodels:['Amber protein force fields and water pairings','https://ambermd.org/AmberModels_proteins.php'],
+ g26ff:['Force fields in GROMACS 2026 (AMBER19SB needs OPC or OPC3)','https://gromacs-manual.biophysics.kth.se/2026.0/user-guide/force-fields.html'],
+ g26rel:['GROMACS 2026: ff14SB and ff19SB ports, CMAPs, LEaP reordering','https://gromacs-manual.biophysics.kth.se/2026.1/release-notes/2026/major/features.html'],
+ water26:['pdb2gmx -water now offers opc, opc3 and tip4pew','https://manpages.debian.org/experimental/gromacs-data/gmx-pdb2gmx.1.en.html'],
+ opcgro:['No opc.gro ships with GROMACS (forum thread)','https://gromacs.bioexcel.eu/t/opc-gro-available-on-github/13380'],
+ a19forum:['AMBER19SB in GROMACS 2026: no mdp changes needed','https://gromacs.bioexcel.eu/t/your-review-on-amber19sb-md-in-gromacs2026/13167']
+};
+const SRCMAP={
+ gmx:{prep:['pdbfixer'],lig:{amber:['gaff2','acpype','resp','abcg2'],charmm:['c36port','cgenffver','mack'],gromos:['atb','gff'],opls:['ligpargen']},top:['gfield','pdb2gmx','c36asu','g2026','g26rel','water26','a19forum'],box:['pbc','opcgro'],ions:['genion','c36ions'],em:['gfield','gff'],nvt:['tauadv','gfield'],npt:['taup','tauadv','crescale'],md:['hmr','hmrname','pr2025'],ana:['hbond','dssp']},
+ amber:{prep:['amb5','pdb4amber'],lig:['gaff2','resp','abcg2'],leap:['ambff','leap','ions','packmol','ambmodels'],em:['amb13'],heat:['amb26'],npt:['amb26'],md:['ambhmr','parmed'],ana:['cppstrip']}
+};
+const FFN={
+ amber19sb:'New in GROMACS 2026 as a port of Amber ff19SB. It carries amino-acid-specific backbone CMAP terms, so grompp applies LEaP dihedral reordering and pdb2gmx renames residues to match; pair it only with OPC or OPC3. No .mdp change is needed relative to AMBER14SB. GROMACS ships no opc.gro, so solvate from the 4-site tip4p.gro and let NPT fix the density; if solvate reports too few replaceable molecules, enlarge the box or build the solvent in tleap instead.',
+ amber14sb:'New in GROMACS 2026 as a port of Amber ff14SB, whose backbone correction was fitted for TIP3P; the port also ships OPC, OPC3 and TIP4P-Ew. Both ports are recent, so check energies against a short tleap-built run of the same system before a long production run.',
+ oplsaa:'For all-atom setups the GROMACS manual suggests OPLS-AA/L when unsure; take run parameters from the original OPLS literature. Benchmarks on amyloid fragments do not recommend it for aggregation.',
+ gromos54a7:'GROMOS-96 needs rvdw of at least 1.4 nm. It was parameterised with a twin-range scheme, so densities can differ slightly with a single cut-off. Benchmarks on amyloid fragments do not recommend it for aggregation.'
+};
+const FFNOTE={
+ charmm:'The MacKerell lab recommends the LJ-PME variant of the port; the force-switch variant used here follows the CHARMM36 settings in the GROMACS documentation. Use the port folder that matches the CGenFF version of your ligand.',
+ amber:'GROMACS 2026 also ships AMBER14SB and AMBER19SB ports, marked validation pending; use AMBER19SB with OPC or OPC3 water.',
+ gromos:'GROMOS-96 needs rvdw of at least 1.4 nm. It was parameterised with a twin-range scheme, so densities can differ slightly with a single cut-off.',
+ opls:'For all-atom setups the GROMACS manual suggests OPLS-AA/L when unsure; take run parameters from the original OPLS literature.'
+};
+const srcHTML=keys=>keys&&keys.length?'Checked against: '+keys.filter(k=>SRC[k]).map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join('; ')+'.':'';
+function stepSrc(id){
+ const m=SRCMAP[S.engine][id];
+ if(!m)return [];
+ if(Array.isArray(m))return m;
+ return m[FFG[S.ffg].fam]||[];
+}
+
+/* ---------- static tables ---------- */
+const CMP=[
+['Build the topology','gmx pdb2gmx','tleap: loadpdb, saveamberparm'],
+['Ligand parameters','acpype (GAFF2), cgenff_charmm2gmx (CGenFF)','antechamber + parmchk2'],
+['Box and water','gmx editconf, gmx solvate','solvateOct, solvateBox'],
+['Ions','gmx genion','addIons, addIonsRand'],
+['Many copies of a molecule','gmx insert-molecules','packmol with add_amber_ter'],
+['Run settings','.mdp → gmx grompp → .tpr','mdin (&cntrl namelist)'],
+['MD engine','gmx mdrun','pmemd.cuda, pmemd.MPI, sander'],
+['Topology files','.top + .itp','.prmtop (parm7)'],
+['Coordinates and restarts','.gro, .cpt','.inpcrd, .rst7'],
+['Trajectory','.xtc (compressed), .trr','.nc (NetCDF)'],
+['Energies','.edr → gmx energy','mdout → process_mdout.perl'],
+['Length and time step','nsteps, dt (ps)','nstlim, dt (ps)'],
+['Output frequency','nstxout-compressed','ntwx'],
+['Position restraints','define = -DPOSRES, posre.itp, grompp -r','ntr=1, restraintmask, restraint_wt, -ref'],
+['Thermostat','tcoupl = V-rescale','ntt=3 (Langevin), gamma_ln'],
+['Barostat','pcoupl = C-rescale or Parrinello-Rahman','ntb=2, ntp=1, barostat=2 (Monte Carlo)'],
+['Cut-off','rcoulomb, rvdw (nm)','cut (Å)'],
+['Units','nm, kJ/mol, ps','Å, kcal/mol, ps'],
+['4 fs time step','mass-repartition-factor = 3 (2024+)','parmed HMassRepartition'],
+['Continue a run','mdrun -cpi md.cpt','irest=1, ntx=5, -c previous.rst7'],
+['Fix periodic images','gmx trjconv -pbc mol -center','cpptraj autoimage'],
+['Analysis','gmx rms, rmsf, gyrate, hbond, dssp …','cpptraj'],
+['MM-GBSA','gmx_MMPBSA','MMPBSA.py'],
+['Pulling / steered MD','pull code in the .mdp','nmropt=1 with a DISANG file (ifvari=1)'],
+['Umbrella sampling','pull-coord1-type = umbrella, then gmx wham','DISANG restraints + DUMPAVE, then Grossfield wham'],
+['Adaptive bias, no windows','AWH (awh = yes)','GaMD (igamd) or PLUMED metadynamics'],
+['Temperature replica exchange','mdrun -multidir ... -replex N','pmemd.MPI -ng N -rem 1 -groupfile'],
+['Solute tempering (REST2)','patched build + plumed partial_tempering + -hrex','not available; use GaMD or PLUMED'],
+['Collective-variable library','PLUMED (bundled 2025+) or Colvars (bundled 2024+)','PLUMED built into pmemd since Amber 20'],
+['ML potential on a subsystem','nnpot-active with a TorchScript model','via OpenMM (openmm-ml) from the prmtop'],
+['Reweighting a biased run','gmx wham, gmx awh, plumed sum_hills','PyReweighting (cumulant expansion)']];
+
+const ERR=[
+['gmx',"Residue 'XXX' not found in residue topology database",'pdb2gmx only knows residues defined in the force field. Ligands, cofactors and modified residues are not in it, and some names differ between families (HSD vs HID).','Remove the molecule before pdb2gmx and parameterise it separately; rename standard residues to the names your force field uses.'],
+['gmx','No such moleculetype NA (or CL) with CHARMM36','Since the July 2021 port, CHARMM36 names its ions SOD and CLA.','Use genion -pname SOD -nname CLA, or match the names in the port\'s ions.itp.'],
+['gmx','Atom X in residue YYY not found in rtp entry','Atom names in the PDB differ from the force field, most often hydrogens or terminal oxygens.','Use -ignh so pdb2gmx rebuilds hydrogens; rename heavy atoms; check the -ter choices for termini.'],
+['gmx','There were N missing atoms / Long bonds and/or missing atoms','Incomplete side chains or gaps in the chain.','Rebuild with PDBFixer or MODELLER. Never use -missing for a production system.'],
+['gmx','Invalid order for directive atomtypes','The ligand [ atomtypes ] block comes after a [ moleculetype ].','Include the ligand atom types (or .prm) directly after the forcefield.itp include, before the protein.'],
+['gmx','No such moleculetype LIG','[ molecules ] names a molecule that is never defined, or the names differ.','Include the ligand .itp and make the name under [ molecules ] match its [ moleculetype ] exactly.'],
+['gmx','number of coordinates in coordinate file does not match topology','[ molecules ] counts or their order differ from the .gro.','Typical after ligand merging, insert-molecules or running solvate/genion with another topol.top. Fix the counts and order.'],
+['both','System has non-integer total charge','Usually the ligand: -nc does not match the real protonation, or charges were rounded.','Sum the ligand charges, fix the protonation, re-run antechamber with the right -nc.'],
+['gmx','The cut-off length is longer than half the shortest box vector','The box is too small for the cut-off, from too small a gap or a box that collapsed in NPT.','Increase editconf -d and check the density during NPT.'],
+['gmx','LINCS WARNING / Water molecule can not be settled / segmentation fault','The system is blowing up: clashes left after minimisation, bad ligand parameters, a too-large time step or missing restraints.','Check that EM converged, look at the atoms named in the warning, equilibrate longer with restraints, try dt = 1 fs to locate the problem.'],
+['gmx','Too many warnings (grompp)','grompp found settings it considers risky.','Read each warning. Use -maxwarn only for a warning you understand, never to silence an unknown one.'],
+['gmx','Unknown left-hand \'mass-repartitioning-factor\' in parameter file','A typo in the GROMACS 2024.0/2024.1 manual; the real option name differs by one word.','Write mass-repartition-factor (GROMACS 2024 or newer).'],
+['gmx','Multiple energy groups is not implemented for GPUs','energygrps in the .mdp of a GPU run.','Run without energy groups, then recompute them with gmx mdrun -rerun on the CPU (see the interaction-energy recipe).'],
+['gmx','Duplicate dihedral parameters or Invalid directive impropertypes after cgenff_charmm2gmx','The ligand .str came from an older CGenFF version than the CHARMM36 port.','Regenerate the .str with CGenFF 5.0 (server default) for the Feb 2026 port, or delete the duplicates from the .prm.'],
+['gmx','Update and constraints on a GPU is currently not supported','-update gpu with a setup the GPU path lacks (free-energy runs, some constraint setups).','Drop -update gpu for that run.'],
+['amber','FATAL: Atom .R<LIG 1>.A<H12 24> does not have a type','Atom names in the PDB do not match the LIG unit from the MOL2, so tleap created new untyped atoms.','Make the PDB from LIG.mol2 (antechamber -fo pdb) or rename atoms; the unit name must equal the residue name.'],
+['amber','Could not find bond parameter for: ca - n3','GAFF2 terms missing: the frcmod was not loaded or parmchk2 was not run.','loadamberparams LIG.frcmod before saveamberparm.'],
+['amber','Unknown residue / Created a new atom named …','Names tleap does not know: HIS instead of HID/HIE/HIP, unusual hydrogen names, missing caps.','Run pdb4amber; rename HIS by protonation state; remove hydrogens (pdb4amber -y) so tleap adds its own.'],
+['amber','vlimit exceeded / NaN energies','Bad contacts or a too-large time step.','Minimise more (sander first), check restraint masks, and use the HMR prmtop whenever dt = 4 fs.'],
+['amber','Periodic box dimensions have changed too much from their initial values','pmemd.cuda sets its grid once; the density changed a lot during NPT.','Restart from the latest .rst7; run early NPT in shorter pieces.'],
+['amber','cudaGetDeviceCount failed / no CUDA-capable device','Driver and CUDA toolkit mismatch, or no GPU visible to the job.','Check nvidia-smi and CUDA_VISIBLE_DEVICES; on a CPU-only machine use pmemd.MPI or sander.']];
+
+
+const FFTAB=[
+ ['amber19sb','Amber ff19SB','OPC, or OPC3 to save time','Amber: <code>leaprc.protein.ff19SB</code>; GROMACS 2026: <code>-ff amber19sb</code>','Amber&rsquo;s current protein recommendation. Amino-acid-specific backbone CMAP terms; up to 33&nbsp;% more expensive than ff14SB/TIP3P, and expected to be more accurate.'],
+ ['amber14sb','Amber ff14SB','TIP3P','Amber: <code>leaprc.protein.ff14SB</code>; GROMACS 2026: <code>-ff amber14sb</code>','The long-standing default, and the reference point for most published protocols. Its backbone correction was fitted with TIP3P.'],
+ ['ff14sbonlysc','Amber ff14SBonlysc','OPC3','Amber: <code>leaprc.protein.ff14SBonlysc</code>','ff14SB without the TIP3P-specific backbone correction: the cheapest 3-site pairing, and Amber&rsquo;s choice for implicit solvent (igb=8).'],
+ ['amber99sbildn','AMBER99SB-ILDN','TIP3P; TIP4P-D for disordered chains','GROMACS: <code>-ff amber99sb-ildn</code>','Older, but with TIP4P-D one of the two combinations a 30&nbsp;&micro;s Markov-state comparison found suitable for full-length A&beta;.'],
+ ['charmm36','CHARMM36m','CHARMM-modified TIP3P','GROMACS: MacKerell port (Feb 2026, CGenFF 5.0); native in CHARMM, NAMD and OpenMM','Built with disordered proteins in mind and widely used for aggregation. Needs force-switch van der Waals between 1.0 and 1.2&nbsp;nm.'],
+ ['oplsaa','OPLS-AA/L','TIP4P','GROMACS: <code>-ff oplsaa</code>','Organic liquids and small molecules. Amyloid benchmarks do not recommend it for aggregation.'],
+ ['gromos54a7','GROMOS 54A7','SPC','GROMACS: <code>-ff gromos54a7</code>','United atom, so cheap for large boxes. Amyloid benchmarks do not recommend it for aggregation.'],
+ ['_gaff2','GAFF2 (ligands)','follows the protein','<code>antechamber</code> + <code>parmchk2</code>; <code>acpype</code> for GROMACS','Ligands in the AMBER family, with AM1-BCC, ABCG2 or RESP charges.'],
+ ['_cgenff','CGenFF 5.0 (ligands)','CHARMM-modified TIP3P','CGenFF server or program; <code>cgenff_charmm2gmx</code>','Ligands in the CHARMM family. Penalties above 10 mean the analogy is weak and the parameters need checking.'],
+ ['_esp','espaloma-0.3.2','any OpenMM water','<code>openmmforcefields</code>: EspalomaTemplateGenerator','A graph neural network that assigns ordinary MM parameters from the molecular graph, so the run costs the same as MM. Covers small molecules, proteins and RNA in one model.'],
+ ['_ani','ANI-2x and MACE-OFF23 (ML potentials)','MM water around the ML region','GROMACS 2025+ NNPot; OpenMM-ML','Replace the energy function itself for a subsystem, at close to DFT accuracy. ANI-2x covers H, C, N, O, F, S and Cl; MACE-OFF23 adds P, Br and I for neutral organic molecules.']
+];
+
+/* ---------- calculators ---------- */
+const DOL='$';                      /* a literal $ inside template strings */
+const C2D={tmin:300,tmax:420,nrep:16,usA:0.5,usB:2.0,usD:0.1,usk:1000,usns:10,days:7,tc:10,bar:40,gam:10,awhL:2.5,awhD:5e-5,qs:0};
+let C2=Object.assign({},C2D);
+try{const c=JSON.parse(localStorage.getItem('mdwiz1c')||'null');if(c&&typeof c==='object')for(const k in C2D)if(k in c)C2[k]=Number(c[k])}catch(e){}
+const saveC=()=>{try{localStorage.setItem('mdwiz1c',JSON.stringify(C2))}catch(e){}};
+const CLIM={tmin:[200,500],tmax:[200,600],nrep:[2,128],usA:[0,20],usB:[0,20],usD:[0.01,2],usk:[1,1e6],usns:[0.1,1e4],days:[0.1,3650],tc:[0.01,500],bar:[1,500],gam:[2,100],awhL:[0.1,20],awhD:[1e-6,1]};
+function clampC(){
+ for(const k in CLIM){let v=Number(C2[k]);if(!isFinite(v))v=C2D[k];C2[k]=Math.min(CLIM[k][1],Math.max(CLIM[k][0],v))}
+ C2.nrep=Math.round(C2.nrep);
+ if(C2.tmax<=C2.tmin)C2.tmax=C2.tmin+1;
+ if(C2.usB<=C2.usA)C2.usB=C2.usA+C2.usD;
+}
+const KB=0.0083144626;                                  /* kJ/mol/K */
+const KCAL=4.184;                                        /* kJ per kcal */
+const NW=33.42;                                          /* bulk water molecules per nm3 (55.5 M) */
+const d1=x=>x.toFixed(1),d2=x=>x.toFixed(2),d3=x=>x.toFixed(3);
+const hhd=d=>d<1?d1(d*24)+' h':d<365?d1(d)+' d':d1(d/365)+' y';
+const ladder=()=>{const n=C2.nrep,r=C2.tmax/C2.tmin;return Array.from({length:n},(_,i)=>C2.tmin*Math.pow(r,i/(n-1)))};
+const ni=(k,lab,st,src)=>`<label>${lab}<input type="number" data-${src||'c'}="${k}" value="${(src==='s'?S:C2)[k]}" step="${st}"></label>`;
+const rowsHTML=r=>`<dl class="res">${r.map(x=>`<dt>${x[0]}</dt><dd${x[2]?' class="hi"':''}>${x[1]}</dd>`).join('')}</dl>`;
+
+function renderCalc(){
+ const gm=S.engine==='gmx';
+ const steps=S.ns*1e6/S.dt, frames=S.ns*1000/S.every, days=S.ns/S.perf;
+ const bpa=gm?4:12, tsize=frames*S.atoms*bpa;
+ const kT=KB*S.T;
+ const L=S.boxnm, vol=L*L*L, cNow=S.npep/(0.6022*vol)*1000;
+ const nIon=Math.max(0,Math.round(S.nwat*S.salt/55.5));
+ const nWin=Math.max(1,Math.floor((C2.usB-C2.usA)/C2.usD+1e-9)+1);
+ const sig=Math.sqrt(kT/C2.usk), kRec=4*kT/(C2.usD*C2.usD);
+ const rk2=C2.usk/(2*KCAL*100), whamK=C2.usk/(KCAL*100);
+ const T=ladder(), dT=T[1]-T[0], lam=T.map(t=>C2.tmin/t);
+ const gamT=C2.gam*S.T, dTemp=(C2.gam-1)*S.T;
+ const height=1.2*kT, pace=500, dep=height/(pace*S.dt/1000);
+ const cover=C2.awhL*C2.awhL/(2*C2.awhD)/1000;
+ const cards=[];
+
+ cards.push(`<div class="calc"><h3>Run planner</h3><p>The four figures in the blue band, with the arithmetic shown. These inputs are the Settings fields, so editing one here rewrites the whole page.</p>
+ <div class="cg">${ni('ns','Production (ns)','any','s')}${ni('dt','Time step (fs)','1','s')}${ni('every','Save every (ps)','1','s')}${ni('atoms','Atoms','1000','s')}${ni('perf','Speed (ns/day)','any','s')}</div>
+ ${rowsHTML([
+  [gm?'nsteps':'nstlim',fmt(steps),1],
+  ['Frames written',fmt(frames)],
+  ['Wall time, one run',hhd(days),1],
+  [gm?'.xtc size (4 B/atom/frame)':'.nc size (12 B/atom/frame)',tsize<1e9?fmt(tsize/1e6)+' MB':d1(tsize/1e9)+' GB'],
+  ['Energy + log, roughly',fmt(frames*0.0006)+' MB'],
+  ['Per 24 h of queue',d1(S.perf)+' ns']])}
+ <p class="note">steps = ns &times; 10<sup>6</sup> / dt(fs); frames = ns &times; 1000 / save interval; wall time = ns / (ns per day).</p></div>`);
+
+ cards.push(`<div class="calc"><h3>Performance converter</h3><p>Read the real ns/day from the last lines of your log or mdout, then convert. The target row answers &ldquo;what speed do I need?&rdquo;.</p>
+ <div class="cg">${ni('perf','Speed (ns/day)','any','s')}${ni('days','Budget (days)','0.5')}</div>
+ ${rowsHTML([
+  ['Hours per ns',d2(24/S.perf)],
+  ['Steps per second',fmt(S.perf*1e6/S.dt/86400)],
+  ['&micro;s per day',d3(S.perf/1000)],
+  ['Reachable in the budget',d1(S.perf*C2.days)+' ns',1],
+  ['Speed needed for '+S.ns+' ns',d1(S.ns/C2.days)+' ns/day',1],
+  ['Days for '+S.ns+' ns',hhd(days)]])}
+ <p class="note">A 4 fs time step with hydrogen mass repartitioning roughly doubles ns/day at the same cost per step; writing frames more often than every 10 ps mostly buys disk use.</p></div>`);
+
+ cards.push(`<div class="calc"><h3>Replica ladder (T-REMD and REST2)</h3><p>Geometric spacing, which keeps the acceptance roughly equal along the ladder. REST2 scales the solute Hamiltonian instead of the temperature, so the same ladder becomes a list of &lambda; factors.</p>
+ <div class="cg">${ni('tmin','T lowest (K)','1')}${ni('tmax','T highest (K)','1')}${ni('nrep','Replicas','1')}</div>
+ ${rowsHTML([
+  ['First gap, T<sub>2</sub> &minus; T<sub>1</sub>',d2(dT)+' K',1],
+  ['Gap as a fraction of T',d2(100*dT/C2.tmin)+' %'],
+  ['Last gap',d2(T[C2.nrep-1]-T[C2.nrep-2])+' K'],
+  ['&lambda; range (REST2)',d3(lam[C2.nrep-1])+' &ndash; 1.000'],
+  ['Aggregate sampling',fmt(C2.nrep*S.ns)+' ns',1],
+  ['Wall time (all replicas at once)',hhd(days)],
+  ['GPU-days of compute',d1(C2.nrep*days),1]])}
+ <p class="note">T<sub>i</sub> = T<sub>1</sub>(T<sub>N</sub>/T<sub>1</sub>)<sup>(i&minus;1)/(N&minus;1)</sup>; &lambda;<sub>i</sub> = T<sub>1</sub>/T<sub>i</sub>. For an all-atom box in explicit water the gap that gives 20&ndash;30&nbsp;% acceptance is only a few kelvin near 300&nbsp;K and shrinks as the square root of the atom count, so size the ladder with the Patriksson&ndash;van&nbsp;der&nbsp;Spoel generator, then check the exchange statistics in your own log before trusting the run.</p></div>`);
+
+ cards.push(`<div class="calc"><h3>Umbrella windows and spring constants</h3><p>Windows along a distance coordinate, the width each spring allows, and the same constant in the three conventions that trip people up.</p>
+ <div class="cg">${ni('usA','&xi; start (nm)','0.1')}${ni('usB','&xi; end (nm)','0.1')}${ni('usD','Spacing (nm)','0.01')}${ni('usk','k (kJ/mol/nm&sup2;)','100')}${ni('usns','ns per window','1')}</div>
+ ${rowsHTML([
+  ['Windows',String(nWin),1],
+  ['Total sampling',fmt(nWin*C2.usns)+' ns',1],
+  ['Window width &sigma; = &radic;(k<sub>B</sub>T/k)',d3(sig)+' nm'],
+  ['Spacing in units of &sigma;',d2(C2.usD/sig)],
+  ['k for spacing = 2&sigma;',fmt(kRec)+' kJ/mol/nm&sup2;',1],
+  ['AMBER rk2 / rk3',d3(rk2)+' kcal/mol/&Aring;&sup2;'],
+  ['WHAM metadata spring',d3(whamK)+' kcal/mol/&Aring;&sup2;']])}
+ <p class="note">GROMACS and WHAM write the bias as &frac12;k(&xi;&minus;&xi;<sub>0</sub>)&sup2;; AMBER&rsquo;s rk2 leaves out the &frac12;, so the number you put in a WHAM metadata file is twice rk2. Aim for spacing near 2&sigma; and check <code>histo.xvg</code>: neighbouring histograms must overlap.</p></div>`);
+
+ cards.push(`<div class="calc"><h3>Box, copies and concentration</h3><p>For an aggregation box: how many peptide copies a concentration implies, and how big the system becomes.</p>
+ <div class="cg">${ni('boxnm','Cubic edge (nm)','0.5','s')}${ni('npep','Copies','1','s')}${ni('tc','Target (mM)','1')}</div>
+ ${rowsHTML([
+  ['Box volume',fmt(vol)+' nm&sup3;'],
+  ['Concentration of '+S.npep+' copies',d2(cNow)+' mM',1],
+  ['Copies for '+C2.tc+' mM',String(Math.max(1,Math.round(C2.tc*0.6022*vol/1000))),1],
+  ['Edge for '+S.npep+' copies at '+C2.tc+' mM',d2(Math.cbrt(S.npep*1000/(C2.tc*0.6022)))+' nm'],
+  ['Waters if fully solvated',fmt(vol*NW)],
+  ['Atoms, 3-site water only',fmt(vol*NW*3)]])}
+ <p class="note">c[mM] = N / (0.6022 &times; V[nm&sup3;]) &times; 1000. Experiments on amyloid peptides run at micromolar, simulations at millimolar: say so in the paper, and keep the control and inhibitor boxes the same size.</p></div>`);
+
+ cards.push(`<div class="calc"><h3>Ions and salt</h3><p>Neutralising ions plus background salt. ${gm?'In GROMACS, <code>genion -conc</code> works out the count from the cell volume in the .tpr instead, and <code>-neutral</code> adds the counter-ions.':'In Amber you count the waters tleap reports and convert.'}</p>
+ <div class="cg">${ni('nwat','Waters','100','s')}${ni('salt','Salt (M)','0.01','s')}${ni('q','Solute charge','1','s')}</div>
+ ${rowsHTML([
+  ['NaCl pairs from the water count',String(nIon),1],
+  ['Neutralising ions',(S.q>0?String(S.q)+' Cl&minus;':S.q<0?String(-S.q)+' Na+':'none')],
+  ['Total Na+',String(nIon+(S.q<0?-S.q:0))],
+  ['Total Cl&minus;',String(nIon+(S.q>0?S.q:0))],
+  ['Effective salt after neutralising',d3((nIon+Math.abs(S.q)/2)*55.5/Math.max(1,S.nwat))+' M']])}
+ <p class="note">pairs = waters &times; M / 55.5, where 55.5 M is the molarity of pure water. This ignores the solute&rsquo;s own charge cloud; SLTCAP corrects for it and is worth using for a highly charged peptide.</p></div>`);
+
+ cards.push(`<div class="calc"><h3>Bias planner: metadynamics and AWH</h3><p>Starting values for a well-tempered run, and how long a diffusive crossing of the coordinate takes before any bias has built up.</p>
+ <div class="cg">${ni('bar','Barrier (kJ/mol)','5')}${ni('gam','Bias factor &gamma;','1')}${ni('awhL','CV range (nm)','0.1')}${ni('awhD','D (nm&sup2;/ps)','1e-5')}</div>
+ ${rowsHTML([
+  ['k<sub>B</sub>T at '+S.T+' K',d2(kT)+' kJ/mol'],
+  ['HEIGHT, start at 1.2 k<sub>B</sub>T',d2(height)+' kJ/mol',1],
+  ['&gamma; that reaches the barrier',String(Math.max(2,Math.ceil(C2.bar/kT)))+' (&gamma; k<sub>B</sub>T &ge; barrier)',1],
+  ['&Delta;T of the CV at &gamma; = '+C2.gam,fmt(dTemp)+' K'],
+  ['Effective CV temperature',fmt(gamT)+' K'],
+  ['Deposition rate at PACE = 500',d2(dep)+' kJ/mol/ps'],
+  ['Diffusive crossing of the range',d1(cover)+' ns',1]])}
+ <p class="note">Well-tempered: &gamma; = (T+&Delta;T)/T, so the bias saturates at (1&minus;1/&gamma;) of the free-energy surface. Crossing time &asymp; L&sup2;/2D with D the AWH diffusion estimate: if that is already tens of nanoseconds, the run has to be far longer than the crossing time, whichever bias you use.</p></div>`);
+
+ POOLS.calc=[];
+ $('#calcs').innerHTML=cards.join('');
+ const tl=T.map((t,i)=>d2(t)).join('\n');
+ const lad=[F('temperatures.dat (one replica per line)',tl,'txt'),
+  F('lambdas.dat (REST2 scaling factors)',lam.map(x=>x.toFixed(4)).join('\n'),'txt')];
+ $('#ladBox').innerHTML=lad.map(inPool('calc')).join('');
+ saveC();
+}
+
+function renderFFTable(){
+ const AMAP={ff19sb:'amber19sb',ff14sb:'amber14sb',ff14sbonlysc:'ff14sbonlysc'};
+ const cur=S.engine==='gmx'?S.ffg:(AMAP[S.ffa]||S.ffa);
+ $('#ffBody').innerHTML=FFTAB.map(r=>`<tr${r[0]===cur?' class="on"':''}><td data-l="Force field"><b>${r[1]}</b></td><td data-l="Water">${r[2]}</td><td data-l="Where">${r[3]}</td><td data-l="For">${r[4]}</td></tr>`).join('');
+}
+
+
+/* ---------- enhanced sampling ---------- */
+function esCards(){
+ const gm=S.engine==='gmx',lig=hasLig(),L=S.lig,agg=S.sys==='agg';
+ const N=C2.nrep,T=ladder(),lam=T.map(t=>C2.tmin/t);
+ const K=C2.usk,rk2=(K/(2*KCAL*100)).toFixed(3),whamK=(K/(KCAL*100)).toFixed(3);
+ const aA=(C2.usA*10).toFixed(1),aB=(C2.usB*10).toFixed(1),aD=(C2.usD*10).toFixed(1);
+ const gpu=S.hw==='gpu',mf=gpu?` -ntomp ${S.nt} -nb gpu -pme gpu -bonded gpu`:` -nt ${S.nt}`;
+ const tpr=Math.max(1,Math.floor(S.nt/N));
+ const pullG=lig?L:(agg?'Protein_chain_B':'Protein');
+ const nst=Math.round(C2.usns*1e6/S.dt);
+ const c=[];
+ if(gm){
+  c.push({t:'Steered pulling: make the reaction coordinate',d:'Pull one group away from another at constant speed. The run is not a free energy by itself: it produces the starting frames for the umbrella windows, and its force curve tells you whether the path is smooth.',s:['pull','lemumb'],b:[
+   C('Index group for the pulled molecule',R`# A non-interactive way to get an index group for the pulled molecule
+gmx select -s npt.tpr -select 'resname `+pullG+R`' -on pull.ndx`),
+   F('pull.mdp (your md.mdp plus this block)',R`; ----- pull code: steer group 2 away from group 1 -----
+pull                 = yes
+pull-ngroups         = 2
+pull-ncoords         = 1
+pull-group1-name     = Protein          ; reference, stays put
+pull-group2-name     = `+pullG+R`             ; the group that moves
+pull-coord1-type     = umbrella          ; harmonic bias on the COM distance
+pull-coord1-geometry = distance
+pull-coord1-groups   = 1 2
+pull-coord1-dim      = Y Y Y
+pull-coord1-start    = yes               ; add the present distance to pull-coord1-init
+pull-coord1-init     = 0
+pull-coord1-rate     = 0.001             ; nm/ps: 1 nm per ns
+pull-coord1-k        = `+K+R`              ; kJ/mol/nm^2
+pull-nstxout         = 500
+pull-nstfout         = 500`,'mdp'),
+   C('Run the pull',R`gmx grompp -f pull.mdp -c npt.gro -r npt.gro -t npt.cpt -p topol.top -n pull.ndx -o pull.tpr -maxwarn 1
+gmx mdrun -deffnm pull -px pullx.xvg -pf pullf.xvg`+mf),
+   M('Look at the force curve before going on',R`# pullf.xvg: one smooth rise and fall is what you want.
+# Spikes or a force that never drops mean the molecule is dragging through
+# the protein rather than leaving by a path: lower pull-coord1-rate (0.0005 nm/ps),
+# or pull along a vector instead of the COM distance (pull-coord1-geometry = direction).`)]});
+
+  c.push({t:'Umbrella windows and the PMF',d:`Windows every ${d2(C2.usD)} nm from ${d2(C2.usA)} to ${d2(C2.usB)} nm, ${C2.usns} ns each, then WHAM with bootstrap errors. The Calculators section works out the window count and the force constant that makes neighbouring histograms overlap.`,s:['lemumb','wham'],b:[
+   C('Dump one starting frame per window',R`A=`+d2(C2.usA)+R`; B=`+d2(C2.usB)+R`; STEP=`+d2(C2.usD)+R`
+# For each target distance, find the frame whose pull distance is closest and dump it.
+# Check the legend in pullx.xvg: column 2 must be the coordinate value.
+for X in $(seq ${DOL}A ${DOL}STEP ${DOL}B); do
+  TT=$(awk -v x=${DOL}X '!/^[#@]/{d=${DOL}2-x; if(d<0)d=-d; if(b==""||d<b){b=d;t=${DOL}1}} END{print t}' pullx.xvg)
+  printf '0\n' | gmx trjconv -s pull.tpr -f pull.xtc -o conf_${DOL}X.gro -dump ${DOL}TT
+  echo "window ${DOL}X nm from t = ${DOL}TT ps"
+done`),
+   F('umbrella.mdp (template, __WIN__ is replaced per window)',R`; ----- one umbrella window: the bias does not move -----
+pull                 = yes
+pull-ngroups         = 2
+pull-ncoords         = 1
+pull-group1-name     = Protein
+pull-group2-name     = `+pullG+R`
+pull-coord1-type     = umbrella
+pull-coord1-geometry = distance
+pull-coord1-groups   = 1 2
+pull-coord1-dim      = Y Y Y
+pull-coord1-start    = no                ; init is the absolute window centre
+pull-coord1-init     = __WIN__
+pull-coord1-rate     = 0
+pull-coord1-k        = `+K+R`
+pull-nstxout         = 1000
+pull-nstfout         = 1000
+nsteps               = `+nst+R`           ; `+C2.usns+R` ns per window`,'mdp'),
+   C('Run every window and collect the file lists',R`: > tpr-files.dat; : > pullf-files.dat
+for X in $(seq ${DOL}A ${DOL}STEP ${DOL}B); do
+  sed "s/__WIN__/${DOL}X/" umbrella.mdp > umb_${DOL}X.mdp
+  gmx grompp -f umb_${DOL}X.mdp -c conf_${DOL}X.gro -r conf_${DOL}X.gro -p topol.top -n pull.ndx -o umb_${DOL}X.tpr -maxwarn 1
+  gmx mdrun -deffnm umb_${DOL}X -px umbx_${DOL}X.xvg -pf umbf_${DOL}X.xvg`+mf+R`
+  echo umb_${DOL}X.tpr   >> tpr-files.dat
+  echo umbf_${DOL}X.xvg  >> pullf-files.dat
+done`),
+   C('WHAM, with bootstrapped error bars',R`gmx wham -it tpr-files.dat -if pullf-files.dat \
+  -o profile.xvg -hist histo.xvg -unit kJ -temp `+S.T+R` \
+  -nBootstrap 100 -bsres bsres.xvg
+# histo.xvg is the real check: every neighbouring pair of histograms must overlap.
+# profile.xvg is only meaningful up to a constant; set the flat tail to zero before plotting.`)]});
+
+  c.push({t:'AWH: one run instead of windows',d:'The accelerated weight histogram method builds its own bias and converges to the same PMF from a single simulation, optionally shared between walkers. It is part of GROMACS, so there is nothing to patch.',s:['awhtut','awhmdp'],b:[
+   F('awh.mdp (your md.mdp plus this block)',R`; ----- the pull coordinate is driven by an external module -----
+pull                     = yes
+pull-ngroups             = 2
+pull-ncoords             = 1
+pull-group1-name         = Protein
+pull-group2-name         = `+pullG+R`
+pull-coord1-groups       = 1 2
+pull-coord1-geometry     = distance
+pull-coord1-type         = external-potential
+pull-coord1-potential-provider = AWH
+pull-coord1-rate         = 0             ; unused: AWH supplies the bias
+; ----- the AWH bias itself -----
+awh                      = yes
+awh-potential            = convolved
+awh-nbias                = 1
+awh-nstout               = 50000
+awh-nstsample            = 10            ; a multiple of nstcalcenergy
+awh-nsamples-update      = 10
+awh1-ndim                = 1
+awh1-error-init          = 5             ; kJ/mol: initial error estimate
+awh1-growth              = exp-linear
+awh1-target              = constant
+awh1-equilibrate-histogram = yes
+awh1-dim1-coord-provider = pull
+awh1-dim1-coord-index    = 1
+awh1-dim1-start          = `+d2(C2.usA)+R`           ; nm: sampling interval, not a window
+awh1-dim1-end            = `+d2(C2.usB)+R`
+awh1-dim1-force-constant = 128000        ; kJ/mol/nm^2, stiff on purpose
+awh1-dim1-diffusion      = `+(+C2.awhD).toExponential()+R`         ; nm^2/ps`,'mdp'),
+   C('Run it',R`gmx grompp -f awh.mdp -c npt.gro -r npt.gro -t npt.cpt -p topol.top -n pull.ndx -o awh.tpr -maxwarn 1
+gmx mdrun -deffnm awh`+mf),
+   O('Several walkers sharing one bias',R`# add to the .mdp: awh-share-multisim = yes and awh1-share-group = 1
+DIRS=$(for i in $(seq 0 `+(N-1)+R`); do printf 'walker_%d ' ${DOL}i; done)
+mpirun -np `+N+R` gmx_mpi mdrun -multidir ${DOL}DIRS -deffnm awh -ntomp `+tpr+R`
+# One rank per walker: -ntomp is threads per rank, so ranks x ntomp must fit the node.`),
+   C('Pull the free-energy curve out of the energy file',R`gmx awh -f awh.edr -s awh.tpr -o pmf.xvg
+# Convergence test: compare curves from the first and second halves of the run
+# (gmx awh -h lists the options for extra output curves).`)]});
+
+  c.push({t:'Temperature replica exchange',d:`${N} replicas from ${d2(C2.tmin)} to ${d2(C2.tmax)} K, exchanging every ${S.dt} ps. Needs a real-MPI build (gmx_mpi), one directory per replica, and ideally each replica equilibrated at its own temperature first.`,s:['remd','tgen','demux'],b:[
+   F('remd.mdp (template; __TEMP__ is replaced per replica)',R`; same as md.mdp, with the temperature as a placeholder
+ref-t        = __TEMP__
+gen-vel      = yes
+gen-temp     = __TEMP__
+gen-seed     = -1          ; a different seed in every replica
+nsteps       = `+Math.round(S.ns*1e6/S.dt)+R``,'mdp'),
+   C('Build the replica directories from the ladder',R`N=`+N+R`
+i=0
+while read TT; do
+  d=rep_${DOL}i; mkdir -p ${DOL}d
+  sed "s/__TEMP__/${DOL}TT/g" remd.mdp > ${DOL}d/remd.mdp
+  gmx grompp -f ${DOL}d/remd.mdp -c npt.gro -r npt.gro -p topol.top -o ${DOL}d/remd.tpr -maxwarn 1
+  i=$((i+1))
+done < temperatures.dat   # the file the Calculators section generates`),
+   C('Run every replica at once',R`DIRS=$(for i in $(seq 0 $((N-1))); do printf 'rep_%d ' ${DOL}i; done)
+mpirun -np ${DOL}N gmx_mpi mdrun -multidir ${DOL}DIRS -deffnm remd -replex 1000 -ntomp `+tpr+R`
+# -replex 1000: attempt a swap every 1000 steps. Thread-MPI will not do this.
+# -ntomp is threads per rank: ranks x ntomp must fit the node, and one GPU per
+# replica is the usual allocation.`),
+   C('Check the acceptance, then demultiplex',R`# The end of rep_0/remd.log carries the exchange statistics table.
+# Acceptance below ~15% means the ladder is too coarse; above ~50% means it is too fine.
+demux.pl rep_0/remd.log                      # shipped in the GROMACS tools directory
+OUT=$(for i in $(seq 0 $((N-1))); do printf 'cont_%d.xtc ' ${DOL}i; done)
+gmx trjcat -f rep_*/remd.xtc -demux replica_index.xvg -o ${DOL}OUT`),
+   M('Which trajectory to analyse',R`# Each rep_i/remd.xtc is already the canonical ensemble at one temperature,
+# so analyse rep_0 for your results at `+d2(C2.tmin)+R` K.
+# The demuxed cont_i.xtc files follow one physical copy through the ladder:
+# use them to see how a structure travelled, never for a canonical average.`)]});
+
+  c.push({t:'Metadynamics and OPES through PLUMED',d:'GROMACS 2025 and 2026 bundle a basic PLUMED interface: no patching, but no replica exchange either, no GROMACS energy as a variable, and no thread-MPI. For aggregation the useful variables are an inter-chain contact number and a secondary-structure count.',s:['plumedgmx','plumedlim','plumedss'],b:[
+   F('plumed.dat (well-tempered metadynamics on two variables)',R`# PLUMED input: atom numbers are 1-based and must match the .tpr
+UNITS LENGTH=nm ENERGY=kj/mol TIME=ps
+WHOLEMOLECULES ENTITY0=1-160
+c1: GROUP ATOMS=1-80            # heavy atoms of chain A
+c2: GROUP ATOMS=81-160          # heavy atoms of chain B
+# how many A-B contacts exist, as a smooth switching function
+cn: COORDINATION GROUPA=c1 GROUPB=c2 R_0=0.5 NN=6 MM=12
+# antiparallel beta-sheet content of the whole system
+ab: ANTIBETARMSD RESIDUES=all TYPE=OPTIMAL LESS_THAN={RATIONAL R_0=0.1 NN=8 MM=12}
+meta: METAD ARG=cn,ab.lessthan PACE=500 HEIGHT=`+d2(1.2*KB*S.T)+R` SIGMA=0.5,0.5 \
+  BIASFACTOR=`+C2.gam+R` TEMP=`+S.T+R` GRID_MIN=0,0 GRID_MAX=300,30 FILE=HILLS
+PRINT ARG=cn,ab.lessthan,meta.bias FILE=COLVAR STRIDE=500`,'txt'),
+   C('Run with the bundled interface',R`export PLUMED_KERNEL=/path/to/plumed/lib/libPlumedKernel.so
+mpirun -np `+Math.max(2,S.nt)+R` gmx_mpi mdrun -deffnm meta -plumed plumed.dat -ntomp 1
+# Real MPI ranks only: PLUMED refuses more than one thread-MPI rank.`),
+   O('OPES instead of metadynamics',R`# One barrier estimate replaces HEIGHT, SIGMA and BIASFACTOR:
+opes: OPES_METAD ARG=cn PACE=500 BARRIER=`+C2.bar+R` FILE=KERNELS
+PRINT ARG=cn,opes.bias FILE=COLVAR STRIDE=500`,'txt'),
+   C('Free energy from the deposited hills',R`plumed sum_hills --hills HILLS --mintozero --outfile fes.dat
+# Convergence: write the surface every so often and compare the copies.
+plumed sum_hills --hills HILLS --stride 2000 --mintozero`)]});
+
+  c.push({t:'REST2 and Hamiltonian exchange: still the patched route',d:'Replica-exchange solute tempering heats only the solute, so a handful of replicas covers what T-REMD needs dozens for. The bundled PLUMED interface does not implement replica exchange, so -hrex needs a GROMACS 2024 or older build patched with PLUMED in the old way.',s:['hrex','plumedlim','rest2'],b:[
+   C('One scaled topology per replica',R`# 1. a topology with every #include expanded
+gmx grompp -f md.mdp -c npt.gro -p topol.top -pp processed.top -o tmp.tpr -maxwarn 1
+# 2. mark the solute: append an underscore to the atom types of the peptide atoms
+#    in [ atoms ] of processed.top (plumed partial_tempering scales only those)
+# 3. one topology per replica, lambda from the Calculators section
+i=0
+while read LAM; do
+  d=rest_${DOL}i; mkdir -p ${DOL}d
+  plumed partial_tempering ${DOL}LAM < processed.top > ${DOL}d/topol.top
+  gmx grompp -f md.mdp -c npt.gro -r npt.gro -p ${DOL}d/topol.top -o ${DOL}d/rest.tpr -maxwarn 2
+  i=$((i+1))
+done < lambdas.dat`),
+   C('Run with Hamiltonian exchange',R`DIRS=$(for i in $(seq 0 `+(N-1)+R`); do printf 'rest_%d ' ${DOL}i; done)
+mpirun -np `+N+R` gmx_mpi mdrun -multidir ${DOL}DIRS -deffnm rest -plumed plumed.dat \
+  -replex 1000 -hrex -dlb no
+# Every replica keeps ref-t = `+S.T+R` K; only the solute Hamiltonian is scaled.
+# "-hrex parameter does not exist" means the build is not the patched one.`),
+   M('Check before you trust it',R`# partial_tempering prints the scaled charges and dihedral barriers: read them.
+# Replica 0 (lambda = 1) must reproduce a plain MD run of the same system.`)]});
+
+  c.push({t:'Colvars, bundled since GROMACS 2024',d:'A second route to restraints, ABF and metadynamics that needs no patching and no PLUMED. The configuration is a plain text file, written in GROMACS units.',s:['colvars','colvarsref'],b:[
+   F('colvars.in',R`# Colvars uses GROMACS native units here: nm and kJ/mol
+colvar {
+  name d
+  distance {
+    group1 { atomNumbersRange 1-80 }
+    group2 { atomNumbersRange 81-160 }
+  }
+}
+harmonic {
+  colvars         d
+  centers         `+d2(C2.usA)+R`
+  forceConstant   `+K+R`
+}`,'txt'),
+   F('mdp additions',R`colvars-active     = true
+colvars-configfile = colvars.in
+colvars-seed       = -1`,'mdp'),
+   M('The one factor to check',R`# Colvars writes its harmonic bias as (1/2) k (x - x0)^2, the same convention
+# as the pull code, so a constant carried over from a .mdp means the same here.`)]});
+ }else{
+  c.push({t:'Umbrella sampling with NMR restraints',d:`Amber has no pull code: umbrella windows are distance restraints from a DISANG file, dumped to a time series with DUMPAVE. ${Math.max(1,Math.floor((C2.usB-C2.usA)/C2.usD+1e-9)+1)} windows from ${aA} to ${aB} A in steps of ${aD} A, with rk2 = ${rk2} kcal/mol/A^2.`,s:['ambus','nmropt'],b:[
+   C('Atom numbers for the two groups',R`# "mask" prints the atoms a mask selects, with the 1-based numbers igr1/igr2 need
+cpptraj -p system.prmtop <<'EOF'
+mask :1-10@CA
+mask :`+(lig?L:'11-20')+R`
+EOF`),
+   F('rst.tmpl (one restraint, __WIN__ in angstrom)',R`# COM distance restraint: flat outside r2..r3, harmonic inside r1..r2 and r3..r4
+ &rst
+  iat=-1,-1,
+  igr1=12,25,38,          ! atom numbers of group 1
+  igr2=140,152,166,       ! atom numbers of group 2
+  r1=0.0, r2=__WIN__, r3=__WIN__, r4=99.0,
+  rk2=`+rk2+R`, rk3=`+rk2+R`,
+ &end`,'txt'),
+   F('mdin.tmpl (one window)',R`umbrella window __WIN__ A
+ &cntrl
+  imin=0, irest=1, ntx=5,
+  nstlim=`+nst+R`, dt=`+(S.dt/1000).toFixed(3)+R`,
+  ntc=2, ntf=2, cut=10.0,
+  ntb=2, ntp=1, barostat=2, pres0=1.0,
+  ntt=3, gamma_ln=2.0, temp0=`+S.T+R`, ig=-1,
+  ntpr=5000, ntwx=5000, ntwr=50000, ioutfm=1, iwrap=1,
+  nmropt=1,
+ /
+ &wt type='DUMPFREQ', istep1=50, /
+ &wt type='END', /
+DISANG=rst.__WIN__
+DUMPAVE=dist.__WIN__.dat`,'txt'),
+   C('Generate and run the windows',R`for X in $(seq `+aA+R` `+aD+R` `+aB+R`); do
+  sed "s/__WIN__/${DOL}X/g" rst.tmpl  > rst.${DOL}X
+  sed "s/__WIN__/${DOL}X/g" mdin.tmpl > mdin.${DOL}X
+  pmemd.cuda -O -i mdin.${DOL}X -p system.prmtop -c equil.rst7 \
+    -o mdout.${DOL}X -r rst7.${DOL}X -x traj.${DOL}X.nc
+done
+# mdout echoes the restraint block: check that R2 and R3 are the window you meant.`)]});
+
+  c.push({t:'The PMF with WHAM',d:'Grossfield’s WHAM reads the DUMPAVE time series. It writes the bias as half k x squared, while Amber’s rk2 leaves the half out, so the spring constant in the metadata file is twice rk2.',s:['grossfield','wham2'],b:[
+   C('Metadata file and the WHAM run',R`: > metadata.dat
+for X in $(seq `+aA+R` `+aD+R` `+aB+R`); do
+  # DUMPAVE writes "step value": keep both columns, drop the comments
+  awk '!/^#/{print ${DOL}1, ${DOL}2}' dist.${DOL}X.dat > ts.${DOL}X.dat
+  # path, window centre, spring constant in the (1/2)k convention
+  printf '%s %s %s\n' ts.${DOL}X.dat ${DOL}X `+whamK+R` >> metadata.dat
+done
+# wham [P|Ppi|Pval] min max bins tol temperature numpad metadata out [MC_trials seed]
+wham `+aA+R` `+aB+R` 100 1e-6 `+S.T+R` 0 metadata.dat pmf.dat 100 271828`),
+   M('Read the output before believing it',R`# pmf.dat columns: coordinate, free energy (kcal/mol), probability, and the
+# bootstrap error when MC trials were asked for.
+# Histogram overlap is not checked for you: plot the ts.*.dat distributions.
+# Discard the first part of every window as equilibration before this step.`)]});
+
+  c.push({t:'Steered MD: a restraint that moves',d:'The same DISANG machinery with ifvari=1 turns an umbrella into a pull: the restraint centre moves linearly from r2 to r2a between step nstep1 and nstep2. Use it to generate window starting points, or for Jarzynski-style work measurements.',s:['nmropt','ambus'],b:[
+   F('rst.smd',R`# the restraint centre travels from `+aA+R` to `+aB+R` angstrom
+ &rst
+  iat=-1,-1,
+  igr1=12,25,38,
+  igr2=140,152,166,
+  ifvari=1, nstep1=1, nstep2=`+nst+R`,
+  r1=0.0,  r2=`+aA+R`,  r3=`+aA+R`,  r4=99.0,  rk2=`+rk2+R`, rk3=`+rk2+R`,
+  r1a=0.0, r2a=`+aB+R`, r3a=`+aB+R`, r4a=99.0, rk2a=`+rk2+R`, rk3a=`+rk2+R`,
+ &end`,'txt'),
+   C('Run and extract frames for the windows',R`# mdin.smd is your production mdin with nmropt=1, DISANG=rst.smd and DUMPAVE=dist.smd.dat
+pmemd.cuda -O -i mdin.smd -p system.prmtop -c equil.rst7 \
+  -o smd.out -r smd.rst7 -x smd.nc
+# dist.smd.dat now holds the distance against time: pick the frame nearest each window
+for X in $(seq `+aA+R` `+aD+R` `+aB+R`); do
+  FR=$(awk -v x=${DOL}X '!/^#/{d=${DOL}2-x; if(d<0)d=-d; if(b==""||d<b){b=d;f=NR}} END{print f}' dist.smd.dat)
+  cpptraj -p system.prmtop <<EOF
+trajin smd.nc ${DOL}FR ${DOL}FR
+trajout start_${DOL}X.rst7 restart
+EOF
+done
+# dist.smd.dat line N is saved frame N only if DUMPFREQ and ntwx match: check both.`)]});
+
+  c.push({t:'Temperature replica exchange',d:`${N} replicas driven from one groupfile. Amber attempts an exchange every nstlim steps and repeats numexchg times, so the two numbers together set the run length.`,s:['amremd','tgen'],b:[
+   F('mdin.tmpl (__TEMP__ per replica)',R` T-REMD replica at __TEMP__ K
+ &cntrl
+  imin=0, irest=1, ntx=5,
+  nstlim=500, numexchg=`+Math.round(S.ns*1e6/S.dt/500)+R`,   ! exchange every `+(500*S.dt/1000)+R` ps
+  dt=`+(S.dt/1000).toFixed(3)+R`, ntc=2, ntf=2, cut=10.0,
+  ntb=1, ntp=0,                      ! NVT: all replicas share one volume
+  ntt=3, gamma_ln=2.0, temp0=__TEMP__, ig=-1,
+  ntpr=500, ntwx=500, ntwr=50000, ioutfm=1, iwrap=1,
+ /`,'txt'),
+   C('Build the groupfile from the ladder',R`N=`+N+R`
+i=0; : > remd.groupfile
+while read TT; do
+  n=$(printf '%03d' ${DOL}i)
+  sed "s/__TEMP__/${DOL}TT/g" mdin.tmpl > mdin.${DOL}n
+  printf -- '-O -i mdin.%s -o mdout.%s -p system.prmtop -c equil.rst7 -r rst.%s -x traj.%s.nc -inf mdinfo.%s\n' \
+    ${DOL}n ${DOL}n ${DOL}n ${DOL}n ${DOL}n >> remd.groupfile
+  i=$((i+1))
+done < temperatures.dat`),
+   C('Run all replicas',R`mpirun -np ${DOL}N pmemd.cuda.MPI -ng ${DOL}N -rem 1 -remlog rem.log -groupfile remd.groupfile
+# One GPU per replica. rem.log records every attempt and its acceptance.
+# Equilibrate each replica at its own temperature first, or the first exchanges are wasted.`),
+   C('Sort the ensemble by temperature',R`cpptraj -p system.prmtop <<'EOF'
+ensemble traj.000.nc                 # finds the other members itself
+autoimage
+strip :WAT,Na+,Cl-
+trajout sorted.nc netcdf
+EOF
+# Run it as "mpirun -np N cpptraj.MPI" for a large ensemble.
+# Output member 0 is the lowest temperature: that is the one your results come from.`)]});
+
+  c.push({t:'GaMD: a boost that needs no reaction coordinate',d:'Gaussian accelerated MD adds a harmonic boost to the potential wherever it sits below a threshold, then reweights with a cumulant expansion. It needs no collective variable chosen in advance, which is why it suits aggregation and binding where the coordinate is not obvious.',s:['gamd','gamdman','pyrew'],b:[
+   F('gamd_equil.in (collect statistics, then equilibrate the boost)',R` GaMD stage 1: cMD statistics, then boost equilibration
+ &cntrl
+  imin=0, irest=1, ntx=5,
+  nstlim=26000000, dt=0.002,
+  ntc=2, ntf=2, cut=10.0,
+  ntb=2, ntp=1, barostat=2, pres0=1.0,
+  ntt=3, gamma_ln=2.0, temp0=`+S.T+R`, ig=-1,
+  ntpr=1000, ntwx=1000, ntwr=100000, ioutfm=1, iwrap=1,
+  igamd=3, iE=1, irest_gamd=0,          ! 3 = dual boost (dihedral + total)
+  ntcmd=1000000, nteb=25000000, ntave=200000,
+  ntcmdprep=200000, ntebprep=800000,
+  sigma0P=6.0, sigma0D=6.0,             ! kcal/mol: upper bound on the boost spread
+ /`,'txt'),
+   F('gamd_prod.in (production; reads gamd_restart.dat)',R` GaMD stage 2: production with a fixed boost
+ &cntrl
+  imin=0, irest=1, ntx=5,
+  nstlim=`+Math.round(S.ns*1e6/2)+R`, dt=0.002,
+  ntc=2, ntf=2, cut=10.0,
+  ntb=2, ntp=1, barostat=2, pres0=1.0,
+  ntt=3, gamma_ln=2.0, temp0=`+S.T+R`, ig=-1,
+  ntpr=1000, ntwx=1000, ntwr=100000, ioutfm=1, iwrap=1,
+  igamd=3, iE=1, irest_gamd=1,          ! reuse the boost parameters
+  ntcmd=0, nteb=0, ntave=200000,
+  ntcmdprep=0, ntebprep=0,
+  sigma0P=6.0, sigma0D=6.0,
+ /`,'txt'),
+   C('Run the two stages',R`pmemd.cuda -O -i gamd_equil.in -p system.prmtop -c npt.rst7 \
+  -o equil_gamd.out -r equil_gamd.rst7 -x equil_gamd.nc
+cp gamd_restart.dat gamd_restart.equil.dat          # keep it: production reads this
+cp gamd.log gamd_equil.log                          # the boost history of stage 1
+pmemd.cuda -O -i gamd_prod.in -p system.prmtop -c equil_gamd.rst7 \
+  -o prod.out -r prod.rst7 -x prod.nc`),
+   M('Sizing the four counters',R`# ntave  : about 4 x the number of atoms in the system (`+fmt(4*S.atoms)+R` here)
+# ntcmd  : about 5 x ntave, and a multiple of ntave
+# ntcmdprep, ntebprep : about 2 x ntave
+# nteb   : long enough that Vmax, Vmin, Vavg and sigmaV stop moving
+# Run in NPT, not NVT, especially for the equilibration stage.`),
+   C('Reweight to the unbiased free-energy surface',R`# gamd.log is always written with that name, and overwritten by the next stage:
+# copy it after the production run before doing anything else.
+# weights.dat: column 1 dV/kT, column 2 step, column 3 dV in kcal/mol
+grep -v '^#' gamd.log \
+ | awk '{kT=0.001987*`+S.T+R`; dV=${DOL}7+${DOL}8; print dV/kT, ${DOL}2, dV}' > weights.dat
+# the reaction coordinate, one value per saved frame
+cpptraj -p system.prmtop -y prod.nc -i cv.in        # writes cv.dat
+wc -l weights.dat cv.dat                            # these two MUST match
+python PyReweighting-1D.py -input cv.dat -T `+S.T+R` -cutoff 10 -disc 0.1 \
+  -Emax 20 -job amdweight_CE -weight weights.dat`)]});
+
+  c.push({t:'Metadynamics and OPES in pmemd',d:'PLUMED has been built into pmemd since Amber 20, with no patching: two keywords in the cntrl namelist switch it on, and it works with the MPI and CUDA builds.',s:['plumedamber','plumedss'],b:[
+   E('mdin: two lines added to &cntrl',R`   ntpr=1000, ntwx=1000, ioutfm=1, iwrap=1,
++  plumed=1,
++  plumedfile='plumed.dat',
+  /`),
+   F('plumed.dat',R`UNITS LENGTH=A ENERGY=kcal/mol TIME=ps   # Amber's own units
+c1: GROUP ATOMS=1-80
+c2: GROUP ATOMS=81-160
+cn: COORDINATION GROUPA=c1 GROUPB=c2 R_0=5.0 NN=6 MM=12
+ab: ANTIBETARMSD RESIDUES=all TYPE=OPTIMAL LESS_THAN={RATIONAL R_0=1.0 NN=8 MM=12}
+opes: OPES_METAD ARG=cn,ab.lessthan PACE=500 BARRIER=`+d1(C2.bar/KCAL)+R` FILE=KERNELS
+PRINT ARG=cn,ab.lessthan,opes.bias FILE=COLVAR STRIDE=500`,'txt'),
+   C('Run it',R`pmemd.cuda -O -i mdin -p system.prmtop -c npt.rst7 -o meta.out -r meta.rst7 -x meta.nc
+# Check the PLUMED banner in meta.out: it prints the timestep and kBT it was given.
+# If UNITS does not match the engine, every bias is silently wrong by a constant factor.`)]});
+ }
+ return c;
+}
+
+/* ---------- machine learning and AI ---------- */
+function mlCards(){
+ const gm=S.engine==='gmx',L=S.lig;
+ const c=[];
+ c.push({t:'An ML potential for the ligand inside an MM protein',d:gm?'GROMACS 2025 added the NNPot interface: a TorchScript model supplies the energy for an index group, the rest of the system stays classical, and the coupling is the usual non-bonded interaction. The 2026 version adds link atoms for bonds that cross the boundary and can pass the neighbour list and MM charges to the model.':'Amber has no ML/MM interface of its own, so the practical route is to keep the Amber topology and run the hybrid system in OpenMM, which reads prmtop files directly.',s:gm?['nnpot','nnpot26','nnpotfaq']:['openmmml','ani'],b:gm?[
+  F('nnpot.mdp additions',R`nnpot-active        = true
+nnpot-modelfile     = ani2x.pt        ; TorchScript, relative to the run directory
+nnpot-input-group   = `+L+R`               ; an index group; the default is System
+nnpot-model-input1  = atom-positions
+nnpot-model-input2  = atom-numbers
+nnpot-model-input3  = box
+nnpot-model-input4  = pbc
+dt                  = 0.001           ; 1 fs: ML forces will not take 2 fs
+constraints         = none`,'mdp'),
+  C('Export a TorchScript model that speaks GROMACS units',R`python - <<'EOF'
+import torch, torchani
+
+class Wrap(torch.nn.Module):
+    # GROMACS hands over nm and expects kJ/mol; ANI works in angstrom and hartree
+    def __init__(self):
+        super().__init__()
+        self.model = torchani.models.ANI2x(periodic_table_index=True)
+        self.to_ang = 10.0            # nm  -> angstrom
+        self.to_kj  = 2625.4996       # hartree -> kJ/mol
+
+    def forward(self, positions, numbers, box=None, pbc=None):
+        x = positions.unsqueeze(0) * self.to_ang
+        z = numbers.unsqueeze(0).to(torch.long)
+        cell = box * self.to_ang if box is not None else None
+        out = self.model((z, x), cell=cell, pbc=pbc)
+        return out.energies[0] * self.to_kj
+
+torch.jit.script(Wrap()).save("ani2x.pt")
+EOF`,'py'),
+  C('Build and run',R`export GMX_NN_DEVICE=gpu        # or cpu; the build must be linked against LibTorch 2.0+
+gmx grompp -f nnpot.mdp -c npt.gro -r npt.gro -p topol.top -n index.ndx -o ml.tpr -maxwarn 2
+gmx mdrun -deffnm ml -ntmpi 1 -ntomp `+S.nt),
+  M('What to check first',R`# 1. A pure-MM run and an ML/MM run of the same frame should give similar forces
+#    on atoms far from the ML region. If not, the index group or the units are wrong.
+# 2. ANI-2x knows H, C, N, O, F, S and Cl only. Any other element is unphysical.
+# 3. Bonds crossing the boundary: GROMACS 2025 does not cap them, so put the whole
+#    ligand in the group rather than part of it.`)]:[
+  C('ML/MM from your Amber topology, in OpenMM',R`python - <<'EOF'
+from openmm.app import AmberPrmtopFile, AmberInpcrdFile, Simulation, PME, HBonds
+from openmm import LangevinMiddleIntegrator, unit
+from openmmml import MLPotential
+
+prm = AmberPrmtopFile("system.prmtop")
+crd = AmberInpcrdFile("system.rst7")
+mm  = prm.createSystem(nonbondedMethod=PME,
+                       nonbondedCutoff=1.0*unit.nanometer,
+                       constraints=HBonds)
+
+ml_atoms = [a.index for a in prm.topology.atoms() if a.residue.name == "`+L+R`"]
+system = MLPotential("ani2x").createMixedSystem(prm.topology, mm, ml_atoms)
+
+integ = LangevinMiddleIntegrator(`+S.T+R`*unit.kelvin, 1/unit.picosecond,
+                                 0.001*unit.picoseconds)
+sim = Simulation(prm.topology, system, integ)
+sim.context.setPositions(crd.positions)
+print(sim.context.getState(getEnergy=True).getPotentialEnergy())
+EOF`,'py'),
+  M('Notes that save a week',R`# createMixedSystem keeps the MM force field everywhere and replaces the internal
+# energy of ml_atoms with the model, leaving MM non-bonded coupling in place.
+# Drop to a 1 fs step and no constraints inside the ML region.
+# A GROMACS topology works the same way through GromacsTopFile instead of AmberPrmtopFile.
+# Recent openmm-ml releases also expose MACE-OFF23 models; check the package for the name.`)]});
+
+ c.push({t:'ML charges and parameters without a QM job',d:'espaloma is a graph network that predicts ordinary molecular-mechanics parameters, so the simulation costs no more than GAFF2 but the parameters come from a model fitted to 1.1 million quantum calculations. ABCG2 is the cheaper, classical answer to the same problem and lives inside antechamber.',s:['espaloma','espalomapaper','abcg2'],b:[
+  C('espaloma parameters for a ligand, in OpenMM',R`python - <<'EOF'
+from openff.toolkit import Molecule
+from openmm.app import ForceField
+from openmmforcefields.generators import EspalomaTemplateGenerator
+
+mol = Molecule.from_file("`+L+R`.sdf")          # keep the bond orders: not a PDB
+esp = EspalomaTemplateGenerator(molecules=mol, forcefield="espaloma-0.3.2")
+
+ff = ForceField("amber/protein.ff14SB.xml", "amber/tip3p_standard.xml")
+ff.registerTemplateGenerator(esp.generator)   # LIG now gets parameters on demand
+EOF`,'py'),
+  O('ABCG2 charges straight from antechamber',R`antechamber -i `+L+R`.mol2 -fi mol2 -o `+L+R`_abcg2.mol2 -fo mol2 \
+  -c abcg2 -at gaff2 -nc `+S.q+R` -pf y
+parmchk2 -i `+L+R`_abcg2.mol2 -f mol2 -o `+L+R`.frcmod -s gaff2`),
+  M('Where this matters for inhibitor work',R`# Charges set the hydrogen bonds and pi-stacking that hold an inhibitor on a fibril
+# surface, so the charge model is part of your result. Report it, and if a ranking of
+# candidates is the point, re-rank the top few with RESP or ABCG2 and see whether the
+# order survives.`)]});
+
+ c.push({t:'Let the data choose the collective variable',d:'A hand-picked variable decides what the enhanced sampling can find. mlcolvar trains a variable from the trajectory itself, compiles it to TorchScript, and PLUMED loads it as an ordinary collective variable through its pytorch module.',s:['mlcolvar','plumedtorch'],b:[
+  C('Train a slow-mode variable and export it',R`python - <<'EOF'
+import numpy as np, torch, lightning
+from mlcolvar.cvs import DeepTICA
+from mlcolvar.data import DictDataset, DictModule
+
+X = np.loadtxt("descriptors.dat")              # frames x descriptors, from PLUMED
+ds = DictDataset({"data": torch.tensor(X, dtype=torch.float32)})
+dm = DictModule(ds, lengths=[0.8, 0.2])
+
+cv = DeepTICA(layers=[X.shape[1], 32, 32, 2], n_cvs=2, options={"nn": {"activation": "shifted_softplus"}})
+lightning.Trainer(max_epochs=200, enable_checkpointing=False).fit(cv, dm)
+cv.to_torchscript("model.ptc", method="trace")
+EOF`,'py'),
+  F('plumed.dat using the learned variable',R`# the same descriptors, in the same order as the training file
+d1: DISTANCE ATOMS=10,120
+d2: DISTANCE ATOMS=24,140
+d3: DISTANCE ATOMS=38,160
+cv: PYTORCH_MODEL FILE=model.ptc ARG=d1,d2,d3
+opes: OPES_METAD ARG=cv.node-0 PACE=500 BARRIER=`+C2.bar+R` FILE=KERNELS
+PRINT ARG=d1,d2,d3,cv.node-0,cv.node-1,opes.bias FILE=COLVAR STRIDE=500`,'txt'),
+  M('Two traps',R`# The descriptor order in plumed.dat must match the training columns exactly.
+# A variable trained on an unbiased run only knows the states that run visited:
+# retrain once the biased run has found something new.`)]});
+
+ c.push({t:'Markov state model: timescales instead of pictures',d:'Many short trajectories can be stitched into kinetics if the discretisation is good. TICA finds the slow directions, clustering turns them into states, and the count matrix gives mean first-passage times between them.',s:['deeptime','deeptica'],b:[
+  C('TICA, clustering, MSM',R`python - <<'EOF'
+import numpy as np
+from deeptime.decomposition import TICA
+from deeptime.clustering import KMeans
+from deeptime.markov import TransitionCountEstimator
+from deeptime.markov.msm import MaximumLikelihoodMSM
+
+feats = [np.load(f) for f in ("run1.npy", "run2.npy", "run3.npy")]   # frames x features
+lag = 50                                                            # in frames
+
+tica = TICA(lagtime=lag, var_cutoff=0.95).fit_fetch(feats)
+Y = [tica.transform(f) for f in feats]
+
+km = KMeans(n_clusters=100, max_iter=200, progress=None).fit_fetch(np.concatenate(Y))
+dtrajs = [km.transform(y) for y in Y]
+
+counts = TransitionCountEstimator(lagtime=lag, count_mode="effective").fit_fetch(dtrajs)
+msm = MaximumLikelihoodMSM(reversible=True).fit_fetch(counts.submodel_largest())
+
+print("implied timescales (frames):", msm.timescales()[:5])
+print("state populations:", np.sort(msm.stationary_distribution)[::-1][:5])
+EOF`,'py'),
+  M('The test that decides whether it is a model or a picture',R`# Repeat with several lag times: the slowest timescales must level off before you
+# quote any of them, and the Chapman-Kolmogorov test must pass.
+# Features for aggregation: inter-chain contact counts, beta content per chain,
+# radius of gyration of the cluster. Not raw coordinates.`)]});
+
+ c.push({t:'Features and a classifier for aggregation versus inhibition',d:'The honest way to use supervised learning on your own runs: build a feature table per frame, label by condition, and group the cross-validation folds by run so the model cannot cheat by recognising a trajectory.',s:['mda','sklearn'],b:[
+  C('Features per frame with MDAnalysis',R`python - <<'EOF'
+import numpy as np, MDAnalysis as mda
+from MDAnalysis.lib.distances import capped_distance
+from MDAnalysis.analysis.dssp import DSSP
+
+u = mda.Universe("`+(gm?'md.tpr':'system.prmtop')+R`", "`+(gm?'md_fit.xtc':'prod_nowat.nc')+R`")
+pep = u.select_atoms("protein")
+hyd = u.select_atoms("protein and not name H* and resname ALA VAL LEU ILE PHE TRP TYR MET")
+
+rows = []
+for ts in u.trajectory:
+    pairs = capped_distance(hyd.positions, hyd.positions, max_cutoff=5.0,
+                            box=u.dimensions, return_distances=False)
+    inter = sum(1 for i, j in pairs if hyd[i].segid != hyd[j].segid)
+    rows.append([inter / 2, pep.radius_of_gyration()])
+
+ss = DSSP(u).run().results.dssp_ndarray          # frames x residues x 3 (H, E, other)
+beta = ss[:, :, 2].mean(axis=1)                  # column order: check the DSSP docs
+np.save("features.npy", np.column_stack([np.array(rows), beta]))
+EOF`,'py'),
+  C('A classifier that cannot cheat',R`python - <<'EOF'
+import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import GroupKFold, cross_val_score
+from sklearn.inspection import permutation_importance
+
+X = np.vstack([np.load("control.npy"), np.load("inhibitor.npy")])
+y = np.r_[np.zeros(len(np.load("control.npy"))), np.ones(len(np.load("inhibitor.npy")))]
+runs = np.load("run_id.npy")            # which trajectory each frame came from
+
+clf = RandomForestClassifier(n_estimators=500, min_samples_leaf=20, random_state=0)
+sc = cross_val_score(clf, X, y, groups=runs, cv=GroupKFold(n_splits=5), scoring="roc_auc")
+print("ROC AUC per fold:", sc.round(3), "mean", sc.mean().round(3))
+
+clf.fit(X, y)
+imp = permutation_importance(clf, X, y, n_repeats=20, random_state=0)
+print("importance:", imp.importances_mean.round(4))
+EOF`,'py'),
+  M('Why the grouping matters',R`# Frames from one trajectory are not independent. Split by frame and the AUC will
+# look excellent and mean nothing. Split by run, and a high AUC with few runs still
+# only says those runs differ: report the number of independent runs per condition,
+# and treat the run, not the frame, as the unit of evidence.`)]});
+
+ c.push({t:'Predictors that decide what is worth simulating',d:'Structure and affinity models are now good enough to choose the systems you spend GPU-months on. They are a filter in front of MD, not a replacement for it: nothing here gives you a mechanism or a pathway.',s:['boltz','bioemu','af3'],b:[
+  F('complex.yaml for Boltz-2: structure and affinity together',R`version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MVKVGVNGFGRIGRLVTRAAF        # your target
+  - ligand:
+      id: B
+      smiles: 'Oc1ccc(cc1)C=CC(=O)O'          # the candidate inhibitor
+properties:
+  - affinity:
+      binder: B                                # the ligand chain, not the protein`,'txt'),
+  C('Run it',R`pip install boltz -U
+boltz predict complex.yaml --use_msa_server --out_dir out/ --diffusion_samples 5
+# Every protein chain needs an MSA; --use_msa_server fetches one and costs a pause
+# per chain. The affinity output is log10(IC50) with IC50 in micromolar, so a
+# smaller number means tighter binding. Use it to rank, not as a measured constant.`),
+  O('A Boltzmann-like ensemble before any MD',R`pip install bioemu
+python -m bioemu.sample --sequence MVKVGVNGFGRIGRLVTRAAF \
+  --num_samples 1000 --output_dir ensemble/
+# Thousands of independent structures per GPU-hour, trained to approximate the
+# equilibrium distribution of a monomer. Good for picking starting structures and
+# for seeing which states exist; it has no dynamics and no oligomers, so the
+# aggregation pathway still has to come from MD.`),
+  M('Where each one stops',R`# Co-folding (Boltz-2, AlphaFold3): one pose, no solvent, no kinetics, and an
+#   affinity number trained on measured data, not computed from physics.
+# Ensemble generators (BioEmu): states and populations for a monomer.
+# MD: the only one of the three that gives you a mechanism, a time scale and a
+#   force-field-level free energy. Use the first two to choose what to run.`)]});
+ return c;
+}
+
+function renderES(){
+ const gm=S.engine==='gmx';
+ $('#esTitle').textContent=`Enhanced sampling in ${gm?'GROMACS':'AMBER'}`;
+ $('#esIntro').textContent=(gm?'Everything here starts from the equilibrated system the workflow produced (npt.gro, npt.cpt, topol.top).':'Everything here starts from the equilibrated system the workflow produced (equil.rst7 and system.prmtop).')+' Window counts, ladders and force constants come from the Calculators section, so set them once there. Plain MD tells you what happens in the time you can afford; these methods tell you what the free-energy surface looks like, at the price of a coordinate you chose or a bias you have to undo.';
+ POOLS.es=[];
+ $('#esCards').innerHTML=esCards().map(x=>`<div class="card"><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><p class="src">${srcHTML(x.s)}</p></div><div>${x.b.map(inPool('es')).join('')}</div></div>`).join('');
+}
+function renderML(){
+ $('#mlIntro').textContent='Four places where learned models earn their keep: inside the force field, in place of a hand-picked collective variable, in the analysis of the trajectory, and in front of the whole pipeline when choosing what to simulate. Each block below is the smallest working example, with the check that tells you whether it did what you think.';
+ POOLS.ml=[];
+ $('#mlCards').innerHTML=mlCards().map(x=>`<div class="card"><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><p class="src">${srcHTML(x.s)}</p></div><div>${x.b.map(inPool('ml')).join('')}</div></div>`).join('');
+}
+
+/* ---------- rendering ---------- */
+function hl(t,lang){
+ return t.split('\n').map(line=>{
+  if(lang==='diff'){const m=line.slice(0,2),r=line.slice(2);if(m==='+ ')return '<span class="a">+ '+esc(r)+'</span>';return esc(m)+(/^\s*;/.test(r)?'<span class="c">'+esc(r)+'</span>':esc(r));}
+  if(lang==='mdp'){const i=line.indexOf(';');return i<0?esc(line):esc(line.slice(0,i))+'<span class="c">'+esc(line.slice(i))+'</span>';}
+  if(lang==='sh'||lang==='leap'||lang==='py'){
+   const c=line.match(/^(\s*)(#.*)$/);if(c)return esc(c[1])+'<span class="c">'+esc(c[2])+'</span>';
+   if(lang==='sh'){const k=line.match(/^(\s*)([A-Za-z][\w.+\-]*)(.*)$/);if(k)return esc(k[1])+'<span class="k">'+esc(k[2])+'</span>'+esc(k[3]);}
+  }
+  return esc(line);
+ }).join('\n');
+}
+const KIND={cmd:'Terminal',opt:'When needed',file:'Save as file',edit:'Edit by hand',man:'By hand'};
+const POOLS={main:[],static:[],calc:[],es:[],ml:[]};
+let cur=[];
+function blockHTML(b,pool){
+ const p=POOLS[pool]?pool:'main',i=POOLS[p].push(b)-1;
+ return `<div class="blk"><div class="bh"><b>${esc(b.name)}</b><small>${KIND[b.k]}</small><button type="button" class="cp" data-p="${p}" data-i="${i}">Copy</button></div><pre>${hl(b.body,b.lang)}</pre></div>`;
+}
+const inPool=p=>b=>blockHTML(b,p);
+const textOf=b=>b.k==='edit'?b.body.split('\n').map(l=>l.slice(2)).join('\n'):b.body;
+
+function script(st){
+ const sys={prot:'protein in water',complex:'protein–ligand complex',agg:'peptide aggregation'+(hasLig()?' with inhibitor':' control')}[S.sys];
+ const ff=S.engine==='gmx'?FFG[S.ffg].lab:FFA[S.ffa].lab;
+ const o=[`#!/usr/bin/env bash`,`# MD Protocol Wizard: ${S.engine==='gmx'?'GROMACS':'AMBER'}, ${sys}, ${ff}, ${S.ns} ns at ${S.T} K`,`# Read each step in the guide before running this unattended.`,`set -euo pipefail`];
+ for(const s of st){
+  o.push('',`# ===== ${s.title} =====`);
+  for(const b of s.blocks){
+   if(b.k==='file')o.push(`cat > ${b.name.split(' ')[0]} <<'EOF'`,b.body,'EOF');
+   else if(b.k==='edit')o.push(`# Manual edit: ${b.name} (see the guide)`,`read -r -p "Edit ${b.name} as shown in the guide, then press Enter " _ || true`);
+   else if(b.k==='opt')o.push(`# ${b.name}${/^optional/i.test(b.name)?'':' (optional)'}`,...b.body.split('\n').map(l=>l&&!l.startsWith('#')?'# '+l:l));
+   else if(b.k==='man')o.push(...b.body.split('\n').map(l=>l&&!l.startsWith('#')?'# '+l:l),`read -r -p "${b.name}: do this by hand, then press Enter " _ || true`);
+   else o.push(b.body);
+  }
+ }
+ return o.join('\n');
+}
+
+let ST=[];
+function render(){
+ ST=S.engine==='gmx'?gmxSteps():amberSteps();
+ let i=ST.findIndex(s=>s.id===S.sid);if(i<0){i=0;S.sid=ST[0].id}
+ for(const b of document.querySelectorAll('#engSeg button'))b.setAttribute('aria-pressed',b.dataset.v===S.engine);
+ for(const b of document.querySelectorAll('#sysSeg button'))b.setAttribute('aria-pressed',b.dataset.v===S.sys);
+ for(const el of document.querySelectorAll('[data-eng],[data-sys],[data-lig]')){
+  const e=el.dataset.eng,s=el.dataset.sys,l=el.dataset.lig;
+  el.hidden=(e&&e!==S.engine)||(s&&!s.split(' ').includes(S.sys))||(l&&!hasLig());
+ }
+ $('#stns').innerHTML=ST.map((s,k)=>`<button type="button" class="stn${k<i?' done':''}" data-k="${k}"${k===i?' aria-current="step"':''}><span class="dot"><svg aria-hidden="true"><use href="#i-${s.icon}"/></svg></span>${esc(s.lab)}</button>`).join('');
+ $('#tokuse').setAttribute('href','#i-'+ST[i].icon);
+ placeTok();
+ const s=ST[i];POOLS.main=[];
+ $('#sTitle').textContent=s.title;
+ $('#sCount').textContent=`Step ${i+1} of ${ST.length}`;
+ $('#sWhy').textContent=s.why;
+ $('#sBlocks').innerHTML=s.blocks.map(inPool('main')).join('');
+ $('#sChk').innerHTML=s.check.map(c=>`<li>${esc(c)}</li>`).join('');
+ $('#sSrc').innerHTML=srcHTML(stepSrc(s.id));
+ $('#ffNote').textContent=FFN[S.ffg]||FFNOTE[FFG[S.ffg].fam];
+ $('#prev').disabled=i===0;$('#next').disabled=i===ST.length-1;
+ const sc=script(ST);
+ $('#allPre').innerHTML=hl(sc,'sh');$('#allPre').dataset.txt=sc;
+ figs();renderAna();renderLigTable();renderFFTable();renderCalc();renderES();renderML();
+ const cA=conc(S.npep),cI=conc(S.nlig);
+ $('#conc').textContent=`≈ ${cA.toFixed(1)} mM peptide`+(S.nlig>0?`, ${cI.toFixed(1)} mM inhibitor (ratio 1 : ${(S.nlig/S.npep).toFixed(2)})`:'; 0 inhibitors gives the control run');
+ $('#ionNote').textContent=`→ ${Math.max(0,Math.round(S.nwat*S.salt/55.5))} Na⁺/Cl⁻ pairs (waters × ${S.salt} / 55.5) plus neutralising ions. SLTCAP corrects this for the solute charge.`;
+ save();
+}
+function figs(){
+ const steps=S.ns*1e6/S.dt,frames=S.ns*1000/S.every,days=S.ns/S.perf,bpa=S.engine==='gmx'?4:12,b=frames*S.atoms*bpa;
+ $('#fSteps').textContent=fmt(steps);
+ $('#lSteps').textContent=(S.engine==='gmx'?'nsteps':'nstlim')+` for ${S.ns} ns at ${S.dt} fs`;
+ $('#fFrames').textContent=fmt(frames);
+ $('#lFrames').textContent=`frames, one every ${S.every} ps`;
+ $('#fTime').textContent=days<1?(days*24).toFixed(1)+' h':days.toFixed(1)+' days';
+ $('#lTime').textContent=`at ${S.perf} ns/day`;
+ $('#fDisk').textContent=b<1e9?Math.max(1,Math.round(b/1e6))+' MB':(b/1e9).toFixed(1)+' GB';
+ $('#lDisk').textContent=S.engine==='gmx'?`rough: .xtc ≈ 4 bytes per atom per frame, ${fmt(S.atoms)} atoms`:`NetCDF float32: 12 bytes per atom per frame, ${fmt(S.atoms)} atoms`;
+}
+function placeTok(){
+ const line=$('#line'),btns=[...line.querySelectorAll('.stn')];if(!btns.length)return;
+ const cx=b=>b.offsetLeft+b.offsetWidth/2;
+ const a=btns.find(b=>b.hasAttribute('aria-current'))||btns[0];
+ const x0=cx(btns[0]),x1=cx(btns[btns.length-1]),xa=cx(a);
+ $('#rail').style.left=x0+'px';$('#rail').style.width=(x1-x0)+'px';
+ $('#fill').style.left=x0+'px';$('#fill').style.width=(xa-x0)+'px';
+ $('#tok').style.transform=`translateX(${xa-30}px)`;
+ const r=$('#route');if(r.scrollWidth>r.clientWidth)r.scrollTo({left:xa-r.clientWidth/2,behavior:reduce?'auto':'smooth'});
+}
+function renderAna(){
+ const gm=S.engine==='gmx';
+ $('#anaTitle').textContent=`Analysis recipes for ${gm?'GROMACS':'AMBER'}`;
+ $('#anaIntro').textContent=(gm?'Every command reads the corrected trajectory from the last workflow step and writes .xvg files for xmgrace or Python.':'Each cpptraj script runs in one pass; outputs are plain .dat files.')+' Switch the engine or system above and these follow.';
+ $('#anaCards').innerHTML=anaCards().map(c=>`<div class="card"><div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><p class="src">${srcHTML(c.s)}</p></div><div>${c.b.map(inPool('main')).join('')}</div></div>`).join('');
+}
+function renderLigTable(){
+ const fam=S.engine==='gmx'?FFG[S.ffg].fam:'amber';
+ for(const r of document.querySelectorAll('#ligand tr[data-fam]'))r.classList.toggle('on',r.dataset.fam===fam);
+}
+function staticParts(){
+ $('#cmpBody').innerHTML=CMP.map(r=>`<tr><td data-l="Task">${esc(r[0])}</td><td data-l="GROMACS"><code>${esc(r[1])}</code></td><td data-l="AMBER"><code>${esc(r[2])}</code></td></tr>`).join('');
+ const cv=[C('Convert AMBER → GROMACS with ParmEd',R`python - <<'EOF'
+import parmed as pmd
+s = pmd.load_file("system.prmtop", "system.inpcrd")
+s.save("system.top", format="gromacs")
+s.save("system.gro")
+EOF`)];
+ const rb=[O('RESP (Gaussian + antechamber) and ABCG2 charges',resp())];
+ POOLS.static=[];
+ $('#convBox').innerHTML=cv.map(inPool('static')).join('');
+ $('#respBox').innerHTML=rb.map(inPool('static')).join('');
+ drawErr();
+}
+function drawErr(){
+ const q=($('#q2').value||'').trim().toLowerCase();
+ const list=ERR.filter(e=>!q||e.join(' ').toLowerCase().includes(q));
+ $('#errs').innerHTML=list.map(e=>`<div class="err"><div><code>${esc(e[1])}</code><br><span class="tg">${e[0]==='gmx'?'GROMACS':e[0]==='amber'?'AMBER':'GROMACS and AMBER'}</span></div><div><p>${esc(e[2])}</p><p><b>Fix:</b> ${esc(e[3])}</p></div></div>`).join('')||'<p class="note">Nothing matches. Try a shorter fragment of the message.</p>';
+ $('#nFound').textContent=q?`${list.length} of ${ERR.length}`:`${ERR.length} entries`;
+}
+
+/* ---------- copy ---------- */
+async function copyText(t,btn){
+ const old=btn.textContent;
+ try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}
+ catch(e){
+  const pre=btn.closest('.blk,.whole')?.querySelector('pre');
+  if(pre){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  btn.textContent='Selected: press Ctrl/Cmd+C';
+ }
+ setTimeout(()=>{btn.textContent=old},1800);
+}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.cp');
+ if(c){
+  const b=(POOLS[c.dataset.p]||[])[+c.dataset.i];
+  if(b)copyText(textOf(b),c);
+ }
+});
+
+/* ---------- inputs ---------- */
+function fill(){
+ for(const k of Object.keys(D)){const el=document.getElementById(k);if(el&&el.tagName!=='BUTTON')el.value=S[k]}
+}
+function clampAll(){
+ S.lig=(String(S.lig).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3))||'LIG';
+ S.pdb=/^[\w.\-\/]+$/.test(S.pdb)?S.pdb:PDB[S.sys];
+ const lim={q:[-6,6],npep:[2,200],nlig:[0,200],boxnm:[3,30],buf:[0.8,3],salt:[0,1],nwat:[0,1e7],T:[250,400],nvt:[10,1e5],npt:[10,1e5],ns:[0.1,1e5],nt:[1,256],perf:[0.1,1e4],atoms:[100,1e8]};
+ for(const k in lim){let v=Number(S[k]);if(!isFinite(v))v=D[k];S[k]=Math.min(lim[k][1],Math.max(lim[k][0],v))}
+ for(const k of ['q','npep','nlig','nwat','nt','atoms'])S[k]=Math.round(S[k]);
+ if(![1,2,4].includes(+S.dt))S.dt=2;S.dt=+S.dt;
+ if(![1,2,5,10,20,50,100].includes(+S.every))S.every=10;S.every=+S.every;
+ if(!FFG[S.ffg])S.ffg=D.ffg;if(!FFA[S.ffa])S.ffa=D.ffa;
+}
+$('#form').addEventListener('change',e=>{
+ const el=e.target,k=el.id;if(!(k in D))return;
+ S[k]=NUM.includes(k)?Number(el.value):el.value;
+ if(k==='ffg'){S.water=FFG[S.ffg].w}
+ clampAll();fill();render();
+});
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#calcs').addEventListener('change',e=>{
+ const el=e.target;if(el.tagName!=='INPUT')return;
+ const ck=el.dataset.c,sk=el.dataset.s;
+ if(sk&&(sk in D)){S[sk]=NUM.includes(sk)?Number(el.value):el.value;clampAll();fill();render();return}
+ if(ck&&(ck in C2D)){C2[ck]=Number(el.value);clampC();renderCalc();renderES();renderML()}
+});
+$('#engSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.engine=b.dataset.v;render()});
+$('#sysSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(Object.values(PDB).includes(S.pdb))S.pdb=PDB[b.dataset.v];
+ S.sys=b.dataset.v;fill();render()});
+$('#stns').addEventListener('click',e=>{const b=e.target.closest('.stn');if(!b)return;S.sid=ST[+b.dataset.k].id;render()});
+const go=d=>{const i=ST.findIndex(s=>s.id===S.sid)+d;if(i<0||i>=ST.length)return;S.sid=ST[i].id;render();
+ const t=$('#workflow');if(t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$('#prev').addEventListener('click',()=>go(-1));
+$('#next').addEventListener('click',()=>go(1));
+$('#cpAll').addEventListener('click',e=>copyText($('#allPre').dataset.txt||'',e.currentTarget));
+$('#reset').addEventListener('click',()=>{S=Object.assign({},D);fill();render()});
+$('#q2').addEventListener('input',drawErr);
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,select,textarea'))return;
+ if(e.key==='ArrowRight'&&e.target.closest('#route'))go(1);
+ if(e.key==='ArrowLeft'&&e.target.closest('#route'))go(-1);
+});
+const roTok=new ResizeObserver(()=>placeTok());roTok.observe($('#route'));
+if(innerWidth<900)$('#cfg').removeAttribute('open');
+
+clampAll();clampC();fill();staticParts();render();
+}
+</script>
+</body>
+</html>
