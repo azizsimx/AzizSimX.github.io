@@ -153,7 +153,7 @@ const SITE = {
       venue: 'The Journal of Physical Chemistry B', details: '130(35) : 8794-8804',
       link: 'https://doi.org/10.1021/acs.jpcb.6c03238', linkLabel: 'View Publication',
       // summary: 2–3 plain-language sentences shown under the authors · topics: small keyword chips (both optional)
-      summary: 'Tryptophan self-assembly is linked to neurodegenerative disorders such as hypertryptophanemia. Using molecular dynamics simulations, we compared tannic acid, which carries both aromatic rings and many hydroxyl groups, with the polyols sorbitol and mannitol, which carry only hydroxyl groups. Tannic acid inhibits tryptophan self-assembly more effectively, mainly through long-lived π–π stacking rather than hydrogen bonding, which shows that aromatic rings are key to blocking the early stages of tryptophan oligomerization.',
+      //summary: 'Tryptophan self-assembly is linked to neurodegenerative disorders such as hypertryptophanemia. Using molecular dynamics simulations, we compared tannic acid, which carries both aromatic rings and many hydroxyl groups, with the polyols sorbitol and mannitol, which carry only hydroxyl groups. Tannic acid inhibits tryptophan self-assembly more effectively, mainly through long-lived π–π stacking rather than hydrogen bonding, which shows that aromatic rings are key to blocking the early stages of tryptophan oligomerization.',
       topics: ['MD Simulation', 'Tryptophan Self-Assembly', 'Aggregation Inhibition', 'π–π Stacking'] },
     { category: 'conference', day: '30', month: 'OCT', year: '2026',
       badge: 'Poster Presentation',
