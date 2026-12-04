@@ -354,4 +354,10 @@ html[data-theme="light"] .about-photo-meta .meta-cv, html[data-theme="light"] .a
 html[data-theme="light"] .about-photo-meta #aboutSocial{ border-top-color:rgba(100,116,139,0.18); }
 html[data-theme="light"] .about-photo-meta #aboutSocial > a{ background:#ffffff; border-color:rgba(15,23,42,0.10); }
 
+/* ---------- 21. Home shows the living background too (its soft colour glows stay on top) ---------- */
+#page-home, html[data-theme="light"] #page-home{ background-color:transparent; }
+/* a soft halo in the page colour keeps the molecule dots and lines from crossing the intro text */
+#page-home :is(.home-desc, .home-name){ text-shadow:0 0 6px #070b14, 0 0 14px #070b14, 0 0 22px rgba(7,11,20,0.9); }
+html[data-theme="light"] #page-home :is(.home-desc, .home-name){ text-shadow:0 0 6px #f6f8fc, 0 0 14px #f6f8fc, 0 0 22px rgba(246,248,252,0.9); }
+
 /* ===== end future.css ===== */
