@@ -1223,9 +1223,60 @@ html[data-theme="light"] .home-cta .cv-btn{ color:#0e7490; border-color:rgba(8,1
 html[data-theme="light"] .meta-link.meta-cv{ color:#0e7490; }
 html[data-theme="light"] .meta-link.meta-cv:hover{ color:#0b1324; }
 /* Home buttons: slightly slimmer so all four (with Download CV) fit on one line */
-.home-cta{ gap:10px; }
-.home-cta .btn-primary, .home-cta .cv-btn{ padding-left:1.15rem; padding-right:1.15rem; }
+.home-cta{ gap:8px; }
+.home-cta .btn-primary, .home-cta .cv-btn{ padding-left:1rem; padding-right:1rem; }
 /* Conference cards in the same row are equal height: keep the location tag at the bottom of each */
 #conferenceList .conference-card{ display:flex; flex-direction:column; }
 #conferenceList .conference-footer{ margin-top:auto; }
 /* ===== end small fixes ===== */
+
+/* ==========================================================================
+   Publication dates — glossy box, same style as the education years
+   Reads like a calendar page: month on top, a line, the big day, the year in a pill.
+   Colours follow each publication card's pair (--a1 → --a2).
+   ========================================================================== */
+#page-publications .pub-date{
+  position:relative; align-self:start; width:100px; min-height:122px; margin:0 auto; padding:12px 6px;
+  justify-content:center; border-radius:18px; border:1.5px solid transparent;
+  background:
+    linear-gradient(150deg, rgba(var(--a1),0.22), rgba(var(--a2),0.12)) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, rgb(var(--a1)), rgb(var(--a2))) border-box;
+  box-shadow:0 12px 28px -14px rgba(var(--a1), calc(0.75 * var(--g))), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+#page-publications .pub-date .month{
+  order:1; display:flex; flex-direction:column; align-items:center; margin:0;
+  font-size:11px; font-weight:800; letter-spacing:2px; color:rgb(var(--a1));
+}
+#page-publications .pub-date .month::after{
+  content:""; width:2px; height:14px; margin-top:6px; border-radius:2px;
+  background:linear-gradient(to bottom, rgba(var(--a1),0.25), rgb(var(--a1)));
+}
+#page-publications .pub-date .day{
+  order:2; margin-top:4px; font-size:38px; font-weight:800; line-height:1.05; letter-spacing:0.3px;
+  background:linear-gradient(135deg, rgb(var(--a1)) 10%, rgb(var(--a2)) 90%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 10px rgba(var(--a1), calc(0.40 * var(--g))));
+}
+#page-publications .pub-date .year{
+  order:3; margin-top:7px; padding:2px 8px; border-radius:999px;
+  font-size:9.5px; font-weight:800; letter-spacing:1.2px;
+  color:rgb(var(--a1)); background:rgba(var(--a1),0.12); border:1px solid rgba(var(--a1),0.28);
+}
+html[data-theme="light"] #page-publications .pub-date{
+  background:
+    linear-gradient(150deg, rgba(var(--a1),0.10), rgba(var(--a2),0.06)) padding-box,
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, rgb(var(--a1)), rgb(var(--a2))) border-box;
+  box-shadow:0 12px 24px -16px rgba(var(--a1),0.60);
+}
+html[data-theme="light"] #page-publications .pub-date .day{ filter:none; }
+/* phones: one row — "OCT — 30 ··· 2026" */
+@media (max-width:760px){
+  #page-publications .pub-date{ width:100%; min-height:auto; margin:0; flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; padding:10px 14px; }
+  #page-publications .pub-date .month{ flex-direction:row; gap:10px; }
+  #page-publications .pub-date .month::after{ width:18px; height:2px; margin:0; background:linear-gradient(90deg, rgba(var(--a1),0.25), rgb(var(--a1))); }
+  #page-publications .pub-date .day{ margin:0; font-size:28px; }
+  #page-publications .pub-date .year{ margin:0 0 0 auto; }
+}
+/* ===== end publication dates ===== */
