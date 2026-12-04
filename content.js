@@ -173,7 +173,7 @@ const SITE = {
   /* =================== TEAM PAGE =================== */
   // wide: true → full-width card (photo left, text right). link is optional.
   team: [
-    { wide: true, photo: 'pic_git.jpeg', name: 'Abdul Aziz Mandal', role: 'PhD Scholar',
+    { wide: true, photo: 'pic_git.webp', name: 'Abdul Aziz Mandal', role: 'PhD Scholar',
       desc: 'PhD student working on Computational (Bio)physical Chemistry.',
       link: 'https://github.com/AzizSimX', linkLabel: 'Visit Me →' },
     { photo: 'pic_Ranjit-Sir_git.jpg.webp', name: 'Prof. Ranjit Biswas', role: 'Principal Investigator',
