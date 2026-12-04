@@ -23,6 +23,8 @@ const EXT = 'target="_blank" rel="noopener noreferrer"';
 const SMALL_BTN = 'style="font-size:0.72rem; padding:0.55rem 1.2rem;"';
 
 const escHTML = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// a space before each line break keeps words apart when the page is read as plain text (no visual change)
+const spaceBr = html => String(html).replace(/(\S)<br\s*\/?>/g, '$1 <br>');
 const plain = s => String(s || '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 // Citation (APA + BibTeX) made from a publication's own fields; only for journal articles / preprints with a DOI
@@ -141,6 +143,7 @@ const T = {
 
   publication: (p, i) => {
     const cite = citeFor(p); CITES[i] = cite;
+    const doi = ((/doi\.org\/(10\.[^\s"?#]+)/i.exec(p.link || '')) || [])[1];
     const authors = p.authors.map((a, i) => {
       const isMe = a.replace(/\*/g, '').trim() === SITE.me;
       return `<span>${i ? '· ' : ''}${isMe ? `<strong>${a}</strong>` : a}</span>`;
@@ -174,7 +177,8 @@ const T = {
         <div class="pub-bottom">
           <div class="journal-info">
             <span class="journal-name">${p.venue}</span>
-            <span class="journal-details">${p.details}</span>
+            <span class="journal-details">${p.details}</span>${doi ? `
+            <a class="pub-doi" href="${p.link}" ${EXT}>DOI: ${doi}</a>` : ''}
           </div>
           <div class="pub-actions">
             ${cite ? `<button class="cite-btn" type="button" data-pub="${i}" aria-expanded="false"><span aria-hidden="true">❝</span> Cite</button>` : ''}
@@ -258,7 +262,7 @@ const T = {
 /* ---------------- 3. Put the cards on the page ---------------- */
 function fill(id, items, template, joiner = '\n') {
   const el = document.getElementById(id);
-  if (el) el.innerHTML = items.map(template).join(joiner);
+  if (el) el.innerHTML = spaceBr(items.map(template).join(joiner));
 }
 function renderSite() {
   fill('aboutSocial', SITE.social.filter(s => !s.contactOnly), s => T.social(s, 21));
@@ -271,17 +275,24 @@ function renderSite() {
   fill('toolsGrid', SITE.tools, T.tool);
   fill('teamGrid', SITE.team, T.team);
   fill('appGrid', SITE.myApps, T.app);
-  fill('resourceGrid', SITE.resources, T.resource);
+  // External resources, grouped under small headings (order from SITE.resourceGroups; anything without a group goes last)
+  const groups = (SITE.resourceGroups || []).slice();
+  SITE.resources.forEach(r => { if (r.group && !groups.includes(r.group)) groups.push(r.group); });
+  const resGrid = document.getElementById('resourceGrid');
+  if (resGrid) resGrid.innerHTML = spaceBr(groups.map(g => [g, SITE.resources.filter(r => r.group === g)])
+    .concat([['More resources', SITE.resources.filter(r => !r.group || !groups.includes(r.group))]])
+    .filter(([, list]) => list.length)
+    .map(([g, list]) => `<h3 class="res-group">${g} <span>${list.length}</span></h3>\n` + list.map(T.resource).join('\n')).join('\n'));
   fill('collabGrid', SITE.collaborators, T.collaborator);
   fill('footerSocial', SITE.social, s => T.social(s, 16));
 
   const contact = document.getElementById('contactInfo');
-  if (contact) contact.innerHTML = SITE.contact.map(T.contact).join('\n') +
+  if (contact) contact.innerHTML = spaceBr(SITE.contact.map(T.contact).join('\n')) +
     `\n        <div class="social-row">\n          ${SITE.social.map(s => T.social(s, 19, 'social-btn')).join('\n          ')}\n        </div>`;
 
   // Publications sit directly in the page (no wrapper), so the placeholder is swapped for the cards
   const pubs = document.getElementById('publicationList');
-  if (pubs) pubs.outerHTML = SITE.publications.map(T.publication).join('\n');
+  if (pubs) pubs.outerHTML = spaceBr(SITE.publications.map(T.publication).join('\n'));
 }
 renderSite();
 

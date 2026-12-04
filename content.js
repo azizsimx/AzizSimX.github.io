@@ -182,7 +182,7 @@ const SITE = {
     { photo: 'pic_sumansir_git.webp', name: 'Prof. Suman Chakrabarty', role: 'Mentor',
       desc: 'Guiding on research direction and simulation methodology.',
       link: 'https://www.teamsuman.org', linkLabel: 'Lab Website →' },
-    { photo: 'Pic_Sudipta-Sir_git.jpg.webp', name: 'Dr. Sudipta Mitra', role: 'Senior',
+    { photo: 'Pic_Sudipta-Sir_git.jpg.webp', name: 'Dr. Sudipta Mitra', role: 'Senior Lab Member',
       desc: 'Senior lab member providing methodological guidance.' }
   ],
 
@@ -207,15 +207,18 @@ const SITE = {
   ],
 
   // links: list of [button text, url]
+  // External resources are shown in these groups, in this order (each resource's group: must match one of them)
+  resourceGroups: ['MD Engines &amp; Tutorials', 'System Setup &amp; Force Fields', 'Analysis, Sampling &amp; Free Energy',
+                   'Structures &amp; Protein Prediction', 'Writing &amp; Science News'],
   resources: [
-    { tag: 'MD Simulations', title: 'GROMACS Tutorials', desc: 'Step-by-step molecular dynamics tutorials for beginners and advanced users.', links: [['Open Resource', 'http://www.mdtutorials.com/gmx/']] },
-    { tag: 'MD Simulations', title: 'AmberTools Tutorials', desc: 'Amber is a suite of biomolecular simulation programs.', links: [['Open Resource', 'https://ambermd.org/tutorials/']] },
-    { tag: 'MD Simulations', title: 'LAMMPS Tutorials', desc: 'Official tutorials, examples, and user guides for molecular dynamics simulations using LAMMPS.', links: [['Open Resource', 'https://docs.lammps.org/']] },
-    { tag: 'MD Simulations', title: 'OpenMM Tutorials', desc: 'Step-by-step molecular dynamics tutorials and documentation for beginners and advanced OpenMM users.', links: [['Open Resource', 'https://openmm.org/']] },
-    { tag: 'GROMACS', title: 'All GROMACS Versions', desc: 'Official archive containing all released versions of GROMACS.', links: [['Download', 'https://ftp.gromacs.org/pub/gromacs/']] },
-    { tag: 'Visualization', title: 'VMD / QwikMD Tutorials', desc: 'Learn molecular visualization, trajectory analysis, and simulation setup.', links: [['Open Tutorial', 'https://www.ks.uiuc.edu/Training/Tutorials/']] },
-    { tag: 'MD Analysis', title: 'MDAnalysis Tutorials', desc: 'Python module for post-processing, analyzing, and visualizing molecular dynamics trajectories and simulation data.', links: [['Open Resource', 'https://www.mdanalysis.org/']] },
-    { tag: 'Force Field Generation', title: 'Force Field', desc: 'Generate topology and parameter files for small molecules using AMBER, OPLS-AA, CHARMM, and GROMOS force fields.', links: [
+    { group: 'MD Engines &amp; Tutorials', tag: 'MD Simulations', title: 'GROMACS Tutorials', desc: 'Step-by-step molecular dynamics tutorials for beginners and advanced users.', links: [['Open Resource', 'http://www.mdtutorials.com/gmx/']] },
+    { group: 'MD Engines &amp; Tutorials', tag: 'MD Simulations', title: 'AmberTools Tutorials', desc: 'Amber is a suite of biomolecular simulation programs.', links: [['Open Resource', 'https://ambermd.org/tutorials/']] },
+    { group: 'MD Engines &amp; Tutorials', tag: 'MD Simulations', title: 'LAMMPS Tutorials', desc: 'Official tutorials, examples, and user guides for molecular dynamics simulations using LAMMPS.', links: [['Open Resource', 'https://docs.lammps.org/']] },
+    { group: 'MD Engines &amp; Tutorials', tag: 'MD Simulations', title: 'OpenMM Tutorials', desc: 'Step-by-step molecular dynamics tutorials and documentation for beginners and advanced OpenMM users.', links: [['Open Resource', 'https://openmm.org/']] },
+    { group: 'MD Engines &amp; Tutorials', tag: 'GROMACS', title: 'All GROMACS Versions', desc: 'Official archive containing all released versions of GROMACS.', links: [['Download', 'https://ftp.gromacs.org/pub/gromacs/']] },
+    { group: 'Analysis, Sampling &amp; Free Energy', tag: 'Visualization', title: 'VMD / QwikMD Tutorials', desc: 'Learn molecular visualization, trajectory analysis, and simulation setup.', links: [['Open Tutorial', 'https://www.ks.uiuc.edu/Training/Tutorials/']] },
+    { group: 'Analysis, Sampling &amp; Free Energy', tag: 'MD Analysis', title: 'MDAnalysis Tutorials', desc: 'Python module for post-processing, analyzing, and visualizing molecular dynamics trajectories and simulation data.', links: [['Open Resource', 'https://www.mdanalysis.org/']] },
+    { group: 'System Setup &amp; Force Fields', tag: 'Force Field Generation', title: 'Force Field', desc: 'Generate topology and parameter files for small molecules using AMBER, OPLS-AA, CHARMM, and GROMOS force fields.', links: [
         ['ACPYPE (AMBER)', 'https://www.bio2byte.be/acpype/'],
         ['AmberTools', 'https://ambermd.org/'],
         ['LigParGen (OPLS-AA)', 'https://traken.chem.yale.edu/ligpargen/'],
@@ -223,22 +226,22 @@ const SITE = {
         ['CHARMM-GUI Ligand Reader', 'https://www.charmm-gui.org/?doc=input/ligandrm'],
         ['CGenFF (CHARMM)', 'https://cgenff.com/'],
         ['ATB (GROMOS)', 'https://atb.uq.edu.au/']] },
-    { tag: 'System Preparation', title: 'Packmol', desc: 'Generate initial configurations for molecular dynamics simulations by packing molecules into simulation boxes using geometric optimization.', links: [['Open Resource', 'https://m3g.github.io/packmol/']] },
-    { tag: 'gmx_MMPBSA', title: 'gmx_MMPBSA Tutorials', desc: "gmx_MMPBSA is a tool based on AMBER's MMPBSA.py, built to perform end-state free energy calculations with GROMACS files.", links: [['Open Resource', 'https://valdes-tresanco-ms.github.io/gmx_MMPBSA/dev/']] },
-    { tag: 'Amino Acid Mutation', title: 'PMX Tutorials', desc: 'Generate hybrid structures and topologies for amino acid mutations and perform alchemical free energy calculations using PMX.', links: [['Open Resource', 'https://github.com/deGrootLab/pmx']] },
-    { tag: 'Coarse-Grained MD', title: 'MARTINI Tutorials', desc: 'Tutorials and examples for MARTINI coarse-grained simulations.', links: [['Open Tutorial', 'https://cgmartini.nl']] },
-    { tag: 'RCSB Protein Data Bank', title: 'RCSB PDB', desc: 'Single worldwide archive of structural data of biological macromolecules.', links: [['Open Website', 'https://www.rcsb.org/']] },
-    { tag: 'System Builder', title: 'CHARMM-GUI', desc: 'Web-based platform for preparing simulation-ready biomolecular systems.', links: [['Open Website', 'https://www.charmm-gui.org']] },
-    { tag: 'Protein Structure', title: 'AlphaFold Database', desc: 'Predicted protein structures generated using AlphaFold.', links: [['Browse Database', 'https://alphafold.ebi.ac.uk']] },
-    { tag: 'Chemistry News', title: 'C&amp;EN', desc: 'Latest news and developments in chemistry and related sciences.', links: [['Read News', 'https://cen.acs.org']] },
-    { tag: 'LaTeX', title: 'Tables Generator', desc: 'Create publication-quality LaTeX tables online.', links: [['Open Tool', 'https://www.tablesgenerator.com']] },
-    { tag: 'LaTeX', title: 'Special Characters Guide', desc: 'Reference for LaTeX symbols and special character formatting.', links: [['View Guide', 'https://en.wikibooks.org/wiki/LaTeX/Special_Characters']] },
-    { tag: 'Nucleic Acids', title: 'Build DNA/RNA Structures', desc: 'Create custom DNA and RNA PDB structures from user-defined sequences.', links: [['NAFlex', 'https://mmb.irbbarcelona.org/NAFlex/']] },
-    { tag: 'Nucleic Acids', title: 'DNA Builder', desc: 'Generate canonical DNA structures for simulations and modeling.', links: [['Open Tool', 'https://scfbio-iitd.res.in/software/drugdesign/bdna.jsp']] },
-    { tag: 'Protein Analysis', title: 'MetaDisorder', desc: 'Predict intrinsically disordered regions in proteins.', links: [['Run Prediction', 'https://iimcb.genesilico.pl/metadisorder/']] },
-    { tag: 'Phase Separation', title: 'PSPredictor', desc: 'Predict liquid–liquid phase separation propensity of proteins.', links: [['Run Prediction', 'http://www.pkumdl.cn:8000/PSPredictor/']] },
-    { tag: 'Force Fields', title: 'CHARMM FF for GROMACS', desc: 'Official CHARMM force-field distributions compatible with GROMACS.', links: [['Download FF', 'http://mackerell.umaryland.edu/charmm_ff.shtml#gromacs']] },
-    { tag: 'Enhanced Sampling', title: 'PLUMED Documentation', desc: 'Comprehensive documentation for collective variables and enhanced sampling methods.', links: [['Read Docs', 'https://www.plumed.org/doc-v2.10/user-doc/html/index.html']] }
+    { group: 'System Setup &amp; Force Fields', tag: 'System Preparation', title: 'Packmol', desc: 'Generate initial configurations for molecular dynamics simulations by packing molecules into simulation boxes using geometric optimization.', links: [['Open Resource', 'https://m3g.github.io/packmol/']] },
+    { group: 'Analysis, Sampling &amp; Free Energy', tag: 'gmx_MMPBSA', title: 'gmx_MMPBSA Tutorials', desc: "gmx_MMPBSA is a tool based on AMBER's MMPBSA.py, built to perform end-state free energy calculations with GROMACS files.", links: [['Open Resource', 'https://valdes-tresanco-ms.github.io/gmx_MMPBSA/dev/']] },
+    { group: 'System Setup &amp; Force Fields', tag: 'Amino Acid Mutation', title: 'PMX Tutorials', desc: 'Generate hybrid structures and topologies for amino acid mutations and perform alchemical free energy calculations using PMX.', links: [['Open Resource', 'https://github.com/deGrootLab/pmx']] },
+    { group: 'MD Engines &amp; Tutorials', tag: 'Coarse-Grained MD', title: 'MARTINI Tutorials', desc: 'Tutorials and examples for MARTINI coarse-grained simulations.', links: [['Open Tutorial', 'https://cgmartini.nl']] },
+    { group: 'Structures &amp; Protein Prediction', tag: 'RCSB Protein Data Bank', title: 'RCSB PDB', desc: 'Single worldwide archive of structural data of biological macromolecules.', links: [['Open Website', 'https://www.rcsb.org/']] },
+    { group: 'System Setup &amp; Force Fields', tag: 'System Builder', title: 'CHARMM-GUI', desc: 'Web-based platform for preparing simulation-ready biomolecular systems.', links: [['Open Website', 'https://www.charmm-gui.org']] },
+    { group: 'Structures &amp; Protein Prediction', tag: 'Protein Structure', title: 'AlphaFold Database', desc: 'Predicted protein structures generated using AlphaFold.', links: [['Browse Database', 'https://alphafold.ebi.ac.uk']] },
+    { group: 'Writing &amp; Science News', tag: 'Chemistry News', title: 'C&amp;EN', desc: 'Latest news and developments in chemistry and related sciences.', links: [['Read News', 'https://cen.acs.org']] },
+    { group: 'Writing &amp; Science News', tag: 'LaTeX', title: 'Tables Generator', desc: 'Create publication-quality LaTeX tables online.', links: [['Open Tool', 'https://www.tablesgenerator.com']] },
+    { group: 'Writing &amp; Science News', tag: 'LaTeX', title: 'Special Characters Guide', desc: 'Reference for LaTeX symbols and special character formatting.', links: [['View Guide', 'https://en.wikibooks.org/wiki/LaTeX/Special_Characters']] },
+    { group: 'System Setup &amp; Force Fields', tag: 'Nucleic Acids', title: 'Build DNA/RNA Structures', desc: 'Create custom DNA and RNA PDB structures from user-defined sequences.', links: [['NAFlex', 'https://mmb.irbbarcelona.org/NAFlex/']] },
+    { group: 'System Setup &amp; Force Fields', tag: 'Nucleic Acids', title: 'DNA Builder', desc: 'Generate canonical DNA structures for simulations and modeling.', links: [['Open Tool', 'https://scfbio-iitd.res.in/software/drugdesign/bdna.jsp']] },
+    { group: 'Structures &amp; Protein Prediction', tag: 'Protein Analysis', title: 'MetaDisorder', desc: 'Predict intrinsically disordered regions in proteins.', links: [['Run Prediction', 'https://iimcb.genesilico.pl/metadisorder/']] },
+    { group: 'Structures &amp; Protein Prediction', tag: 'Phase Separation', title: 'PSPredictor', desc: 'Predict liquid–liquid phase separation propensity of proteins.', links: [['Run Prediction', 'http://www.pkumdl.cn:8000/PSPredictor/']] },
+    { group: 'System Setup &amp; Force Fields', tag: 'Force Fields', title: 'CHARMM FF for GROMACS', desc: 'Official CHARMM force-field distributions compatible with GROMACS.', links: [['Download FF', 'http://mackerell.umaryland.edu/charmm_ff.shtml#gromacs']] },
+    { group: 'Analysis, Sampling &amp; Free Energy', tag: 'Enhanced Sampling', title: 'PLUMED Documentation', desc: 'Comprehensive documentation for collective variables and enhanced sampling methods.', links: [['Read Docs', 'https://www.plumed.org/doc-v2.10/user-doc/html/index.html']] }
   ],
 
   /* =================== COLLABORATORS PAGE =================== */
