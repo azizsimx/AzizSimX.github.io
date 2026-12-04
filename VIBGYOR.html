@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VIBGYOR Color Studio</title>
+<title>VIBGYOR Color Studio · AzizSimX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -113,9 +113,23 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex
 <meta name="description" content="VIBGYOR Color Studio — colour library for manuscript figures with contrast grades, colour-blind previews and export to matplotlib, VMD, PyMOL and ChimeraX. By Abdul Aziz Mandal (AzizSimX)." />
 <meta name="author" content="Abdul Aziz Mandal" />
 <link rel="canonical" href="https://azizsimx.github.io/VIBGYOR.html" />
+<!-- link preview when this tool is shared -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AzizSimX" />
+<meta property="og:title" content="VIBGYOR Color Studio · AzizSimX" />
+<meta property="og:description" content="VIBGYOR Color Studio — colour library for manuscript figures with contrast grades, colour-blind previews and export to matplotlib, VMD, PyMOL and ChimeraX. By Abdul Aziz Mandal (AzizSimX)." />
+<meta property="og:url" content="https://azizsimx.github.io/VIBGYOR.html" />
+<meta property="og:image" content="https://azizsimx.github.io/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://azizsimx.github.io/og-image.jpg" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<!-- keep the page invisible for the split second until the script below has drawn it, so nothing jumps while loading -->
+<style>html.tool-wait body{visibility:hidden}</style>
+<script>document.documentElement.classList.add("tool-wait");setTimeout(function(){document.documentElement.classList.remove("tool-wait")},2500);</script>
 </head>
 <body>
 <div class="wrap">
@@ -152,9 +166,9 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex
       </div>
     </div>
     <div class="sliders">
-      <span>H</span><input type="range" id="sH" min="0" max="360"><span id="vH"></span>
-      <span>S</span><input type="range" id="sS" min="0" max="100"><span id="vS"></span>
-      <span>L</span><input type="range" id="sL" min="0" max="100"><span id="vL"></span>
+      <span>H</span><input type="range" id="sH" aria-label="Hue" min="0" max="360"><span id="vH"></span>
+      <span>S</span><input type="range" id="sS" aria-label="Saturation" min="0" max="100"><span id="vS"></span>
+      <span>L</span><input type="range" id="sL" aria-label="Lightness" min="0" max="100"><span id="vL"></span>
     </div>
     <div class="stats">
       <div class="stat"><span>Grade</span><strong id="stG"></strong></div>
@@ -429,6 +443,7 @@ function renderAll(){renderLibrary();renderEditor();renderPal()}
 const first=lib.find(c=>c.h==="#1D4E89")||lib[0];sel=first?first.id:null;if(first)draft={h:first.h,n:first.n};
 renderAll();
 </script>
+<script>document.documentElement.classList.remove("tool-wait");</script>
 
 <!-- Link back to the main website (AzizSimX) -->
 <a href="./" class="aam-home" title="Back to azizsimx.github.io" aria-label="Back to AzizSimX, the website of Abdul Aziz Mandal">← AzizSimX</a>

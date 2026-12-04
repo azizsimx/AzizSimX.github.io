@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MD Protocol Wizard</title>
+<title>MD Protocol Wizard · AzizSimX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -91,7 +91,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--mag);outline-of
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px 'Red Hat Text',sans-serif;cursor:pointer}
 .btn:hover{border-color:var(--mag)}
 .btn:disabled{opacity:.4;cursor:default}
-.btn.pri{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn.pri{background:#d10f58;border-color:#d10f58;color:#fff}
 .why{margin:14px 0 0;max-width:72ch;font-size:17px}
 .blk{margin-top:22px}
 .bh{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 16px;background:var(--code);color:var(--cink);border-radius:12px 12px 0 0;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -171,9 +171,23 @@ footer a{color:#fff}
 <meta name="description" content="MD Protocol Wizard — free browser tool that writes GROMACS and AMBER commands and input files for every molecular dynamics stage, from PDB to production and analysis. By Abdul Aziz Mandal (AzizSimX)." />
 <meta name="author" content="Abdul Aziz Mandal" />
 <link rel="canonical" href="https://azizsimx.github.io/MD%20Protocol%20Wizard.html" />
+<!-- link preview when this tool is shared -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AzizSimX" />
+<meta property="og:title" content="MD Protocol Wizard · AzizSimX" />
+<meta property="og:description" content="MD Protocol Wizard — free browser tool that writes GROMACS and AMBER commands and input files for every molecular dynamics stage, from PDB to production and analysis. By Abdul Aziz Mandal (AzizSimX)." />
+<meta property="og:url" content="https://azizsimx.github.io/MD%20Protocol%20Wizard.html" />
+<meta property="og:image" content="https://azizsimx.github.io/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://azizsimx.github.io/og-image.jpg" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<!-- keep the page invisible for the split second until the script below has drawn it, so nothing jumps while loading -->
+<style>html.tool-wait body{visibility:hidden}</style>
+<script>document.documentElement.classList.add("tool-wait");setTimeout(function(){document.documentElement.classList.remove("tool-wait")},2500);</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -330,7 +344,7 @@ footer a{color:#fff}
    <details class="whole">
     <summary>The whole pipeline as one bash script</summary>
     <div class="row"><button type="button" class="btn pri" id="cpAll">Copy script</button><span class="note">Files are written with here-documents; manual edits pause the script; optional commands stay commented out.</span></div>
-    <pre id="allPre"></pre>
+    <pre id="allPre" tabindex="0"></pre>
    </details>
   </div>
  </div>
@@ -2121,7 +2135,7 @@ const POOLS={main:[],static:[],calc:[],es:[],ml:[]};
 let cur=[];
 function blockHTML(b,pool){
  const p=POOLS[pool]?pool:'main',i=POOLS[p].push(b)-1;
- return `<div class="blk"><div class="bh"><b>${esc(b.name)}</b><small>${KIND[b.k]}</small><button type="button" class="cp" data-p="${p}" data-i="${i}">Copy</button></div><pre>${hl(b.body,b.lang)}</pre></div>`;
+ return `<div class="blk"><div class="bh"><b>${esc(b.name)}</b><small>${KIND[b.k]}</small><button type="button" class="cp" data-p="${p}" data-i="${i}">Copy</button></div><pre tabindex="0">${hl(b.body,b.lang)}</pre></div>`;
 }
 const inPool=p=>b=>blockHTML(b,p);
 const textOf=b=>b.k==='edit'?b.body.split('\n').map(l=>l.slice(2)).join('\n'):b.body;
@@ -2294,6 +2308,7 @@ if(innerWidth<900)$('#cfg').removeAttribute('open');
 clampAll();clampC();fill();staticParts();render();
 }
 </script>
+<script>document.documentElement.classList.remove("tool-wait");</script>
 
 <!-- Link back to the main website (AzizSimX) -->
 <a href="./" class="aam-home" title="Back to azizsimx.github.io" aria-label="Back to AzizSimX, the website of Abdul Aziz Mandal">← AzizSimX</a>
