@@ -229,6 +229,7 @@ function renderSite() {
   fill('appGrid', SITE.myApps, T.app);
   fill('resourceGrid', SITE.resources, T.resource);
   fill('collabGrid', SITE.collaborators, T.collaborator);
+  fill('footerSocial', SITE.social, s => T.social(s, 16));
 
   const contact = document.getElementById('contactInfo');
   if (contact) contact.innerHTML = SITE.contact.map(T.contact).join('\n') +
@@ -262,6 +263,7 @@ function showPage(id, mode) {
   document.querySelectorAll('[data-mob]').forEach(btn => btn.classList.toggle('active', btn.dataset.mob === id));
   if (mode === 'replace') history.replaceState(null, '', '#' + id);
   else if (mode !== 'history' && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  updateNavIndicator();
   if (id === 'research') {
     if (viewerState === 'error') viewerState = 'idle'; // retry automatically on each visit
     initViewer();
@@ -628,3 +630,93 @@ document.addEventListener('click', (e) => {
     menu.classList.remove('open');
   }
 });
+
+
+/* ---------------- 5. Glossy extras ----------------
+   sliding colour underline in the menu · soft spotlight on cards · 3D tilt on tool tiles
+   · scroll progress bar · "last updated" date in the footer. Spotlight and tilt are mouse-only. */
+const FINE_POINTER = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+// Menu underline: follows the mouse along the menu, then glides back to the page that is open
+const navList = document.getElementById('desktopNav');
+const navBar = navList ? document.createElement('li') : null;
+if (navList) {
+  navBar.className = 'nav-indicator';
+  navBar.setAttribute('aria-hidden', 'true');
+  navList.appendChild(navBar);
+  navList.classList.add('has-indicator');
+  navList.querySelectorAll('button').forEach(b => b.addEventListener('mouseenter', () => placeNavBar(b)));
+  navList.addEventListener('mouseleave', () => updateNavIndicator());
+  window.addEventListener('resize', () => updateNavIndicator());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => updateNavIndicator());
+}
+function placeNavBar(btn) {
+  if (!navBar) return;
+  if (!btn || !btn.offsetWidth) { navBar.style.opacity = '0'; return; }
+  const ul = navList.getBoundingClientRect(), r = btn.getBoundingClientRect();
+  const pad = parseFloat(getComputedStyle(btn).paddingLeft) || 12;
+  navBar.style.width = Math.max(0, r.width - pad * 2) + 'px';
+  navBar.style.transform = 'translateX(' + (r.left - ul.left + pad) + 'px)';
+  navBar.style.opacity = '1';
+  if (!navBar.classList.contains('ready')) requestAnimationFrame(() => navBar.classList.add('ready'));
+}
+function updateNavIndicator() {
+  if (navList) placeNavBar(navList.querySelector('button.active'));
+}
+
+// Cards: a soft glow in the card's own colour follows the mouse; tool tiles tilt towards it
+if (FINE_POINTER) {
+  document.querySelectorAll('.glass-card, .publication-card').forEach(card => {
+    if (!card.querySelector(':scope > .card-spot')) card.insertAdjacentHTML('beforeend', '<span class="card-spot" aria-hidden="true"></span>');
+  });
+  let spotFrame = 0, lastMove = null;
+  document.addEventListener('pointermove', e => {
+    lastMove = e;
+    if (spotFrame) return;
+    spotFrame = requestAnimationFrame(() => {
+      spotFrame = 0;
+      const t = lastMove.target;
+      if (!t || !t.closest) return;
+      const card = t.closest('.glass-card, .publication-card');
+      if (card) {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', Math.round(lastMove.clientX - r.left) + 'px');
+        card.style.setProperty('--my', Math.round(lastMove.clientY - r.top) + 'px');
+      }
+      const chip = t.closest('#toolsGrid .tool-chip');
+      if (chip && !reducedMotion()) {
+        const r = chip.getBoundingClientRect();
+        chip.style.setProperty('--ry', (((lastMove.clientX - r.left) / r.width - 0.5) * 14).toFixed(2) + 'deg');
+        chip.style.setProperty('--rx', ((0.5 - (lastMove.clientY - r.top) / r.height) * 14).toFixed(2) + 'deg');
+      }
+    });
+  }, { passive: true });
+  document.querySelectorAll('#toolsGrid .tool-chip').forEach(chip => chip.addEventListener('pointerleave', () => {
+    chip.style.setProperty('--rx', '0deg'); chip.style.setProperty('--ry', '0deg');
+  }));
+}
+
+// Thin colour bar under the menu that fills as you scroll down a page
+const scrollBar = document.createElement('div');
+scrollBar.className = 'scroll-progress';
+scrollBar.setAttribute('aria-hidden', 'true');
+document.body.appendChild(scrollBar);
+let scrollFrame = 0;
+function updateScrollBar() {
+  scrollFrame = 0;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  scrollBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0).toFixed(4) + ')';
+}
+const queueScrollBar = () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollBar); };
+window.addEventListener('scroll', queueScrollBar, { passive: true });
+window.addEventListener('resize', queueScrollBar);
+
+// Footer: "Last updated" = the date GitHub last published the site (falls back to the text in index.html)
+const footerUpdated = document.getElementById('footerUpdated');
+if (footerUpdated) {
+  const d = new Date(document.lastModified);
+  if (!isNaN(d) && Date.now() - d.getTime() > 120000) {
+    footerUpdated.textContent = 'Last updated · ' + d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  }
+}
