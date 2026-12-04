@@ -1,0 +1,210 @@
+/* ==========================================================================
+   future.css — "sleek future lab" look for AzizSimX
+   Loaded after style.css. Changes fonts, text sizes, panels, background and
+   motion only; the page layout and content.js stay exactly as they are.
+   To go back to the previous look, delete the <link> to future.css and the
+   <script> for future.js in index.html.
+   ========================================================================== */
+
+/* ---------- 1. fonts & tokens ---------- */
+:root{
+  --font-head:'Space Grotesk','DM Sans',system-ui,sans-serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:var(--font-head);                       /* every former serif heading now uses the head font */
+  --panel:rgba(10,15,28,0.76);
+  --text-body:#c3cedd;
+}
+html[data-theme="light"]{ --panel:rgba(255,255,255,0.86); --text-body:#334155; }
+body{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
+button, input, select, textarea{ font-family:inherit; }   /* filter buttons were falling back to Arial */
+
+/* ---------- 2. headings: one modern tech family, real weights ---------- */
+:is(.page-title, .about-section-title, .research-section-title, .about-intro-title, .home-title, .nav-logo, .footer-logo,
+    .glass-card h3, .education-degree, .award-title, .conference-event, .mini-card-title, .team-name, .collab-name, .meta-name,
+    .pub-title, .journal-name, .page-body > h2, .home-name, .pub-empty h3, .viewer-copy h3,
+    .edu-to, .edu-from, .conference-day, .pub-date .day, .award-year, .research-number, .btn-primary, .view-paper){ font-family:var(--font-head); }
+.home-title{ font-weight:700; letter-spacing:-0.045em; }
+.page-title{ font-weight:600; letter-spacing:-0.03em; line-height:1.1; font-size:clamp(2.3rem,4.6vw,3.6rem); }
+:is(.page-title, .about-section-title, .research-section-title) em, .about-intro-title span{ font-style:normal; }
+.page-title em.pt-w{ padding:0.04em 0.06em 0.12em 0; margin:-0.04em -0.06em -0.12em 0; }
+:is(.about-section-title, .research-section-title){ font-weight:600; letter-spacing:-0.02em; font-size:1.75rem; }
+.about-intro-title{ font-weight:600; letter-spacing:-0.02em; line-height:1.22; font-size:clamp(1.55rem,2.5vw,2rem); }
+.glass-card h3{ font-weight:600; letter-spacing:-0.012em; }
+:is(.education-degree, #educationList .education-degree){ font-weight:600; font-size:20px; letter-spacing:-0.01em; }
+:is(.award-title, .conference-event){ font-weight:600; font-size:18px; letter-spacing:-0.01em; line-height:1.3; }
+.mini-card-title{ font-weight:600; font-size:17px; }
+:is(.team-name, .collab-name, .meta-name){ font-weight:600; letter-spacing:-0.01em; }
+.pub-title{ font-weight:600; letter-spacing:-0.015em; font-size:1.4rem; }
+.pub-title > span{ font-weight:600; }
+.journal-name{ font-style:normal; font-weight:600; }
+.page-body > h2{ font-weight:600; letter-spacing:-0.02em; }
+.home-name{ font-weight:600; letter-spacing:0; }
+:is(.edu-to, .conference-day, .pub-date .day){ font-weight:700; letter-spacing:-0.02em; }
+.nav-logo{ font-weight:700; letter-spacing:-0.02em; font-size:1.4rem; }
+.footer-logo{ font-weight:700; letter-spacing:-0.02em; }
+
+/* ---------- 3. readable body text (was 12–13px) ---------- */
+:is(.glass-card p, .research-section-heading > p, .viewer-copy p, .contact-box p){ font-size:15px; line-height:1.72; }
+.page-sub{ font-size:16px; line-height:1.7; }
+.home-desc{ font-size:16.5px; line-height:1.75; }
+.about-intro-text{ font-size:16px; line-height:1.78; }
+:is(.award-description, .mini-card-desc, .team-desc){ font-size:14.5px; line-height:1.65; }
+.conference-title{ font-size:14.5px; line-height:1.62; }
+.education-institution{ font-size:15px; }
+.education-affiliation{ font-size:13px; }
+.detail-value{ font-size:14px; line-height:1.6; }
+.collab-inst{ font-size:13.5px; }
+.meta-link{ font-size:13.5px; }
+.chip{ font-size:13.5px; }
+.research-pill, #interestList .research-pill{ font-size:13.5px; }
+.journal-details{ font-size:13.5px; }
+.contact-value{ font-size:15px; }
+.footer-copy{ font-size:13px; }
+:is(.glass-card p, .award-description, .mini-card-desc, .team-desc, .conference-title, .detail-value, .page-sub, .research-section-heading > p){ color:var(--text-body); }
+
+/* ---------- 4. labels: never below 11px, calmer letter spacing ---------- */
+:is(.section-label, .eyebrow, .pill, .contact-label, .team-role, .meta-role, .footer-updated, .m2m-head,
+    .about-small-tag, .research-small-tag, .mini-card-label, .research-card-label, .education-level, .detail-label,
+    .conference-type, .award-type, .about-intro-tag, .viewer-label, .current-badge){ font-family:var(--mono); }
+.section-label{ font-size:11.5px; letter-spacing:0.16em; }
+.eyebrow{ font-size:11.5px; letter-spacing:0.12em; }
+.pill, :is(#appGrid, #resourceGrid) .pill{ font-size:11px; letter-spacing:0.08em; }
+.contact-label, #contactInfo .contact-label{ font-size:11px; letter-spacing:0.12em; }
+.team-role, #teamGrid .team-role{ font-size:11px; letter-spacing:0.08em; }
+.meta-role{ font-size:11.5px; letter-spacing:0.06em; }
+.footer-updated{ font-size:11.5px; }
+:is(.about-small-tag, .research-small-tag, .mini-card-label, .research-card-label, .detail-label, .about-intro-tag, .viewer-label, .current-badge),
+#snapshotGrid .mini-card-label, #researchGrid .research-card-label{ font-size:11px; letter-spacing:0.1em; font-weight:500; }
+.education-level, #educationList .education-level{ font-size:11px; letter-spacing:0.1em; font-weight:500; }
+.conference-type, #conferenceList .conference-type{ font-size:11px; letter-spacing:0.08em; font-weight:500; }
+.award-type, #awardList .award-type{ font-size:11px; letter-spacing:0.08em; font-weight:500; }
+.research-tag, #researchGrid .research-tag{ font-size:11.5px; letter-spacing:0.02em; }
+.tool-info small, #toolsGrid .tool-info small{ font-size:11.5px; }
+.tool-info strong{ font-size:14px; font-weight:600; }
+.conference-month, #conferenceList .conference-month{ font-size:11px; }
+.conference-year{ font-size:11px; }
+.conference-location{ font-size:12px; }
+#page-publications .pub-date .year{ font-size:11px; }
+#educationList .education-date:not(.current)::after{ font-size:10px; letter-spacing:0.6px; }
+:is(.first-author, .journal-tag){ font-size:12px; }
+.viewer-control{ font-size:12px; }
+.btn-outline{ font-size:13px; }
+.position-card .btn-outline{ font-size:12.5px; }
+.pub-filter-btn{ font-size:13px; font-weight:500; }
+.btn-primary{ font-weight:600; letter-spacing:0.01em; font-size:13.5px; }
+.view-paper{ font-weight:600; }
+.nav-links button{ font-size:12px; letter-spacing:0.08em; }
+
+/* ---------- 4b. small fit fixes for the new fonts ---------- */
+/* About · snapshot cards: icon on top so the text can use the full card width */
+.about-mini-card, #snapshotGrid .about-mini-card{ flex-direction:column; gap:12px; }
+.mini-card-desc{ font-size:14px; }
+/* Education details: label column wide enough for SPECIALIZATION, in the body font */
+@media (min-width:761px){ .education-detail-row{ grid-template-columns:118px 1fr; } }
+.detail-label, #educationList .detail-label{ font-family:var(--sans); font-weight:600; letter-spacing:0.06em; }
+/* Team: roles in the body font so "Principal Investigator" fits on one line */
+.team-role, #teamGrid .team-role{ font-family:var(--sans); font-weight:600; letter-spacing:0.06em; }
+/* Research · viewer title on one line, no italics */
+.viewer-copy h3{ font-size:clamp(1.5rem,2.1vw,1.8rem); font-weight:600; }
+.viewer-title-gradient{ font-style:normal; white-space:nowrap; }
+.research-card h3 span{ font-style:normal; font-weight:500; }
+.research-number{ font-style:normal; }
+
+/* ---------- 5. glass panels with neon edges ---------- */
+.glass-card,
+:is(#snapshotGrid,#awardList,#conferenceList,#researchGrid,#teamGrid,#appGrid,#resourceGrid,#collabGrid) > .glass-card,
+#page-contact .contact-layout > .glass-card,
+#educationList .education-card,
+#page-publications .publication-card{
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(var(--a1, 34,211,238),0.10), transparent 50%),
+    radial-gradient(100% 100% at 100% 100%, rgba(var(--a2, 167,139,250),0.08), transparent 55%),
+    linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01) 45%),
+    var(--panel);
+  border-color:rgba(var(--a1, 148,163,184),0.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 48px -32px rgba(0,0,0,0.85);
+}
+.glass-card:hover,
+:is(#snapshotGrid,#awardList,#conferenceList,#researchGrid,#teamGrid,#appGrid,#resourceGrid,#collabGrid) > .glass-card:hover,
+#page-contact .contact-layout > .glass-card:hover,
+#educationList .education-card:hover,
+#page-publications .publication-card:hover{
+  border-color:rgba(var(--a1, 34,211,238),0.50);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(var(--a1, 34,211,238),0.22),
+             0 0 34px -8px rgba(var(--a1, 34,211,238),0.42), 0 30px 60px -32px rgba(0,0,0,0.9);
+}
+html[data-theme="light"] .glass-card,
+html[data-theme="light"] :is(#snapshotGrid,#awardList,#conferenceList,#researchGrid,#teamGrid,#appGrid,#resourceGrid,#collabGrid) > .glass-card,
+html[data-theme="light"] #page-contact .contact-layout > .glass-card,
+html[data-theme="light"] #educationList .education-card,
+html[data-theme="light"] #page-publications .publication-card{
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(var(--a1, 8,145,178),0.06), transparent 50%),
+    radial-gradient(100% 100% at 100% 100%, rgba(var(--a2, 124,58,237),0.05), transparent 55%),
+    var(--panel);
+  border-color:rgba(var(--a1, 30,41,59),0.14);
+  box-shadow:inset 0 1px 0 #ffffff, 0 18px 40px -30px rgba(30,41,59,0.45);
+}
+html[data-theme="light"] .glass-card:hover,
+html[data-theme="light"] :is(#snapshotGrid,#awardList,#conferenceList,#researchGrid,#teamGrid,#appGrid,#resourceGrid,#collabGrid) > .glass-card:hover,
+html[data-theme="light"] #page-contact .contact-layout > .glass-card:hover,
+html[data-theme="light"] #educationList .education-card:hover,
+html[data-theme="light"] #page-publications .publication-card:hover{
+  border-color:rgba(var(--a1, 8,145,178),0.45);
+  box-shadow:inset 0 1px 0 #ffffff, 0 0 0 1px rgba(var(--a1, 8,145,178),0.16), 0 0 30px -10px rgba(var(--a1, 8,145,178),0.30), 0 24px 48px -30px rgba(30,41,59,0.5);
+}
+.about-photo-meta, html[data-theme="light"] .about-photo-meta{ background:radial-gradient(120% 100% at 0% 0%, rgba(34,211,238,0.08), transparent 55%), var(--panel); }
+.pub-empty{ background:radial-gradient(circle at 50% 0%, rgba(167,139,250,0.13), transparent 60%), var(--panel); }
+html[data-theme="light"] .pub-empty{ background:radial-gradient(circle at 50% 0%, rgba(124,58,237,0.06), transparent 60%), var(--panel); }
+.m2m-card{ background:linear-gradient(160deg, rgba(255,255,255,0.04), transparent 50%), var(--panel); }
+/* the solid page backdrops on About / Software / Contact would hide the living background */
+#page-about, #page-positions, #page-contact{ background:transparent; }
+.home-grid{ display:none; }            /* replaced by the site-wide grid below */
+
+/* ---------- 6. living background: faint grid, slow aurora, molecule network (canvas from future.js) ---------- */
+.fl-bg{ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.fl-bg::before{ content:""; position:absolute; inset:0;
+  background-image:linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px);
+  background-size:56px 56px; background-position:center top;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 30%, #000 25%, transparent 100%);
+          mask-image:radial-gradient(ellipse 90% 80% at 50% 30%, #000 25%, transparent 100%); }
+.fl-aurora{ position:absolute; width:70vmax; height:70vmax; border-radius:50%; will-change:transform; }
+.fl-aurora.a1{ left:-25vmax; top:-30vmax; background:radial-gradient(circle, rgba(34,211,238,0.13), transparent 62%); animation:flDrift1 46s ease-in-out infinite alternate; }
+.fl-aurora.a2{ right:-30vmax; bottom:-35vmax; background:radial-gradient(circle, rgba(167,139,250,0.14), transparent 62%); animation:flDrift2 52s ease-in-out infinite alternate; }
+.fl-bg canvas{ position:absolute; inset:0; width:100%; height:100%; }
+@keyframes flDrift1{ to{ transform:translate(14vmax, 10vmax) scale(1.08); } }
+@keyframes flDrift2{ to{ transform:translate(-12vmax, -9vmax) scale(1.1); } }
+html[data-theme="light"] .fl-bg::before{ background-image:linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px); }
+html[data-theme="light"] .fl-aurora.a1{ background:radial-gradient(circle, rgba(8,145,178,0.08), transparent 62%); }
+html[data-theme="light"] .fl-aurora.a2{ background:radial-gradient(circle, rgba(124,58,237,0.08), transparent 62%); }
+
+/* ---------- 7. page headers: a scanning light line under each title ---------- */
+.page-header::after{ content:""; display:block; height:1px; margin-top:26px; max-width:720px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.95), transparent) no-repeat,
+             linear-gradient(90deg, rgba(34,211,238,0.6), rgba(167,139,250,0.35) 45%, transparent 90%);
+  background-size:90px 100%, 100% 100%; background-position:-90px 0, 0 0;
+  animation:flScan 7s linear 1.2s infinite; }
+@keyframes flScan{ from{ background-position:-90px 0, 0 0; } 40%,100%{ background-position:calc(100% + 90px) 0, 0 0; } }
+html[data-theme="light"] .page-header::after{
+  background:linear-gradient(90deg, transparent, rgba(124,58,237,0.7), transparent) no-repeat,
+             linear-gradient(90deg, rgba(8,145,178,0.55), rgba(124,58,237,0.3) 45%, transparent 90%);
+  background-size:90px 100%, 100% 100%; background-position:-90px 0, 0 0; }
+
+/* ---------- 8. reveal on scroll (future.js adds the classes; without JS everything simply shows) ---------- */
+html.fl-js .fl-reveal{ opacity:0; transform:translateY(22px); }
+html.fl-js .fl-reveal.fl-in{ opacity:1; transform:none;
+  transition:opacity .7s ease var(--fl-d, 0ms), transform .8s cubic-bezier(.2,.8,.2,1) var(--fl-d, 0ms); }
+
+/* phones keep their own (smaller) sizes for long titles */
+@media (max-width:760px){ .pub-title{ font-size:1.15rem; } .page-header::after{ margin-top:20px; } }
+
+/* phones & tablets: still aurora (future.js adds .fl-still) */
+html.fl-still .fl-aurora{ animation:none; }
+.scroll-hint span{ font-size:11px; }
+
+@media (prefers-reduced-motion:reduce){
+  .fl-aurora, .page-header::after{ animation:none; }
+  html.fl-js .fl-reveal{ opacity:1; transform:none; }
+}
+/* ===== end future.css ===== */
