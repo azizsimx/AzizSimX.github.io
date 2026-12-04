@@ -1280,3 +1280,28 @@ html[data-theme="light"] #page-publications .pub-date .day{ filter:none; }
   #page-publications .pub-date .year{ margin:0 0 0 auto; }
 }
 /* ===== end publication dates ===== */
+
+/* ==========================================================================
+   Publications — note shown when a filter has nothing yet (e.g. Preprints)
+   ========================================================================== */
+.pub-empty{ max-width:1050px; margin:30px auto; padding:46px 28px; text-align:center; border-radius:24px;
+  border:1.5px dashed rgba(167,139,250,0.40);
+  background:radial-gradient(circle at 50% 0%, rgba(167,139,250,0.13), transparent 60%), radial-gradient(circle at 50% 100%, rgba(34,211,238,0.08), transparent 60%), rgba(255,255,255,0.02); }
+.pub-empty[hidden]{ display:none !important; }
+.pub-empty-icon{ width:58px; height:58px; margin:0 auto 16px; display:grid; place-items:center; border-radius:18px;
+  font-size:24px; color:#a78bfa; border:1.5px solid transparent;
+  background:
+    linear-gradient(150deg, rgba(167,139,250,0.22), rgba(34,211,238,0.12)) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, #a78bfa, #22d3ee) border-box;
+  box-shadow:0 12px 28px -14px rgba(167,139,250,0.75), inset 0 1px 0 rgba(255,255,255,0.07); }
+.pub-empty h3{ font-family:var(--serif); font-size:1.7rem; font-weight:600; color:var(--text); margin:0 0 6px; }
+.pub-empty p{ margin:0; font-size:0.95rem; color:var(--text-dim); }
+html[data-theme="light"] .pub-empty{ border-color:rgba(124,58,237,0.32);
+  background:radial-gradient(circle at 50% 0%, rgba(124,58,237,0.07), transparent 60%), #ffffff; }
+html[data-theme="light"] .pub-empty-icon{ color:#6d28d9; box-shadow:0 12px 24px -16px rgba(124,58,237,0.6);
+  background:
+    linear-gradient(150deg, rgba(124,58,237,0.10), rgba(8,145,178,0.06)) padding-box,
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, #6d28d9, #0e7490) border-box; }
+/* ===== end publications note ===== */

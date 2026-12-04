@@ -304,7 +304,7 @@
       <div class="home-cta">
         <button class="btn-primary" onclick="showPage('about')">About Me</button>
         <button class="btn-primary" onclick="showPage('research')">Explore Research</button>
-        <button class="btn-primary" onclick="showPage('publications')">Publications &amp; Presentations</button>
+        <button class="btn-primary" onclick="showPage('publications')">Publications &amp; Preprints</button>
         <a class="btn-outline cv-btn" href="AAM.pdf" target="_blank" rel="noopener">⤓ Download CV</a>
       </div>
     </div>
@@ -479,20 +479,22 @@
 <div class="page" id="page-publications">
   <div class="page-header">
     <p class="section-label">Selected Work</p>
-    <h1 class="page-title">Publications &amp; <em>Presentations</em></h1>
+    <h1 class="page-title">Publications &amp; <em>Preprints</em></h1>
   </div>
 
   <div class="page-body">
     <div class="pub-filters" aria-label="Publication filters">
       <button class="pub-filter-btn active" data-filter="all">All</button>
       <button class="pub-filter-btn" data-filter="journal">Journal Articles</button>
-      <button class="pub-filter-btn" data-filter="upcoming">Upcoming</button>
       <button class="pub-filter-btn" data-filter="preprints">Preprints</button>
       <button class="pub-filter-btn" data-filter="conference">Conference</button>
     </div>
 
     <!-- filled from content.js → SITE.publications -->
     <div id="publicationList"></div>
+
+    <!-- shown when a filter has nothing to list yet (e.g. Preprints before the first one is added) -->
+    <div class="pub-empty" id="pubEmpty" role="status" hidden></div>
 
     <div class="mt-3">
       <a href="https://scholar.google.com/citations?user=kKbvQUEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="view-paper">View on Google Scholar <span>↗</span></a>

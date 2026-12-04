@@ -554,26 +554,34 @@ function setupPublicationFilters() {
   const filterButtons = document.querySelectorAll(".pub-filter-btn");
   const publications = document.querySelectorAll(".publication-card");
 
-  // Hide a filter button while it has nothing to show (it appears by itself once you add an item of that category)
-  filterButtons.forEach(btn => {
-    const f = btn.getAttribute("data-filter");
-    if (f !== "all" && !document.querySelector('.publication-card[data-category="' + f + '"]')) btn.style.display = "none";
-  });
-
   filterButtons.forEach(button => {
     button.addEventListener("click", function () {
       filterButtons.forEach(btn => btn.classList.remove("active"));
       this.classList.add("active");
       const filter = this.getAttribute("data-filter");
       
+      let shown = 0;
       publications.forEach(card => {
         const category = card.getAttribute("data-category");
         if (filter === "all" || category === filter) {
           card.style.display = "";
+          shown++;
         } else {
           card.style.display = "none";
         }
       });
+
+      // Nothing in this category yet → show a short note instead of an empty page
+      const empty = document.getElementById("pubEmpty");
+      if (empty) {
+        empty.hidden = shown > 0;
+        if (!shown) {
+          const name = this.textContent.trim();
+          empty.innerHTML = filter === "preprints"
+            ? '<div class="pub-empty-icon" aria-hidden="true">✎</div><h3>No preprints yet</h3><p>New preprints will appear here as soon as they are posted.</p>'
+            : '<div class="pub-empty-icon" aria-hidden="true">✎</div><h3>No ' + name.toLowerCase() + ' yet</h3><p>New items will appear here soon.</p>';
+        }
+      }
     });
   });
 }
