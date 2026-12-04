@@ -22,6 +22,36 @@ const svg24 = inner => `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</sv
 const EXT = 'target="_blank" rel="noopener noreferrer"';
 const SMALL_BTN = 'style="font-size:0.72rem; padding:0.55rem 1.2rem;"';
 
+const escHTML = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const plain = s => String(s || '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+// Citation (APA + BibTeX) made from a publication's own fields; only for journal articles / preprints with a DOI
+const CITES = [];
+function citeFor(p) {
+  if (p.cite === false || !['journal', 'preprints'].includes(p.category)) return null;
+  const doi = (p.link || '').match(/doi\.org\/(.+)$/i);
+  if (!doi) return null;
+  const names = p.authors.map(a => plain(a.replace(/\*/g, '')));
+  const split = n => { const parts = n.split(' '); const last = parts.pop(); return [last, parts]; };
+  const apaName = n => { const [last, first] = split(n); return last + ', ' + first.map(x => x[0] + '.').join(' '); };
+  const apaAuthors = names.length === 1 ? apaName(names[0])
+    : names.slice(0, -1).map(apaName).join(', ') + ', & ' + apaName(names[names.length - 1]);
+  const title = plain(p.title + (p.highlight ? ' ' + p.highlight : '')).replace(/[.]$/, '');
+  const venue = plain(p.venue);
+  const m = (p.details || '').match(/(\d+)\s*\((\d+)\)\s*:?\s*(\d+)\s*[-–]\s*(\d+)/);
+  const apa = `${apaAuthors} (${p.year}). ${title}. ${venue}` + (m ? `, ${m[1]}(${m[2]}), ${m[3]}–${m[4]}` : '') + `. https://doi.org/${doi[1]}`;
+  const isArticle = p.category === 'journal';
+  const key = split(names[0])[0] + p.year + ((title.match(/[A-Za-z]{4,}/) || [''])[0]);
+  const bibtex = `@${isArticle ? 'article' : 'misc'}{${key},\n` +
+    `  author  = {${names.map(n => { const [last, first] = split(n); return last + ', ' + first.join(' '); }).join(' and ')}},\n` +
+    `  title   = {${title}},\n` +
+    (isArticle ? `  journal = {${venue}},\n` : `  howpublished = {${venue}},\n`) +
+    `  year    = {${p.year}},\n` +
+    (m ? `  volume  = {${m[1]}},\n  number  = {${m[2]}},\n  pages   = {${m[3]}--${m[4]}},\n` : '') +
+    `  doi     = {${doi[1]}}\n}`;
+  return { apa: p.apa || apa, bibtex: p.bibtex || bibtex };
+}
+
 /* ---------------- 2. Card templates (one per kind of card) ---------------- */
 const T = {
   social: (s, size, cls) =>
@@ -109,7 +139,8 @@ const T = {
   tool: t =>
     `<div class="tool-chip"><span class="tool-symbol${t.small ? ' code-symbol' : ''}">${t.svg ? svg24(t.svg) : t.symbol}</span><span class="tool-info"><strong>${t.name}</strong><small>${t.info}</small></span></div>`,
 
-  publication: p => {
+  publication: (p, i) => {
+    const cite = citeFor(p); CITES[i] = cite;
     const authors = p.authors.map((a, i) => {
       const isMe = a.replace(/\*/g, '').trim() === SITE.me;
       return `<span>${i ? '· ' : ''}${isMe ? `<strong>${a}</strong>` : a}</span>`;
@@ -143,15 +174,25 @@ const T = {
             <span class="journal-name">${p.venue}</span>
             <span class="journal-details">${p.details}</span>
           </div>
-          <a href="${p.link}" ${EXT} class="view-paper">${p.linkLabel} <span>↗</span></a>
+          <div class="pub-actions">
+            ${cite ? `<button class="cite-btn" type="button" data-pub="${i}" aria-expanded="false"><span aria-hidden="true">❝</span> Cite</button>` : ''}
+            <a href="${p.link}" ${EXT} class="view-paper">${p.linkLabel} <span>↗</span></a>
+          </div>
         </div>
+        ${cite ? `<div class="cite-panel" id="cite-${i}" hidden>
+          <p class="cite-apa">${escHTML(cite.apa)}</p>
+          <div class="cite-row">
+            <button class="cite-copy" type="button" data-pub="${i}" data-fmt="apa">Copy APA</button>
+            <button class="cite-copy" type="button" data-pub="${i}" data-fmt="bibtex">Copy BibTeX</button>
+          </div>
+        </div>` : ''}
       </div>
     </div>`;
   },
 
   team: m => {
     const avatar = `<div class="avatar-ring">
-          <div class="avatar-inner"><img src="${m.photo}" alt="${m.name.replace(/^(Prof\.|Dr\.)\s*/, '')}" class="profile-pic"></div>
+          <div class="avatar-inner"><img src="${m.photo}" alt="${m.name.replace(/^(Prof\.|Dr\.)\s*/, '')}" class="profile-pic" loading="lazy" decoding="async"></div>
         </div>`;
     const link = m.link ? `<a href="${m.link}" ${EXT} class="btn-outline" ${SMALL_BTN}>${m.linkLabel}</a>` : '';
     if (m.wide) return `
@@ -193,7 +234,7 @@ const T = {
       <div class="glass-card collab-card">
         <div class="avatar-ring" style="max-width:64px; margin:0 auto 1rem; font-size:1.2rem;">
           <div class="avatar-inner">
-            ${c.photo ? `<img src="${c.photo}" alt="${c.name}" class="profile-pic">` : (c.initials || '——')}
+            ${c.photo ? `<img src="${c.photo}" alt="${c.name}" class="profile-pic" loading="lazy" decoding="async">` : (c.initials || '——')}
           </div>
         </div>
         <div class="collab-name">${c.name}</div>
@@ -720,3 +761,66 @@ if (footerUpdated) {
     footerUpdated.textContent = 'Last updated · ' + d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
   }
 }
+
+
+/* ---------------- 6. Latest news pill (Home) + Cite buttons (Publications) ---------------- */
+(function renderNews() {
+  const box = document.getElementById('newsPill');
+  if (!box) return;
+  const items = (SITE.news || []).filter(n => n && n.text);
+  if (!items.length) { box.remove(); return; }
+  box.innerHTML = '<span class="news-tag">Latest</span><span class="news-track">' + items.map((n, i) => {
+    const target = n.link ? `href="${n.link}" ${EXT}` : `href="#${n.page || 'home'}" data-go="${n.page || 'home'}"`;
+    return `<a class="news-item${i ? '' : ' is-on'}" ${target}${i ? ' aria-hidden="true" tabindex="-1"' : ''}>` +
+      `<span class="news-date">${n.date || ''}</span><span class="news-text">${n.text}</span><span class="news-arrow" aria-hidden="true">→</span></a>`;
+  }).join('') + '</span>';
+  box.addEventListener('click', e => {
+    const a = e.target.closest('a[data-go]');
+    if (a) { e.preventDefault(); showPage(a.getAttribute('data-go')); }
+  });
+  if (items.length < 2) return;
+  const links = box.querySelectorAll('.news-item');
+  let at = 0, paused = false;
+  box.addEventListener('mouseenter', () => { paused = true; });
+  box.addEventListener('mouseleave', () => { paused = false; });
+  box.addEventListener('focusin', () => { paused = true; });
+  box.addEventListener('focusout', () => { paused = false; });
+  setInterval(() => {
+    const home = document.getElementById('page-home');
+    if (paused || document.hidden || !home || !home.classList.contains('active')) return;
+    links[at].classList.remove('is-on'); links[at].setAttribute('aria-hidden', 'true'); links[at].tabIndex = -1;
+    at = (at + 1) % links.length;
+    links[at].classList.add('is-on'); links[at].removeAttribute('aria-hidden'); links[at].removeAttribute('tabindex');
+  }, 4800);
+})();
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject) => {
+    const t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy') ? resolve() : reject(); } catch (err) { reject(err); }
+    t.remove();
+  });
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.cite-btn');
+  if (btn) {
+    const panel = document.getElementById('cite-' + btn.getAttribute('data-pub'));
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    btn.setAttribute('aria-expanded', String(!panel.hidden));
+    return;
+  }
+  const copy = e.target.closest('.cite-copy');
+  if (copy) {
+    const c = CITES[+copy.getAttribute('data-pub')];
+    if (!c) return;
+    const label = copy.textContent;
+    copyText(c[copy.getAttribute('data-fmt')])
+      .then(() => { copy.textContent = 'Copied ✓'; copy.classList.add('done'); })
+      .catch(() => { copy.textContent = 'Press Ctrl+C'; })
+      .finally(() => setTimeout(() => { copy.textContent = label; copy.classList.remove('done'); }, 1800));
+  }
+});

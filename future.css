@@ -207,4 +207,64 @@ html.fl-still .fl-aurora{ animation:none; }
   .fl-aurora, .page-header::after{ animation:none; }
   html.fl-js .fl-reveal{ opacity:1; transform:none; }
 }
+/* ---------- 9. "Latest" news pill under the Home buttons ---------- */
+.news-pill{ display:inline-flex; align-items:center; gap:12px; max-width:100%; margin-top:18px; padding:6px 14px 6px 6px; border-radius:999px;
+  border:1px solid rgba(34,211,238,0.30); background:linear-gradient(135deg, rgba(34,211,238,0.10), rgba(167,139,250,0.08)), var(--panel);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 12px 28px -18px rgba(34,211,238,0.8); animation:htFade .7s ease backwards 1.5s; }
+.news-tag{ flex:0 0 auto; padding:4px 10px; border-radius:999px; font:600 11px/1.4 var(--mono); letter-spacing:0.1em; text-transform:uppercase;
+  color:#06121f; background:linear-gradient(135deg,#22d3ee,#a78bfa); }
+.news-track{ display:grid; min-width:0; }
+.news-item{ grid-area:1 / 1; display:flex; align-items:center; gap:10px; min-width:0; color:var(--text); text-decoration:none; font-size:14px;
+  opacity:0; visibility:hidden; transform:translateY(6px); transition:opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+.news-item.is-on{ opacity:1; visibility:visible; transform:none; transition:opacity .45s ease, transform .45s ease; }
+.news-date{ flex:0 0 auto; font:500 11.5px var(--mono); letter-spacing:0.05em; color:#67e8f9; }
+.news-text{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.news-arrow{ flex:0 0 auto; color:#67e8f9; transition:transform .2s ease; }
+.news-item:hover .news-text{ color:#fff; } .news-item:hover .news-arrow{ transform:translateX(3px); }
+html[data-theme="light"] .news-pill{ border-color:rgba(8,145,178,0.30); background:linear-gradient(135deg, rgba(8,145,178,0.07), rgba(124,58,237,0.05)), #ffffff; box-shadow:0 10px 24px -18px rgba(8,145,178,0.6); }
+html[data-theme="light"] .news-tag{ color:#ffffff; background:linear-gradient(135deg,#0e7490,#6d28d9); }
+html[data-theme="light"] :is(.news-date, .news-arrow){ color:#0e7490; }
+html[data-theme="light"] .news-item:hover .news-text{ color:#0b1324; }
+@media (max-width:760px){ .news-pill{ display:flex; border-radius:16px; align-items:flex-start; padding:8px 12px 8px 8px; } .news-text{ white-space:normal; } .news-item{ align-items:flex-start; flex-wrap:wrap; gap:2px 10px; } }
+
+/* ---------- 10. Cite button + citation panel on publications ---------- */
+.pub-actions{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.cite-btn{ display:inline-flex; align-items:center; gap:7px; padding:10px 16px; border-radius:12px; cursor:pointer;
+  font:600 13px var(--font-head); color:var(--text); background:rgba(255,255,255,0.04); border:1px solid rgba(var(--a1, 34,211,238),0.40);
+  transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.cite-btn span{ color:rgb(var(--a1, 34,211,238)); font-size:16px; line-height:1; }
+.cite-btn:hover, .cite-btn[aria-expanded="true"]{ border-color:rgb(var(--a1, 34,211,238)); box-shadow:0 0 22px -8px rgba(var(--a1, 34,211,238),0.9); transform:translateY(-2px); }
+.cite-panel{ margin-top:16px; padding:16px 18px; border-radius:14px; border:1px dashed rgba(var(--a1, 34,211,238),0.40); background:rgba(var(--a1, 34,211,238),0.05); }
+.cite-apa{ margin:0 0 12px; font-size:14px; line-height:1.65; color:var(--text-body); }
+.cite-row{ display:flex; gap:8px; flex-wrap:wrap; }
+.cite-copy{ padding:7px 13px; border-radius:10px; cursor:pointer; font:500 12px var(--mono); letter-spacing:0.02em; color:var(--text);
+  background:rgba(255,255,255,0.05); border:1px solid var(--border-hi); transition:border-color .2s, color .2s; }
+.cite-copy:hover{ border-color:rgb(var(--a1, 34,211,238)); }
+.cite-copy.done{ color:#4ade80; border-color:#4ade80; }
+html[data-theme="light"] .cite-btn, html[data-theme="light"] .cite-copy{ background:#ffffff; }
+html[data-theme="light"] .cite-copy.done{ color:#15803d; border-color:#15803d; }
+@media (max-width:760px){ .pub-actions{ width:100%; } .pub-actions > *{ flex:1 1 auto; width:auto; justify-content:center; white-space:nowrap; } }
+
+/* ---------- 11. Team fills its row; a few collaborators sit centred ---------- */
+.team-grid{ grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); }
+.collab-grid{ grid-template-columns:repeat(auto-fit, minmax(220px, 280px)); justify-content:center; }
+
+/* ---------- 12. photos inside <picture>, lighter shine ---------- */
+:is(.home-photo-frame, .about-photo-frame) picture{ display:block; width:100%; height:100%; }
+:is(.home-photo-frame, .about-photo-frame) img{ width:100%; height:100%; object-fit:cover; }
+.home-photo-frame::after, .about-photo-frame::after{ left:0; transform:translateX(-170%) skewX(-18deg); animation-name:photoShineX; }
+@keyframes photoShineX{ 0%{ transform:translateX(-170%) skewX(-18deg); } 20%,100%{ transform:translateX(300%) skewX(-18deg); } }
+
+/* ---------- 13. phones & tablets: decorative colour-flow held still (smoother scrolling) ---------- */
+html.fl-still .home-title.ht-split{ animation:none; }
+html.fl-still :is(.about-section-title em, .research-section-title em, .viewer-title-gradient, .about-intro-title span, .page-title em:not(.pt-w)){ animation:none; }
+html.fl-still .page-title em.pt-w{ animation:ptIn .8s cubic-bezier(.2,.8,.2,1) backwards; animation-delay:calc(var(--i,0) * 75ms + 120ms); }
+html.fl-still :is(.home-photo-card, .about-photo-card)::after{ animation:none; }
+@media (prefers-reduced-motion:reduce){ .news-pill{ animation:none; } .news-item{ transition:none; } }
+
+/* ---------- 14. light theme: the headline glint is a coloured RGB flash, so no letter ever looks faded ---------- */
+html[data-theme="light"] .ht-char{ background-image:
+    linear-gradient(105deg, transparent 0 40%, rgba(236,72,153,0.9) 46%, rgba(124,58,237,0.9) 50%, rgba(8,145,178,0.9) 54%, transparent 60% 100%),
+    var(--grad-text); }
+
 /* ===== end future.css ===== */

@@ -23,6 +23,16 @@ const SITE = {
     { icon: 'orcid',        label: 'ORCID',          url: 'https://orcid.org/0009-0007-1778-5261' }
   ],
 
+  /* ---------- Latest news (Home page) — newest first, shown one at a time ---------- */
+  // page: opens a section of this site (home, about, research, publications, team, positions, collaborators, contact)
+  // link: opens a web address instead
+  news: [
+    { date: 'Oct 2026', text: 'Poster at Frontiers of Physical Chemistry (FPC 2026), SNBNCBS', page: 'publications' },
+    { date: 'Sep 2026', text: 'Best Poster Award at IEM Gurukul Campus', page: 'about' },
+    { date: 'Aug 2026', text: 'First-author paper published in J. Phys. Chem. B', link: 'https://doi.org/10.1021/acs.jpcb.6c03238' },
+    { date: 'Mar 2026', text: 'Oral talk at BOSE FEST 2026', page: 'about' }
+  ],
+
   /* =================== ABOUT PAGE =================== */
   snapshots: [
     { icon: '◉', label: 'Current Focus',    title: 'Amyloid Aggregation', desc: 'Molecular mechanisms of disease-linked peptide and protein aggregation.' },
@@ -132,6 +142,8 @@ const SITE = {
   // category: journal | upcoming | preprints | conference   (matches the filter buttons)
   // badge: amber tag · journal: violet tag · award: gold 🏆 tag   (all optional)
   // highlight: second part of the title in colour · translation: smaller second line (optional)
+  // Cite button: journal articles and preprints whose link is a doi.org address get one automatically
+  //   (APA + BibTeX made from the fields below; add  cite: false  to hide it)
   publications: [
     { category: 'journal', day: '24', month: 'AUG', year: '2026',
       badge: '★ First Author', journal: 'J. Phys. Chem. B',

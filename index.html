@@ -31,13 +31,17 @@
 <meta property="og:title" content="Abdul Aziz Mandal — Physical Chemistry &amp; MD Simulation" />
 <meta property="og:description" content="PhD research scholar, S. N. Bose National Centre for Basic Sciences, Kolkata · Molecular dynamics of amyloid aggregation and its inhibition" />
 <meta property="og:url" content="https://azizsimx.github.io/" />
-<meta property="og:image" content="https://azizsimx.github.io/pic_git.jpeg" />
-<meta property="og:image:alt" content="Abdul Aziz Mandal" />
+<meta property="og:image" content="https://azizsimx.github.io/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Abdul Aziz Mandal — PhD Research Scholar, Computational (Bio)Physical Chemistry, S. N. Bose National Centre for Basic Sciences, Kolkata" />
 <meta property="profile:first_name" content="Abdul Aziz" />
 <meta property="profile:last_name" content="Mandal" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@abdulazizmandal" />
 <meta name="twitter:title" content="Abdul Aziz Mandal — Physical Chemistry &amp; MD Simulation" />
+<meta name="twitter:description" content="PhD research scholar at S. N. Bose National Centre for Basic Sciences, Kolkata · molecular dynamics of amyloid aggregation and its inhibition" />
+<meta name="twitter:image" content="https://azizsimx.github.io/og-image.jpg" />
 
 <!-- Tells search engines who this page is about, where you work, your paper and your other profiles -->
 <script type="application/ld+json">
@@ -50,7 +54,7 @@
       "url": "https://azizsimx.github.io/",
       "name": "Abdul Aziz Mandal — Physical Chemistry & MD Simulation",
       "inLanguage": "en",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-04",
       "mainEntity": { "@id": "https://azizsimx.github.io/#person" }
     },
     {
@@ -106,18 +110,25 @@
 <!-- ===== end SEO ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- fonts of the previous look (only needed if you remove future.css):
+     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+-->
 <!-- 3Dmol.js is loaded on demand by the 3D viewer script at the end of the page (with a fallback host) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://files.rcsb.org" crossorigin />
 <link rel="stylesheet" href="style.css" />
-<!-- "Future lab" look: fonts for it, its styles, and its background/reveal script (remove these to go back) -->
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet" />
+<!-- "Future lab" look: its fonts (one request), its styles, and its background/reveal script -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="future.css" />
 </head>
 <body>
+<noscript>
+  <div style="max-width:720px;margin:96px auto 0;padding:18px 22px;border-radius:14px;border:1px solid #334155;background:#0f1729;color:#e2e8f0;font:16px/1.6 system-ui,sans-serif;position:relative;z-index:500">
+    This website needs JavaScript to show its pages. You can still reach Abdul Aziz Mandal at
+    <a href="mailto:abdulazizcaluniv@gmail.com" style="color:#67e8f9">abdulazizcaluniv@gmail.com</a> or see his
+    <a href="https://scholar.google.com/citations?user=kKbvQUEAAAAJ&amp;hl=en" style="color:#67e8f9">Google Scholar profile</a>.
+  </div>
+</noscript>
 
 <!-- ================= SECTION: NAVIGATION ================= -->
 <nav>
@@ -312,10 +323,11 @@
         <button class="btn-primary" onclick="showPage('publications')">Publications &amp; Preprints</button>
         <a class="btn-outline cv-btn" href="AAM.pdf" target="_blank" rel="noopener">⤓ Download CV</a>
       </div>
+      <div class="news-pill" id="newsPill"><!-- filled from content.js → SITE.news --></div>
     </div>
 
     <div class="home-photo-card">
-      <div class="home-photo-frame"><img src="./pic_git.jpeg" alt="Abdul Aziz Mandal"></div>
+      <div class="home-photo-frame"><picture><source srcset="./pic_git.webp" type="image/webp"><img src="./pic_git.jpeg" alt="Abdul Aziz Mandal" width="900" height="952" fetchpriority="high" decoding="async"></picture></div>
       <div class="home-info-chips">
         <div class="chip"><div class="chip-dot"></div>PhD Scholar, S. N. Bose National Centre for Basic Sciences</div>
         <div class="chip"><div class="chip-dot"></div>Kolkata, India</div>
@@ -340,7 +352,7 @@
       <div class="about-photo-wrap">
         <div class="about-photo-card">
           <div class="about-photo-frame">
-            <img src="./pic_git.jpeg" alt="Abdul Aziz Mandal">
+            <picture><source srcset="./pic_git.webp" type="image/webp"><img src="./pic_git.jpeg" alt="Abdul Aziz Mandal" width="900" height="952" loading="lazy" decoding="async"></picture>
           </div>
         </div>
         <div class="about-photo-meta">
