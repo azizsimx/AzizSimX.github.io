@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <!-- My Website — page structure. Edit your content in content.js -->
+<!-- Sections between the "baked:" and "/baked" markers are a ready-made copy of content.js, so search engines and
+     AI tools that do not run JavaScript can read the whole site. The page script rebuilds them from content.js on every
+     visit, so visitors always see your latest content.js. After editing content.js, the copy can be refreshed (optional). -->
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
@@ -120,16 +123,10 @@
 <!-- "Future lab" look: its fonts (one request), its styles, and its background/reveal script -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="future.css" />
+<!-- Without JavaScript every section is shown one after another (the menu buttons need JavaScript, so they are hidden) -->
+<noscript><style>.page{ display:block!important; min-height:0!important; } .nav-links, .hamburger, .theme-toggle, .scroll-hint{ display:none!important; }</style></noscript>
 </head>
 <body>
-<noscript>
-  <div style="max-width:720px;margin:96px auto 0;padding:18px 22px;border-radius:14px;border:1px solid #334155;background:#0f1729;color:#e2e8f0;font:16px/1.6 system-ui,sans-serif;position:relative;z-index:500">
-    This website needs JavaScript to show its pages. You can still reach Abdul Aziz Mandal at
-    <a href="mailto:abdulazizcaluniv@gmail.com" style="color:#67e8f9">abdulazizcaluniv@gmail.com</a> or see his
-    <a href="https://scholar.google.com/citations?user=kKbvQUEAAAAJ&amp;hl=en" style="color:#67e8f9">Google Scholar profile</a>.
-  </div>
-</noscript>
-
 <!-- ================= SECTION: NAVIGATION ================= -->
 <nav>
   <span class="nav-logo" onclick="showPage('home')">AzizSimX</span>
@@ -138,9 +135,8 @@
     <li><button onclick="showPage('about')" data-page="about">About</button></li>
     <li><button onclick="showPage('research')" data-page="research">Research</button></li>
     <li><button onclick="showPage('publications')" data-page="publications">Publications</button></li>
-    <li><button onclick="showPage('team')" data-page="team">Team</button></li>
+    <li><button onclick="showPage('team')" data-page="team">People</button></li>
     <li><button onclick="showPage('positions')" data-page="positions">Software &amp; Tutorials</button></li>
-    <li><button onclick="showPage('collaborators')" data-page="collaborators">Collaborators</button></li>
     <li><button onclick="showPage('contact')" data-page="contact">Contact</button></li>
   </ul>
   <div class="nav-actions">
@@ -157,9 +153,8 @@
   <button onclick="showPage('about');toggleMobile()" data-mob="about">About</button>
   <button onclick="showPage('research');toggleMobile()" data-mob="research">Research</button>
   <button onclick="showPage('publications');toggleMobile()" data-mob="publications">Publications</button>
-  <button onclick="showPage('team');toggleMobile()" data-mob="team">Team</button>
+  <button onclick="showPage('team');toggleMobile()" data-mob="team">People</button>
   <button onclick="showPage('positions');toggleMobile()" data-mob="positions">Software &amp; Tutorials</button>
-  <button onclick="showPage('collaborators');toggleMobile()" data-mob="collaborators">Collaborators</button>
   <button onclick="showPage('contact');toggleMobile()" data-mob="contact">Contact</button>
 </div>
 
@@ -178,7 +173,7 @@
   <div class="home-content">
     <div>
       <p class="eyebrow">Computational (Bio)physical Chemistry · SNBNCBS · Est. 2023</p>
-      <h1 class="home-title">Decode Life<br>at the<br>Molecular Level</h1>
+      <h1 class="home-title">Decode Life <br>at the <br>Molecular Level</h1>
       <h2 class="home-name">Abdul Aziz Mandal — Research Scholar</h2>
       <p class="home-desc">
         Working at the intersection of computational (bio)physical chemistry, biophysics and machine learning (ML)
@@ -323,7 +318,7 @@
         <button class="btn-primary" onclick="showPage('publications')">Publications &amp; Preprints</button>
         <a class="btn-outline cv-btn" href="AAM.pdf" target="_blank" rel="noopener">⤓ Download CV</a>
       </div>
-      <div class="news-pill" id="newsPill"><!-- filled from content.js → SITE.news --></div>
+      <div class="news-pill" id="newsPill"><!--baked:newsPill--><span class="news-tag">Latest</span><span class="news-track"><a class="news-item is-on" href="#publications" data-go="publications"><span class="news-date">Oct 2026</span> <span class="news-text">Poster at Frontiers of Physical Chemistry (FPC 2026), SNBNCBS</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="#about" data-go="about" aria-hidden="true" tabindex="-1"><span class="news-date">Sep 2026</span> <span class="news-text">Best Poster Award at IEM Gurukul Campus</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="https://doi.org/10.1021/acs.jpcb.6c03238" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><span class="news-date">Aug 2026</span> <span class="news-text">First-author paper published in J. Phys. Chem. B</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="#about" data-go="about" aria-hidden="true" tabindex="-1"><span class="news-date">Mar 2026</span> <span class="news-text">Oral talk at BOSE FEST 2026</span> <span class="news-arrow" aria-hidden="true">→</span></a></span><!--/baked--></div>
     </div>
 
     <div class="home-photo-card">
@@ -343,7 +338,7 @@
 <div class="page" id="page-about">
   <div class="page-header">
     <p class="section-label">About Me</p>
-    <h1 class="page-title">At the <em>Interface</em> of Chemistry,<br>Physics &amp; Biology</h1>
+    <h1 class="page-title">At the <em>Interface</em> of Chemistry, <br>Physics &amp; Biology</h1>
   </div>
 
   <div class="page-body">
@@ -363,7 +358,11 @@
             <a href="mailto:abdulaziz.mandal@bose.res.in" class="meta-link"><span>✉</span> abdulaziz.mandal@bose.res.in</a>
             <a href="AAM.pdf" target="_blank" rel="noopener" class="meta-link meta-cv"><span>⤓</span> Download CV (PDF)</a>
           </div>
-          <div class="icon-row" id="aboutSocial"><!-- filled from content.js → SITE.social --></div>
+          <div class="icon-row" id="aboutSocial"><!--baked:aboutSocial--><a href="https://github.com/AzizSimX" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+<a href="https://www.linkedin.com/in/abdul-aziz-mandal-804a48206" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="21" height="21" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="https://scholar.google.com/citations?user=kKbvQUEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg width="21" height="21" viewBox="0 0 24 24" fill="#4285F4"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-16L0 9l12-9 12 9-12-1z"/></svg></a>
+<a href="https://www.researchgate.net/profile/Abdul-Mandal" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate"><svg width="21" height="21" viewBox="0 0 256 256"><circle cx="128" cy="128" r="128" fill="#00CCBB"/><text x="134" y="182" font-family="Georgia, 'Times New Roman', serif" font-size="145" fill="#fff" text-anchor="end">R</text><text x="138" y="112" font-family="Arial, Helvetica, sans-serif" font-size="75" fill="#fff" font-weight="bold" text-anchor="start">G</text></svg></a>
+<a href="https://orcid.org/0009-0007-1778-5261" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg width="21" height="21" viewBox="0 0 256 256"><path fill="#A6CE39" d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0z"/><path fill="#fff" d="M86.8 74.3h18.5v107.4H86.8z"/><circle fill="#fff" cx="96.1" cy="53.2" r="10.7"/><path fill="#fff" d="M129.6 74.3h49.8c47.4 0 54.8 35.8 54.8 53.7 0 29.2-15 53.7-54.2 53.7h-50.4V74.3zm18.5 90.8h28.5c24.1 0 38.1-12.1 38.1-37.1 0-20.2-10.8-37.1-38.7-37.1h-27.9v74.2z"/></svg></a><!--/baked--></div>
         </div>
       </div>
 
@@ -372,7 +371,7 @@
         <!-- Intro -->
         <div class="glass-card about-intro-card">
           <div class="about-intro-tag"><span class="about-live-dot"></span> Computational (Bio)Physical Chemistry · MD Simulation</div>
-          <h2 class="about-intro-title"> Love to Explore Molecular Processes <span>Through Computation</span></h2>
+          <h2 class="about-intro-title">Exploring Molecular Processes <span>Through Computation</span></h2>
           <p class="about-intro-text">
             I am a <strong>Research Scholar</strong> in Computational (Bio)Physical Chemistry (Molecular Dynamics Simulation) at the
             <strong>S. N. Bose National Centre for Basic Sciences (SNBNCBS)</strong>, Kolkata.
@@ -384,7 +383,33 @@
         </div>
 
         <!-- Research Snapshots -->
-        <div class="about-mini-grid" id="snapshotGrid"><!-- filled from content.js → SITE.snapshots --></div>
+        <div class="about-mini-grid" id="snapshotGrid"><!--baked:snapshotGrid-->
+    <div class="glass-card about-mini-card">
+      <div class="mini-icon">◉</div>
+      <div class="mini-card-content">
+        <div class="mini-card-label">Current Focus</div>
+        <div class="mini-card-title">Amyloid Aggregation</div>
+        <div class="mini-card-desc">Molecular mechanisms of disease-linked peptide and protein aggregation.</div>
+      </div>
+    </div>
+
+    <div class="glass-card about-mini-card">
+      <div class="mini-icon">⌬</div>
+      <div class="mini-card-content">
+        <div class="mini-card-label">Core Method</div>
+        <div class="mini-card-title">Molecular Dynamics</div>
+        <div class="mini-card-desc">Atomistic simulations for studying molecular interactions, thermodynamics, and kinetics.</div>
+      </div>
+    </div>
+
+    <div class="glass-card about-mini-card">
+      <div class="mini-icon">✦</div>
+      <div class="mini-card-content">
+        <div class="mini-card-label">Expanding Toward</div>
+        <div class="mini-card-title">AI / ML &amp; Enhanced Sampling</div>
+        <div class="mini-card-desc">Machine-learning potentials and advanced sampling approaches for complex biological systems.</div>
+      </div>
+    </div><!--/baked--></div>
 
         <!-- Research Interests -->
         <div class="about-subsection">
@@ -394,7 +419,13 @@
               <h3 class="about-section-title">Research <em>Interests</em></h3>
             </div>
           </div>
-          <div class="research-pill-wrap" id="interestList"><!-- filled from content.js → SITE.interests --></div>
+          <div class="research-pill-wrap" id="interestList"><!--baked:interestList--><span class="research-pill"><span class="research-pill-dot"></span> Amyloid Aggregation</span>
+<span class="research-pill"><span class="research-pill-dot"></span> Molecular Dynamics</span>
+<span class="research-pill"><span class="research-pill-dot"></span> Free Energy Methods</span>
+<span class="research-pill"><span class="research-pill-dot"></span> Machine Learning / AI</span>
+<span class="research-pill"><span class="research-pill-dot"></span> Enhanced Sampling</span>
+<span class="research-pill"><span class="research-pill-dot"></span> Small Molecule Inhibition</span>
+<span class="research-pill"><span class="research-pill-dot"></span> Biophysics</span><!--/baked--></div>
         </div>
         <div class="about-divider"></div>
 
@@ -406,7 +437,81 @@
               <h3 class="about-section-title">Academic <em>Qualifications</em></h3>
             </div>
           </div>
-          <div class="education-list" id="educationList"><!-- filled from content.js → SITE.education --></div>
+          <div class="education-list" id="educationList"><!--baked:educationList-->
+    <div class="glass-card education-card">
+      <div class="education-date current">
+        <span class="edu-from">2023</span><span class="edu-line"></span><span class="edu-to">Present</span>
+      </div>
+      <div class="education-info">
+        <div class="education-top-row">
+          <div class="education-level">Doctoral Research</div>
+          <span class="current-badge">CURRENT</span>
+        </div>
+        <div class="education-degree">Ph.D. in Computational (Bio)Physical Chemistry</div>
+        <div class="education-institution">S. N. Bose National Centre for Basic Sciences, Kolkata</div>
+        <div class="education-affiliation">Affiliation: Jadavpur University</div>
+        <div class="education-detail-box">
+<div class="education-detail-row"><span class="detail-label">Supervisor</span><span class="detail-value">Prof. Ranjit Biswas</span></div>
+<div class="education-detail-row"><span class="detail-label">Research Focus</span><span class="detail-value">Molecular Thermodynamics and Kinetics of Some Disease-linked Peptide and Protein Aggregation Processes: Modulation by Small Organic Molecules and Metal Ions.</span></div>
+</div>
+      </div>
+    </div>
+
+    <div class="glass-card education-card">
+      <div class="education-date">
+        <span class="edu-from">2020</span><span class="edu-line"></span><span class="edu-to">2022</span>
+      </div>
+      <div class="education-info">
+        <div class="education-level">Postgraduate</div>
+        <div class="education-degree">M.Sc. in Chemistry</div>
+        <div class="education-institution">University of Calcutta, Kolkata</div>
+        <div class="education-affiliation">Campus: Rajabazar Science College</div>
+        <div class="education-detail-box">
+<div class="education-detail-row"><span class="detail-label">Specialization</span><span class="detail-value">Physical Chemistry</span></div>
+<div class="education-detail-row"><span class="detail-label">Supervisor</span><span class="detail-value">Prof. Swapan Chakrabarti</span></div>
+<div class="education-detail-row"><span class="detail-label">Project</span><span class="detail-value">Quantum Cryptography: An IBMQ Experience</span></div>
+</div>
+      </div>
+    </div>
+
+    <div class="glass-card education-card compact">
+      <div class="education-date">
+        <span class="edu-from">2017</span><span class="edu-line"></span><span class="edu-to">2020</span>
+      </div>
+      <div class="education-info">
+        <div class="education-level">Undergraduate</div>
+        <div class="education-degree">B.Sc. in Chemistry (Hons.)</div>
+        <div class="education-institution">Maulana Azad College, Kolkata</div>
+        <div class="education-affiliation">Affiliation: University of Calcutta</div>
+        
+      </div>
+    </div>
+
+    <div class="glass-card education-card compact">
+      <div class="education-date">
+        <span class="edu-from">2016</span><span class="edu-line"></span><span class="edu-to">2017</span>
+      </div>
+      <div class="education-info">
+        <div class="education-level">Higher Secondary</div>
+        <div class="education-degree">Higher Secondary Education</div>
+        <div class="education-institution">Tapan High School, Tapan</div>
+        <div class="education-affiliation">Affiliation: WBCHSE</div>
+        
+      </div>
+    </div>
+
+    <div class="glass-card education-card compact">
+      <div class="education-date">
+        <span class="edu-from">2014</span><span class="edu-line"></span><span class="edu-to">2015</span>
+      </div>
+      <div class="education-info">
+        <div class="education-level">Secondary</div>
+        <div class="education-degree">Secondary Education</div>
+        <div class="education-institution">Tapan High School, Tapan</div>
+        <div class="education-affiliation">Affiliation: WBBSE</div>
+        
+      </div>
+    </div><!--/baked--></div>
         </section>
         <div class="about-divider"></div>
 
@@ -418,7 +523,30 @@
               <h3 class="about-section-title">Honours &amp; <em>Recognition</em></h3>
             </div>
           </div>
-          <div class="award-grid" id="awardList"><!-- filled from content.js → SITE.awards --></div>
+          <div class="award-grid" id="awardList"><!--baked:awardList-->
+    <div class="glass-card award-card">
+      <div class="award-top">
+        <div class="award-year">2026</div><div class="award-type">Award</div>
+      </div>
+      <div class="award-title">Best Poster Award</div>
+      <div class="award-description">Frontier Research in Basic Sciences &amp; Development of Advanced Technologies in India, IEM Gurukul Campus — for work on inhibiting tryptophan self-assembly.</div>
+    </div>
+
+    <div class="glass-card award-card">
+      <div class="award-top">
+        <div class="award-year">2023</div><div class="award-type">Fellowship</div>
+      </div>
+      <div class="award-title">INSPIRE Fellowship</div>
+      <div class="award-description">Awarded Junior Research Fellowship (JRF) for doctoral studies at SNBNCBS, Kolkata.</div>
+    </div>
+
+    <div class="glass-card award-card">
+      <div class="award-top">
+        <div class="award-year">2017</div><div class="award-type">Scholarship</div>
+      </div>
+      <div class="award-title">INSPIRE Scholarship</div>
+      <div class="award-description">Awarded for ranking among the top 1% of students in the Higher Secondary Examination, West Bengal.</div>
+    </div><!--/baked--></div>
         </section>
         <div class="about-divider"></div>
 
@@ -430,7 +558,65 @@
               <h3 class="about-section-title">Conferences &amp; <em>Presentations</em></h3>
             </div>
           </div>
-          <div class="conference-list" id="conferenceList"><!-- filled from content.js → SITE.conferences --></div>
+          <div class="conference-list" id="conferenceList"><!--baked:conferenceList-->
+    <div class="glass-card conference-card">
+      <div class="conference-top">
+        <div class="conference-date">
+          <span class="conference-day">30</span>
+          <span class="conference-month">OCT</span>
+          <span class="conference-year">2026</span>
+        </div>
+        <div class="conference-heading">
+          <div class="conference-type">Poster Presentation</div>
+          
+          <div class="conference-event">Frontier of Physical Chemistry, 2026</div>
+        </div>
+      </div>
+      <div class="conference-title">Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds</div>
+      <div class="conference-footer">
+        <div class="conference-location"><span>⌖</span> SNBNCBS</div>
+      </div>
+    </div>
+
+    <div class="glass-card conference-card award-winning">
+      <div class="conference-top">
+        <div class="conference-date">
+          <span class="conference-day">13</span>
+          <span class="conference-month">SEP</span>
+          <span class="conference-year">2026</span>
+        </div>
+        <div class="conference-heading">
+          <div class="conference-type">Poster Presentation</div>
+          <div class="award-badge">
+            <span class="trophy">🏆</span> Best Poster Award
+          </div>
+          <div class="conference-event">Frontier Research in Basic Sciences &amp; Advanced Technologies in India</div>
+        </div>
+      </div>
+      <div class="conference-title">ট্রিপটোফ্যান স্ব-সংযোজন প্রতিরোধে বিভিন্ন কার্যকরী গ্রুপের প্রক্রিয়াগত ভূমিকা:অ্যারোম্যাটিক ও নন-অ্যারোম্যাটিক হাইড্রক্সিল-সমৃদ্ধ যৌগের তুলনামূলক অধ্যয়ন (Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds)</div>
+      <div class="conference-footer">
+        <div class="conference-location"><span>⌖</span> IEM, Gurukul Campus</div>
+      </div>
+    </div>
+
+    <div class="glass-card conference-card">
+      <div class="conference-top">
+        <div class="conference-date">
+          <span class="conference-day">24</span>
+          <span class="conference-month">MAR</span>
+          <span class="conference-year">2026</span>
+        </div>
+        <div class="conference-heading">
+          <div class="conference-type">Oral Presentation</div>
+          
+          <div class="conference-event">BOSE FEST 2026</div>
+        </div>
+      </div>
+      <div class="conference-title">Molecular Dynamics Unravel Tannic Acid-Mediated Inhibition of Tryptophan Amyloid Aggregation: A Comparative Efficacy with Polyols.</div>
+      <div class="conference-footer">
+        <div class="conference-location"><span>⌖</span> SNBNCBS</div>
+      </div>
+    </div><!--/baked--></div>
         </section>
       </div>
     </div>
@@ -451,7 +637,7 @@
       <div class="viewer-copy">
         <div class="research-small-tag">Interactive Molecular Structure</div>
         <h3>Lysozyme Protein <span class="viewer-title-gradient">in 3D</span></h3>
-        <p>Interactive cartoon representation of lysozyme (<strong>PDB: 1AKI</strong>) rendered in real time using 3Dmol.js. Molecular visualization tools such as this are useful for inspecting protein structures, simulation trajectories, intermolecular interactions, and aggregation intermediates.</p>
+        <p>Interactive cartoon representation of hen egg-white lysozyme (<strong>PDB: 1AKI</strong>), a classic model protein for amyloid aggregation studies, rendered in real time using 3Dmol.js. Molecular visualization tools such as this are useful for inspecting protein structures, simulation trajectories, intermolecular interactions, and aggregation intermediates.</p>
         <div class="viewer-controls">
           <span class="viewer-control">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><circle cx="12" cy="12" r="3"/></svg> Drag to rotate
@@ -476,7 +662,71 @@
       <p>My research interests span molecular aggregation, biomolecular interactions, solvation, enhanced sampling, and computational free-energy methods.</p>
     </div>
 
-    <div class="research-grid" id="researchGrid"><!-- filled from content.js → SITE.research --></div>
+    <div class="research-grid" id="researchGrid"><!--baked:researchGrid-->
+    <div class="glass-card research-card">
+      <div class="research-card-top">
+        <div class="research-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="8" cy="15" r="2.2"/><circle cx="15" cy="17" r="2.2"/><path d="M8 6.4l1.8-.7"/><path d="M14 5.8l2.1 1.1"/><path d="M7 9l1 3.8"/><path d="M10 14.8l2.8 1.2"/><path d="M17.3 10l-1.5 4.8"/></svg>
+        </div>
+        <span class="research-number">01</span>
+      </div>
+      <div class="research-card-label">Molecular Aggregation</div>
+      <h3>Amyloid Aggregation <span>&amp; Inhibition</span></h3>
+      <p>Investigating molecular pathways associated with disease-linked peptide and protein aggregation and understanding how small organic molecules and metal ions modulate these processes using atomistic molecular dynamics simulations.</p>
+      <div class="research-keywords"><span class="research-tag">Amyloids</span><span class="research-tag">Aggregation</span><span class="research-tag">Inhibition</span></div>
+    </div>
+
+    <div class="glass-card research-card">
+      <div class="research-card-top">
+        <div class="research-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="10" r="1"/><circle cx="12" cy="14" r="1"/><path d="M10 10l2 4 2-4"/><path d="M9 3v4M15 3v4"/><path d="M9 17v4M15 17v4"/><path d="M3 9h4M3 15h4"/><path d="M17 9h4M17 15h4"/></svg>
+        </div>
+        <span class="research-number">02</span>
+      </div>
+      <div class="research-card-label">Emerging Methods</div>
+      <h3>Machine Learning <span>&amp; Enhanced Sampling</span></h3>
+      <p>Developing expertise in machine-learning-based molecular potentials and advanced sampling approaches such as metadynamics, replica-exchange methods, and OPES to explore configurational spaces beyond conventional molecular dynamics timescales.</p>
+      <div class="research-keywords"><span class="research-tag">AI / ML</span><span class="research-tag">Metadynamics</span><span class="research-tag">OPES</span></div>
+    </div>
+
+    <div class="glass-card research-card">
+      <div class="research-card-top">
+        <div class="research-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8S6.5 9.2 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.2 12 2.8 12 2.8z"/><path d="M9 14.2c.3 1.6 1.3 2.5 3 2.8"/><circle cx="18.5" cy="5" r="1.3"/><circle cx="4.5" cy="9" r="1.3"/></svg>
+        </div>
+        <span class="research-number">03</span>
+      </div>
+      <div class="research-card-label">Molecular Environment</div>
+      <h3>Solvation <span>&amp; Hydration</span></h3>
+      <p>Exploring how hydration structure, solvent dynamics, and water-mediated interactions influence biomolecular stability, aggregation pathways, and small-molecule recognition.</p>
+      <div class="research-keywords"><span class="research-tag">Hydration</span><span class="research-tag">Solvation</span><span class="research-tag">Water Dynamics</span></div>
+    </div>
+
+    <div class="glass-card research-card">
+      <div class="research-card-top">
+        <div class="research-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l4 2.3v4.6L7 13.2 3 10.9V6.3L7 4z"/><path d="M17 10.8l4 2.3v4.6L17 20l-4-2.3v-4.6l4-2.3z"/><path d="M10.5 10.5l3 3"/><circle cx="12" cy="12" r="1.2"/></svg>
+        </div>
+        <span class="research-number">04</span>
+      </div>
+      <div class="research-card-label">Molecular Recognition</div>
+      <h3>Protein–Ligand <span>Interactions</span></h3>
+      <p>Characterising interactions between small organic molecules and aggregation-prone biomolecules through molecular docking, molecular dynamics, structural analysis, and free-energy-based approaches.</p>
+      <div class="research-keywords"><span class="research-tag">Binding</span><span class="research-tag">Docking</span><span class="research-tag">MD Simulation</span></div>
+    </div>
+
+    <div class="glass-card research-card">
+      <div class="research-card-top">
+        <div class="research-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M6 16 C8 14, 8.5 7, 11 7 C13.5 7, 13.8 16, 16 16 C18 16, 18.5 11, 20 9"/><circle cx="11" cy="7" r="1.2"/><circle cx="16" cy="16" r="1.2"/></svg>
+        </div>
+        <span class="research-number">05</span>
+      </div>
+      <div class="research-card-label">Statistical Mechanics</div>
+      <h3>Free Energy <span>Methods</span></h3>
+      <p>Learning and applying umbrella sampling, metadynamics, thermodynamic integration, and reweighting approaches to characterise conformational free-energy landscapes and molecular association processes.</p>
+      <div class="research-keywords"><span class="research-tag">PMF</span><span class="research-tag">Umbrella Sampling</span><span class="research-tag">MBAR</span></div>
+    </div><!--/baked--></div>
 
     <!-- Software & Tools -->
     <section class="research-tools-section">
@@ -487,7 +737,16 @@
         </div>
         <p>Software and programming environments used for molecular simulation, trajectory analysis, visualization, and scientific computing.</p>
       </div>
-      <div class="tools-grid" id="toolsGrid"><!-- filled from content.js → SITE.tools --></div>
+      <div class="tools-grid" id="toolsGrid"><!--baked:toolsGrid--><div class="tool-chip"><span class="tool-symbol">G</span><span class="tool-info"><strong>GROMACS</strong><small>Molecular Dynamics</small></span></div>
+<div class="tool-chip"><span class="tool-symbol">A</span><span class="tool-info"><strong>AMBER</strong><small>MD Simulation</small></span></div>
+<div class="tool-chip"><span class="tool-symbol code-symbol">&lt;/&gt;</span><span class="tool-info"><strong>Python</strong><small>Scientific Computing</small></span></div>
+<div class="tool-chip"><span class="tool-symbol">J</span><span class="tool-info"><strong>Julia</strong><small>Scientific Computing</small></span></div>
+<div class="tool-chip"><span class="tool-symbol">MD</span><span class="tool-info"><strong>MDAnalysis</strong><small>Trajectory Analysis</small></span></div>
+<div class="tool-chip"><span class="tool-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/></svg></span><span class="tool-info"><strong>VMD</strong><small>Visualization</small></span></div>
+<div class="tool-chip"><span class="tool-symbol">P</span><span class="tool-info"><strong>PLUMED</strong><small>Enhanced Sampling</small></span></div>
+<div class="tool-chip"><span class="tool-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.5 10.5l3-3"/><path d="M13.5 7.5l3 3"/><path d="M16.5 13.5l-3 3"/><path d="M10.5 16.5l-3-3"/></svg></span><span class="tool-info"><strong>DeePMD</strong><small>Machine Learning</small></span></div>
+<div class="tool-chip"><span class="tool-symbol">AD</span><span class="tool-info"><strong>AutoDock</strong><small>Molecular Docking</small></span></div>
+<div class="tool-chip"><span class="tool-symbol">N</span><span class="tool-info"><strong>NumPy / SciPy</strong><small>Data Analysis</small></span></div><!--/baked--></div>
     </section>
   </div>
 </div>
@@ -508,7 +767,103 @@
     </div>
 
     <!-- filled from content.js → SITE.publications -->
-    <div id="publicationList"></div>
+    <div id="publicationList" style="display:contents"><!--baked:publicationList-->
+    <div class="publication-card" data-category="journal">
+      <div class="research-glow"></div>
+      <div class="pub-date">
+        <span class="day">24</span>
+        <span class="month">AUG</span>
+        <span class="year">2026</span>
+      </div>
+      <div class="pub-content">
+        <div class="pub-tags">
+          <span class="first-author">★ First Author</span>
+          <span class="journal-tag">J. Phys. Chem. B</span>
+        </div>
+        <h3 class="pub-title">Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: <span>Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds</span></h3>
+        <div class="pub-authors">
+          <span><strong>Abdul Aziz Mandal</strong></span> <span>· Sudipta Mitra</span> <span>· Suman Chakrabarty</span> <span>· Ranjit Biswas*</span>
+        </div>
+        <p class="pub-summary">Tryptophan self-assembly is linked to neurodegenerative disorders such as hypertryptophanemia. Using molecular dynamics simulations, we compared tannic acid, which carries both aromatic rings and many hydroxyl groups, with the polyols sorbitol and mannitol, which carry only hydroxyl groups. Tannic acid inhibits tryptophan self-assembly more effectively, mainly through long-lived π–π stacking rather than hydrogen bonding, which shows that aromatic rings are key to blocking the early stages of tryptophan oligomerization.</p>
+        <div class="pub-topics"><span>MD Simulation</span> <span>Tryptophan Self-Assembly</span> <span>Aggregation Inhibition</span> <span>π–π Stacking</span></div>
+        <div class="pub-bottom">
+          <div class="journal-info">
+            <span class="journal-name">The Journal of Physical Chemistry B</span>
+            <span class="journal-details">130(35) : 8794-8804</span>
+          </div>
+          <div class="pub-actions">
+            <button class="cite-btn" type="button" data-pub="0" aria-expanded="false"><span aria-hidden="true">❝</span> Cite</button>
+            <a href="https://doi.org/10.1021/acs.jpcb.6c03238" target="_blank" rel="noopener noreferrer" class="view-paper">View Publication <span>↗</span></a>
+          </div>
+        </div>
+        <div class="cite-panel" id="cite-0" hidden>
+          <p class="cite-apa">Mandal, A. A., Mitra, S., Chakrabarty, S., &amp; Biswas, R. (2026). Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds. The Journal of Physical Chemistry B, 130(35), 8794–8804. https://doi.org/10.1021/acs.jpcb.6c03238</p>
+          <div class="cite-row">
+            <button class="cite-copy" type="button" data-pub="0" data-fmt="apa">Copy APA</button>
+            <button class="cite-copy" type="button" data-pub="0" data-fmt="bibtex">Copy BibTeX</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="publication-card" data-category="conference">
+      <div class="research-glow"></div>
+      <div class="pub-date">
+        <span class="day">30</span>
+        <span class="month">OCT</span>
+        <span class="year">2026</span>
+      </div>
+      <div class="pub-content">
+        <div class="pub-tags">
+          <span class="first-author">Poster Presentation</span>
+        </div>
+        <h3 class="pub-title">Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds</h3>
+        <div class="pub-authors">
+          <span><strong>Abdul Aziz Mandal*</strong></span> <span>· Sudipta Mitra</span> <span>· Suman Chakrabarty</span> <span>· Ranjit Biswas</span>
+        </div>
+        <div class="pub-bottom">
+          <div class="journal-info">
+            <span class="journal-name">Frontiers of Physical Chemistry (FPC 2026)</span>
+            <span class="journal-details">SNBNCBS</span>
+          </div>
+          <div class="pub-actions">
+            
+            <a href="AAM_FPC2026.pdf" target="_blank" rel="noopener noreferrer" class="view-paper">View Poster PDF <span>↗</span></a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+
+    <div class="publication-card" data-category="conference">
+      <div class="research-glow"></div>
+      <div class="pub-date">
+        <span class="day">13</span>
+        <span class="month">SEP</span>
+        <span class="year">2026</span>
+      </div>
+      <div class="pub-content">
+        <div class="pub-tags">
+          <span class="first-author">Poster Presentation</span>
+          <span class="journal-tag" style="background: linear-gradient(135deg, #FFD700, #FDB931); color: #1A1A1A; font-weight: 700; border: none;">🏆 Best Poster Award</span>
+        </div>
+        <h3 class="pub-title">ট্রিপটোফ্যান স্ব-সংযোজন প্রতিরোধে বিভিন্ন কার্যকরী গ্রুপের প্রক্রিয়াগত ভূমিকা: অ্যারোম্যাটিক ও নন-অ্যারোম্যাটিক হাইড্রক্সিল-সমৃদ্ধ যৌগের তুলনামূলক অধ্যয়ন<br><span style="font-size: 0.9em; font-weight: 400; opacity: 0.9;">(Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds)</span></h3>
+        <div class="pub-authors">
+          <span><strong>Abdul Aziz Mandal*</strong></span> <span>· Sudipta Mitra</span> <span>· Suman Chakrabarty</span> <span>· Ranjit Biswas</span>
+        </div>
+        <div class="pub-bottom">
+          <div class="journal-info">
+            <span class="journal-name">Frontier Research in Basic Sciences &amp; Development of Advanced Technologies</span>
+            <span class="journal-details">IEM, Gurukul Campus</span>
+          </div>
+          <div class="pub-actions">
+            
+            <a href="AAM_A0_Bengali_TRP_Poster.pdf" target="_blank" rel="noopener noreferrer" class="view-paper">View Poster PDF <span>↗</span></a>
+          </div>
+        </div>
+        
+      </div>
+    </div><!--/baked--></div>
 
     <!-- shown when a filter has nothing to list yet (e.g. Preprints before the first one is added) -->
     <div class="pub-empty" id="pubEmpty" role="status" hidden></div>
@@ -523,10 +878,72 @@
 <div class="page" id="page-team">
   <div class="page-header">
     <p class="section-label">People</p>
-    <h1 class="page-title">The <em>Team</em></h1>
+    <h1 class="page-title">Team &amp; <em>Collaborators</em></h1>
   </div>
   <div class="page-body">
-    <div class="team-grid" id="teamGrid"><!-- filled from content.js → SITE.team --></div>
+    <div class="team-grid" id="teamGrid"><!--baked:teamGrid-->
+      <div class="glass-card team-card pi-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner"><img src="pic_git.jpeg" alt="Abdul Aziz Mandal" class="profile-pic" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-role">PhD Scholar</div>
+          <div class="team-name">Abdul Aziz Mandal</div>
+          <div class="team-desc" style="margin-bottom:1.1rem;">PhD student working on Computational (Bio)physical Chemistry.</div>
+          <a href="https://github.com/AzizSimX" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size:0.72rem; padding:0.55rem 1.2rem;">Visit Me →</a>
+        </div>
+      </div>
+
+      <div class="glass-card team-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner"><img src="pic_Ranjit-Sir_git.jpg.webp" alt="Ranjit Biswas" class="profile-pic" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="team-role">Principal Investigator</div>
+        <div class="team-name">Prof. Ranjit Biswas</div>
+        <div class="team-desc">Professor at S. N. Bose National Centre for Basic Sciences. Research interests span ultrafast spectroscopy, ionic liquids, and biophysical chemistry of complex systems.</div>
+        <a href="https://pccplab.yolasite.com" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size:0.72rem; padding:0.55rem 1.2rem;">Lab Website →</a>
+      </div>
+
+      <div class="glass-card team-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner"><img src="pic_sumansir_git.webp" alt="Suman Chakrabarty" class="profile-pic" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="team-role">Mentor</div>
+        <div class="team-name">Prof. Suman Chakrabarty</div>
+        <div class="team-desc">Guiding on research direction and simulation methodology.</div>
+        <a href="https://www.teamsuman.org" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size:0.72rem; padding:0.55rem 1.2rem;">Lab Website →</a>
+      </div>
+
+      <div class="glass-card team-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner"><img src="Pic_Sudipta-Sir_git.jpg.webp" alt="Sudipta Mitra" class="profile-pic" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="team-role">Senior</div>
+        <div class="team-name">Dr. Sudipta Mitra</div>
+        <div class="team-desc">Senior lab member providing methodological guidance.</div>
+        
+      </div><!--/baked--></div>
+
+    <!-- Collaborators (this used to be its own page; old #collaborators links open here) -->
+    <section class="people-collab" id="section-collaborators">
+      <div class="about-section-head">
+        <div>
+          <div class="about-small-tag">Network</div>
+          <h2 class="about-section-title">Collaborators &amp; <em>Partners</em></h2>
+        </div>
+      </div>
+      <div class="collab-grid" id="collabGrid"><!--baked:collabGrid-->
+      <div class="glass-card collab-card">
+        <div class="avatar-ring" style="max-width:64px; margin:0 auto 1rem; font-size:1.2rem;">
+          <div class="avatar-inner">
+            <img src="abhunia.jpg" alt="Anirban Bhunia" class="profile-pic" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="collab-name">Anirban Bhunia</div>
+        <div class="collab-inst">Bose Institute · India</div>
+        <a href="https://sites.google.com/site/dranirbanbhuniaslab/website-builder" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size:0.72rem; padding:0.55rem 1.2rem;">Lab Website →</a>
+      </div><!--/baked--></div>
+    </section>
   </div>
 </div>
 
@@ -540,27 +957,87 @@
     
     <!-- MY CUSTOM APP SECTION -->
 <h2 style="margin-bottom: 1.5rem; margin-top: 1rem;">My Applications</h2>
-<div class="positions-grid" id="appGrid" style="margin-bottom: 3rem;"><!-- filled from content.js → SITE.myApps --></div>
+<div class="positions-grid" id="appGrid" style="margin-bottom: 3rem;"><!--baked:appGrid-->
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">MD Protocol Wizard</h3>
+    <p>
+      <strong>Simulation Set-up for GROMACS &amp; AMBER</strong><br>
+      Commands and input files for every stage, from a raw PDB through topology, solvation, minimisation, NVT/NPT equilibration and production to analysis. Change one setting and every command, .mdp and mdin file rewrites itself; copy the whole pipeline as one bash script.
+    </p>
+    <a href="MD Protocol Wizard.html" target="_blank" class="btn-outline">Open MD Wizard</a>
+  </div>
+
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">VAMD</h3>
+    <p>
+      <strong>Visual Analysis of Molecular Dynamics</strong><br>
+      A browser-based structure &amp; trajectory viewer: fetch any PDB ID or load PDB, SDF, MOL2 and XYZ files, view as cartoon, surface or ball-and-stick, play multi-model trajectories, measure distances and export PNGs — no install.
+    </p>
+    <a href="vamd.html" target="_blank" class="btn-outline">Open VAMD</a>
+  </div>
+
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">Scientific Unit Converter</h3>
+    <p>
+      <strong>Unit Conversion for Molecular Dynamics</strong><br>
+      Everyday MD quantities with exact SI definitions and CODATA 2018 constants: k<sub>B</sub>T at any temperature, box volumes, molecules or ions for a target concentration, and ΔG° ⇄ K<sub>d</sub>.
+    </p>
+    <a href="Scientific Unit Converter.html" target="_blank" class="btn-outline">Open Unit Converter</a>
+  </div>
+
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">VIBGYOR Color Studio</h3>
+    <p>
+      <strong>Colour Library for Manuscript Figures</strong><br>
+      Every colour graded for contrast on white, with colour-blind previews. Build a palette and export it straight to matplotlib, VMD, PyMOL, ChimeraX, CSS or JSON.
+    </p>
+    <a href="VIBGYOR.html" target="_blank" class="btn-outline">Open Color Studio</a>
+  </div>
+
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">Figure Palette Lab</h3>
+    <p>
+      <strong>Colour-blind-safe Palettes for Figures</strong><br>
+      One colour per data series, checked for normal and colour-blind readers, plus viridis / cividis-style colormaps for energy and contact maps. Export the figure as SVG or 600-dpi PNG.
+    </p>
+    <a href="Palette_Lab.html" target="_blank" class="btn-outline">Open Palette Lab</a>
+  </div><!--/baked--></div>
 
      
     <!-- EXTERNAL RESOURCES SECTION -->
     <h2 style="margin-bottom: 1.5rem;">External Software &amp; Tools</h2>
-    <div class="positions-grid" id="resourceGrid"><!-- filled from content.js → SITE.resources --></div>
+    <div class="positions-grid" id="resourceGrid"><!--baked:resourceGrid--><div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">GROMACS Tutorials</h3><p>Step-by-step molecular dynamics tutorials for beginners and advanced users.</p><a href="http://www.mdtutorials.com/gmx/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">AmberTools Tutorials</h3><p>Amber is a suite of biomolecular simulation programs.</p><a href="https://ambermd.org/tutorials/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">LAMMPS Tutorials</h3><p>Official tutorials, examples, and user guides for molecular dynamics simulations using LAMMPS.</p><a href="https://docs.lammps.org/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">OpenMM Tutorials</h3><p>Step-by-step molecular dynamics tutorials and documentation for beginners and advanced OpenMM users.</p><a href="https://openmm.org/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">GROMACS</span><h3 style="margin-top:1rem;">All GROMACS Versions</h3><p>Official archive containing all released versions of GROMACS.</p><a href="https://ftp.gromacs.org/pub/gromacs/" target="_blank" class="btn-outline">Download</a></div>
+<div class="glass-card position-card"><span class="pill">Visualization</span><h3 style="margin-top:1rem;">VMD / QwikMD Tutorials</h3><p>Learn molecular visualization, trajectory analysis, and simulation setup.</p><a href="https://www.ks.uiuc.edu/Training/Tutorials/" target="_blank" class="btn-outline">Open Tutorial</a></div>
+<div class="glass-card position-card"><span class="pill">MD Analysis</span><h3 style="margin-top:1rem;">MDAnalysis Tutorials</h3><p>Python module for post-processing, analyzing, and visualizing molecular dynamics trajectories and simulation data.</p><a href="https://www.mdanalysis.org/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">Force Field Generation</span><h3 style="margin-top:1rem;">Force Field</h3><p>Generate topology and parameter files for small molecules using AMBER, OPLS-AA, CHARMM, and GROMOS force fields.</p><a href="https://www.bio2byte.be/acpype/" target="_blank" class="btn-outline">ACPYPE (AMBER)</a><a href="https://ambermd.org/" target="_blank" class="btn-outline">AmberTools</a><a href="https://traken.chem.yale.edu/ligpargen/" target="_blank" class="btn-outline">LigParGen (OPLS-AA)</a><a href="https://academiccharmm.org/" target="_blank" class="btn-outline">CHARMM</a><a href="https://www.charmm-gui.org/?doc=input/ligandrm" target="_blank" class="btn-outline">CHARMM-GUI Ligand Reader</a><a href="https://cgenff.com/" target="_blank" class="btn-outline">CGenFF (CHARMM)</a><a href="https://atb.uq.edu.au/" target="_blank" class="btn-outline">ATB (GROMOS)</a></div>
+<div class="glass-card position-card"><span class="pill">System Preparation</span><h3 style="margin-top:1rem;">Packmol</h3><p>Generate initial configurations for molecular dynamics simulations by packing molecules into simulation boxes using geometric optimization.</p><a href="https://m3g.github.io/packmol/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">gmx_MMPBSA</span><h3 style="margin-top:1rem;">gmx_MMPBSA Tutorials</h3><p>gmx_MMPBSA is a tool based on AMBER's MMPBSA.py, built to perform end-state free energy calculations with GROMACS files.</p><a href="https://valdes-tresanco-ms.github.io/gmx_MMPBSA/dev/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">Amino Acid Mutation</span><h3 style="margin-top:1rem;">PMX Tutorials</h3><p>Generate hybrid structures and topologies for amino acid mutations and perform alchemical free energy calculations using PMX.</p><a href="https://github.com/deGrootLab/pmx" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">Coarse-Grained MD</span><h3 style="margin-top:1rem;">MARTINI Tutorials</h3><p>Tutorials and examples for MARTINI coarse-grained simulations.</p><a href="https://cgmartini.nl" target="_blank" class="btn-outline">Open Tutorial</a></div>
+<div class="glass-card position-card"><span class="pill">RCSB Protein Data Bank</span><h3 style="margin-top:1rem;">RCSB PDB</h3><p>Single worldwide archive of structural data of biological macromolecules.</p><a href="https://www.rcsb.org/" target="_blank" class="btn-outline">Open Website</a></div>
+<div class="glass-card position-card"><span class="pill">System Builder</span><h3 style="margin-top:1rem;">CHARMM-GUI</h3><p>Web-based platform for preparing simulation-ready biomolecular systems.</p><a href="https://www.charmm-gui.org" target="_blank" class="btn-outline">Open Website</a></div>
+<div class="glass-card position-card"><span class="pill">Protein Structure</span><h3 style="margin-top:1rem;">AlphaFold Database</h3><p>Predicted protein structures generated using AlphaFold.</p><a href="https://alphafold.ebi.ac.uk" target="_blank" class="btn-outline">Browse Database</a></div>
+<div class="glass-card position-card"><span class="pill">Chemistry News</span><h3 style="margin-top:1rem;">C&amp;EN</h3><p>Latest news and developments in chemistry and related sciences.</p><a href="https://cen.acs.org" target="_blank" class="btn-outline">Read News</a></div>
+<div class="glass-card position-card"><span class="pill">LaTeX</span><h3 style="margin-top:1rem;">Tables Generator</h3><p>Create publication-quality LaTeX tables online.</p><a href="https://www.tablesgenerator.com" target="_blank" class="btn-outline">Open Tool</a></div>
+<div class="glass-card position-card"><span class="pill">LaTeX</span><h3 style="margin-top:1rem;">Special Characters Guide</h3><p>Reference for LaTeX symbols and special character formatting.</p><a href="https://en.wikibooks.org/wiki/LaTeX/Special_Characters" target="_blank" class="btn-outline">View Guide</a></div>
+<div class="glass-card position-card"><span class="pill">Nucleic Acids</span><h3 style="margin-top:1rem;">Build DNA/RNA Structures</h3><p>Create custom DNA and RNA PDB structures from user-defined sequences.</p><a href="https://mmb.irbbarcelona.org/NAFlex/" target="_blank" class="btn-outline">NAFlex</a></div>
+<div class="glass-card position-card"><span class="pill">Nucleic Acids</span><h3 style="margin-top:1rem;">DNA Builder</h3><p>Generate canonical DNA structures for simulations and modeling.</p><a href="https://scfbio-iitd.res.in/software/drugdesign/bdna.jsp" target="_blank" class="btn-outline">Open Tool</a></div>
+<div class="glass-card position-card"><span class="pill">Protein Analysis</span><h3 style="margin-top:1rem;">MetaDisorder</h3><p>Predict intrinsically disordered regions in proteins.</p><a href="https://iimcb.genesilico.pl/metadisorder/" target="_blank" class="btn-outline">Run Prediction</a></div>
+<div class="glass-card position-card"><span class="pill">Phase Separation</span><h3 style="margin-top:1rem;">PSPredictor</h3><p>Predict liquid–liquid phase separation propensity of proteins.</p><a href="http://www.pkumdl.cn:8000/PSPredictor/" target="_blank" class="btn-outline">Run Prediction</a></div>
+<div class="glass-card position-card"><span class="pill">Force Fields</span><h3 style="margin-top:1rem;">CHARMM FF for GROMACS</h3><p>Official CHARMM force-field distributions compatible with GROMACS.</p><a href="http://mackerell.umaryland.edu/charmm_ff.shtml#gromacs" target="_blank" class="btn-outline">Download FF</a></div>
+<div class="glass-card position-card"><span class="pill">Enhanced Sampling</span><h3 style="margin-top:1rem;">PLUMED Documentation</h3><p>Comprehensive documentation for collective variables and enhanced sampling methods.</p><a href="https://www.plumed.org/doc-v2.10/user-doc/html/index.html" target="_blank" class="btn-outline">Read Docs</a></div><!--/baked--></div>
   </div>
 </div>
 
-<!-- ================= SECTION: COLLABORATORS ================= -->
-<div class="page" id="page-collaborators">
-  <div class="page-header">
-    <p class="section-label">Network</p>
-    <h1 class="page-title">Collaborators &amp; <em>Partners</em></h1>
-  </div>
-  <div class="page-body">
-    <div class="collab-grid" id="collabGrid"><!-- filled from content.js → SITE.collaborators --></div>
-  </div>
-</div>
-
-   
 <!-- ================= SECTION: CONTACT ================= -->
 <div class="page" id="page-contact">
   <div class="page-header">
@@ -570,7 +1047,54 @@
   <div class="page-body">
     <div class="contact-layout">
       <!-- Left Column: Boxed Contact Information -->
-      <div class="glass-card contact-box" id="contactInfo"><!-- filled from content.js → SITE.contact --></div>
+      <div class="glass-card contact-box" id="contactInfo"><!--baked:contactInfo-->
+        <div class="contact-item">
+          <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#EA4335"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">Department of Chemical &amp; Biological Sciences<br>S. N. Bose National Centre for Basic Sciences<br>JD Block, Sector III, Salt Lake<br>Kolkata — 700 106, West Bengal, India</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email (Personal)</div>
+            <div class="contact-value"><a href="mailto:abdulazizcaluniv@gmail.com">abdulazizcaluniv@gmail.com</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email (Institute)</div>
+            <div class="contact-value"><a href="mailto:abdulaziz.mandal@bose.res.in">abdulaziz.mandal@bose.res.in</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🔬</div>
+          <div>
+            <div class="contact-label">Institution</div>
+            <div class="contact-value"><a href="https://www.bose.res.in" target="_blank">www.bose.res.in</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">👁️</div>
+          <div>
+            <div class="contact-label">Profile Views</div>
+            <div class="contact-value" style="margin-top: 4px;"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fazizsimx.github.io&label=VISITORS&labelColor=%231e293b&countColor=%232563eb&style=flat" alt="Visitor Count" /></div>
+          </div>
+        </div>
+        <div class="social-row">
+          <a href="https://github.com/AzizSimX" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+          <a href="https://www.linkedin.com/in/abdul-aziz-mandal-804a48206" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><svg width="19" height="19" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://x.com/abdulazizmandal/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.64 7.584H.474l8.6-9.83L0 1.153h7.594l5.243 6.932L18.901 1.153zm-1.292 19.49h2.04L6.486 3.24H4.298l13.311 17.403z"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=kKbvQUEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Google Scholar"><svg width="19" height="19" viewBox="0 0 24 24" fill="#4285F4"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-16L0 9l12-9 12 9-12-1z"/></svg></a>
+          <a href="https://www.researchgate.net/profile/Abdul-Mandal" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="ResearchGate"><svg width="19" height="19" viewBox="0 0 256 256"><circle cx="128" cy="128" r="128" fill="#00CCBB"/><text x="134" y="182" font-family="Georgia, 'Times New Roman', serif" font-size="145" fill="#fff" text-anchor="end">R</text><text x="138" y="112" font-family="Arial, Helvetica, sans-serif" font-size="75" fill="#fff" font-weight="bold" text-anchor="start">G</text></svg></a>
+          <a href="https://orcid.org/0009-0007-1778-5261" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="ORCID"><svg width="19" height="19" viewBox="0 0 256 256"><path fill="#A6CE39" d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0z"/><path fill="#fff" d="M86.8 74.3h18.5v107.4H86.8z"/><circle fill="#fff" cx="96.1" cy="53.2" r="10.7"/><path fill="#fff" d="M129.6 74.3h49.8c47.4 0 54.8 35.8 54.8 53.7 0 29.2-15 53.7-54.2 53.7h-50.4V74.3zm18.5 90.8h28.5c24.1 0 38.1-12.1 38.1-37.1 0-20.2-10.8-37.1-38.7-37.1h-27.9v74.2z"/></svg></a>
+        </div><!--/baked--></div>
 
       <!-- Right Column: Collaboration Box -->
       <div class="glass-card contact-box">
@@ -589,7 +1113,12 @@
 <footer>
   <div class="footer-inner">
     <span class="footer-logo">AzizSimX</span>
-    <div class="footer-social" id="footerSocial"><!-- filled from content.js → SITE.social --></div>
+    <div class="footer-social" id="footerSocial"><!--baked:footerSocial--><a href="https://github.com/AzizSimX" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+<a href="https://www.linkedin.com/in/abdul-aziz-mandal-804a48206" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="https://x.com/abdulazizmandal/" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.64 7.584H.474l8.6-9.83L0 1.153h7.594l5.243 6.932L18.901 1.153zm-1.292 19.49h2.04L6.486 3.24H4.298l13.311 17.403z"/></svg></a>
+<a href="https://scholar.google.com/citations?user=kKbvQUEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg width="16" height="16" viewBox="0 0 24 24" fill="#4285F4"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-16L0 9l12-9 12 9-12-1z"/></svg></a>
+<a href="https://www.researchgate.net/profile/Abdul-Mandal" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate"><svg width="16" height="16" viewBox="0 0 256 256"><circle cx="128" cy="128" r="128" fill="#00CCBB"/><text x="134" y="182" font-family="Georgia, 'Times New Roman', serif" font-size="145" fill="#fff" text-anchor="end">R</text><text x="138" y="112" font-family="Arial, Helvetica, sans-serif" font-size="75" fill="#fff" font-weight="bold" text-anchor="start">G</text></svg></a>
+<a href="https://orcid.org/0009-0007-1778-5261" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg width="16" height="16" viewBox="0 0 256 256"><path fill="#A6CE39" d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0z"/><path fill="#fff" d="M86.8 74.3h18.5v107.4H86.8z"/><circle fill="#fff" cx="96.1" cy="53.2" r="10.7"/><path fill="#fff" d="M129.6 74.3h49.8c47.4 0 54.8 35.8 54.8 53.7 0 29.2-15 53.7-54.2 53.7h-50.4V74.3zm18.5 90.8h28.5c24.1 0 38.1-12.1 38.1-37.1 0-20.2-10.8-37.1-38.7-37.1h-27.9v74.2z"/></svg></a><!--/baked--></div>
     <div class="footer-meta">
       <span class="footer-copy">© 2026 Abdul Aziz Mandal. SNBNCBS, Kolkata.</span>
       <span class="footer-updated" id="footerUpdated">Last updated · December 2026</span>

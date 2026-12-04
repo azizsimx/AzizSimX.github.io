@@ -168,7 +168,9 @@ const T = {
         <h3 class="pub-title">${title}</h3>
         <div class="pub-authors">
           ${authors}
-        </div>
+        </div>${p.summary ? `
+        <p class="pub-summary">${p.summary}</p>` : ''}${p.topics && p.topics.length ? `
+        <div class="pub-topics">${p.topics.map(t => `<span>${t}</span>`).join(' ')}</div>` : ''}
         <div class="pub-bottom">
           <div class="journal-info">
             <span class="journal-name">${p.venue}</span>
@@ -178,7 +180,8 @@ const T = {
             ${cite ? `<button class="cite-btn" type="button" data-pub="${i}" aria-expanded="false"><span aria-hidden="true">❝</span> Cite</button>` : ''}
             <a href="${p.link}" ${EXT} class="view-paper">${p.linkLabel} <span>↗</span></a>
           </div>
-        </div>
+        </div>${p.history && p.history.length ? `
+        <div class="pub-history" aria-label="Publication history">${p.history.map(([k, v]) => `<span><b>${k}</b> ${v}</span>`).join(' ')}</div>` : ''}
         ${cite ? `<div class="cite-panel" id="cite-${i}" hidden>
           <p class="cite-apa">${escHTML(cite.apa)}</p>
           <div class="cite-row">
@@ -283,13 +286,17 @@ function renderSite() {
 renderSite();
 
 /* ---------------- 4. Site behaviour (your original script, unchanged) ---------------- */
-const PAGES = ['home','about','research','publications','team','positions','collaborators','contact'];
+const PAGES = ['home','about','research','publications','team','positions','contact'];
+// Old links to #collaborators open the People page (Team & Collaborators) at its collaborators section
+const PAGE_ALIASES = { collaborators: 'team' };
 let mobileOpen = false;
 
 // Page Navigation Logic
 // mode: 'push' (a click — default) adds a history step so the browser's Back button returns to the
 // previous section; 'replace' is used on first load; 'history' is used when Back/Forward is pressed.
 function showPage(id, mode) {
+  const section = PAGE_ALIASES[id] ? id : null;
+  if (section) id = PAGE_ALIASES[id];
   if (!PAGES.includes(id)) id = 'home';
   PAGES.forEach(p => {
     const el = document.getElementById('page-' + p);
@@ -298,7 +305,9 @@ function showPage(id, mode) {
   const target = document.getElementById('page-' + id);
   if (target) {
     target.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const sectionEl = section && document.getElementById('section-' + section);
+    if (sectionEl) setTimeout(() => sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.querySelectorAll('[data-page]').forEach(btn => btn.classList.toggle('active', btn.dataset.page === id));
   document.querySelectorAll('[data-mob]').forEach(btn => btn.classList.toggle('active', btn.dataset.mob === id));
@@ -634,7 +643,7 @@ window.addEventListener('DOMContentLoaded', () => {
   splitHeroTitle();
   splitPageTitles();
   const hash = window.location.hash.replace('#', '');
-  showPage(PAGES.includes(hash) ? hash : 'home', 'replace');
+  showPage(PAGES.includes(hash) || PAGE_ALIASES[hash] ? hash : 'home', 'replace');
   layoutHeroChars();
   setupPublicationFilters();
   updateThemeButton();
@@ -772,7 +781,7 @@ if (footerUpdated) {
   box.innerHTML = '<span class="news-tag">Latest</span><span class="news-track">' + items.map((n, i) => {
     const target = n.link ? `href="${n.link}" ${EXT}` : `href="#${n.page || 'home'}" data-go="${n.page || 'home'}"`;
     return `<a class="news-item${i ? '' : ' is-on'}" ${target}${i ? ' aria-hidden="true" tabindex="-1"' : ''}>` +
-      `<span class="news-date">${n.date || ''}</span><span class="news-text">${n.text}</span><span class="news-arrow" aria-hidden="true">→</span></a>`;
+      `<span class="news-date">${n.date || ''}</span> <span class="news-text">${n.text}</span> <span class="news-arrow" aria-hidden="true">→</span></a>`;
   }).join('') + '</span>';
   box.addEventListener('click', e => {
     const a = e.target.closest('a[data-go]');
