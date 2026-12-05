@@ -327,6 +327,7 @@ function showPage(id, mode) {
   updateNavIndicator();
   if (id === 'research') {
     if (viewerState === 'error') viewerState = 'idle'; // retry automatically on each visit
+    initSlides();
     initViewer();
     if (bindState === 'error') bindState = 'idle';
     initBinding();
@@ -616,7 +617,7 @@ function resumeViewer() {
   if (!molViewer) return;
   try { molViewer.resize(); } catch (e) {}
   molViewer.spin(false);
-  if (!prefersReducedMotion() && viewerOnScreen && !document.hidden) molViewer.spin('y', 0.6);
+  if (!prefersReducedMotion() && viewerOnScreen && !document.hidden && activeSlide === 0) molViewer.spin('y', 0.6);
   molViewer.render();
 }
 function pauseViewer() { if (molViewer) molViewer.spin(false); }
@@ -844,15 +845,15 @@ function initBinding() {
   if (!bindObserver && 'IntersectionObserver' in window) {
     bindObserver = new IntersectionObserver(entries => {
       bindVisible = entries.some(e => e.isIntersecting);
-      if (bindVisible) startBinding(); else pauseBinding();
+      if (bindVisible && activeSlide === 1) startBinding(); else pauseBinding();
     }, { rootMargin: '150px 0px' });
     bindObserver.observe(mount);
   } else if (!('IntersectionObserver' in window)) { bindVisible = true; }
-  if (bindVisible) startBinding();
+  if (bindVisible && activeSlide === 1) startBinding();
 }
 async function startBinding() {
-  if (!researchVisible()) return;
-  if (bindState === 'ready') { if (!document.hidden) bindScene.start(); return; }
+  if (!researchVisible() || activeSlide !== 1) return;
+  if (bindState === 'ready') { if (!document.hidden && bindVisible) bindScene.start(); return; }
   if (bindState === 'loading') return;
   bindState = 'loading';
   bindMessage('loading binding animation · PDB ' + BIND_PDB_ID + '…');
@@ -865,7 +866,7 @@ async function startBinding() {
       fps: isPhoneStill() ? 24 : 30, distance: 14, span: 0.42, midY: 0.29,
       compact: () => mount.clientWidth < 460 });
     bindState = 'ready';
-    if (bindVisible && researchVisible() && !document.hidden) bindScene.start(); else bindScene.still();
+    if (bindVisible && researchVisible() && !document.hidden && activeSlide === 1) bindScene.start(); else bindScene.still();
   } catch (err) {
     bindState = 'error';
     console.error('[binding viewer]', err);
@@ -880,6 +881,63 @@ document.addEventListener('visibilitychange', () => {
 });
 let bindResizeTimer = 0;
 window.addEventListener('resize', () => { clearTimeout(bindResizeTimer); bindResizeTimer = setTimeout(() => { if (bindScene) bindScene.resize(); }, 200); });
+
+
+// ---------- 3D views slideshow (Research page) ----------
+// Two slides share one card: 1) lysozyme structure, 2) ligand-binding animation. Tabs switch them;
+// a progress bar moves on automatically (paused while pointed at / focused / off-screen, and stopped
+// for good once the visitor picks a slide or touches a molecule). Only the visible slide's 3D view runs.
+let activeSlide = 0, slidesAutoplay = false, slidesReady = false;
+const SLIDE_MS = [9000, 12000];
+const slidesRoot = () => document.getElementById('viewerSlides');
+function restartSlideProgress() {
+  const root = slidesRoot(), bar = root && root.querySelector('.vslides-progress i');
+  if (!bar) return;
+  root.style.setProperty('--slide-ms', SLIDE_MS[activeSlide] + 'ms');
+  bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+}
+function stopSlideAutoplay() { slidesAutoplay = false; const r = slidesRoot(); if (r) r.classList.remove('autoplay'); }
+function setSlide(i, fromUser) {
+  const root = slidesRoot();
+  if (!root) return;
+  const slides = root.querySelectorAll('.vslides-stage > .slide'), tabs = root.querySelectorAll('[role="tab"]');
+  i = (i + slides.length) % slides.length;
+  activeSlide = i;
+  root.dataset.active = String(i);
+  slides.forEach((el, k) => { const on = k === i; el.classList.toggle('is-active', on); el.toggleAttribute('inert', !on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+  tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+  if (fromUser) stopSlideAutoplay();
+  restartSlideProgress();
+  if (i === 0) { pauseBinding(); if (molViewer) { try { molViewer.resize(); } catch (e) {} resumeViewer(); } }
+  else { pauseViewer(); initBinding(); if (bindScene) bindScene.resize(); startBinding(); } // a chosen slide loads at once; it animates while on screen
+}
+function initSlides() {
+  const root = slidesRoot();
+  if (!root || slidesReady) return;
+  slidesReady = true;
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => setSlide(k, true));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const n = (k + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      setSlide(n, true); tabs[n].focus();
+    });
+  });
+  const bar = root.querySelector('.vslides-progress i');
+  if (bar) bar.addEventListener('animationend', () => { if (slidesAutoplay) setSlide(activeSlide + 1, false); });
+  const hold = (on) => root.classList.toggle('paused', on);
+  root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
+  root.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(false); });
+  root.addEventListener('focusin', () => hold(true));
+  root.addEventListener('focusout', () => hold(false));
+  root.querySelectorAll('.viewer-visual').forEach(v => v.addEventListener('pointerdown', stopSlideAutoplay));
+  root.addEventListener('touchstart', stopSlideAutoplay, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => root.classList.toggle('offscreen', !es.some(e => e.isIntersecting))).observe(root);
+  if (!prefersReducedMotion()) { slidesAutoplay = true; root.classList.add('autoplay'); }
+  setSlide(0, false);
+}
 
 // Publication Filtering Logic
 function setupPublicationFilters() {

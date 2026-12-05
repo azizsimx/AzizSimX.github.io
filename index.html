@@ -124,7 +124,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="future.css" />
 <!-- Without JavaScript every section is shown one after another (the menu buttons need JavaScript, so they are hidden) -->
-<noscript><style>.page{ display:block!important; min-height:0!important; } .nav-links, .hamburger, .theme-toggle, .scroll-hint{ display:none!important; }</style></noscript>
+<noscript><style>.vslides-stage{ display:block!important; } .vslides-stage > .slide{ opacity:1!important; visibility:visible!important; } .vslides-bar{ display:none!important; } .page{ display:block!important; min-height:0!important; } .nav-links, .hamburger, .theme-toggle, .scroll-hint{ display:none!important; }</style></noscript>
 </head>
 <body>
 <!-- ================= SECTION: NAVIGATION ================= -->
@@ -632,8 +632,17 @@
   </div>
 
   <div class="page-body">
-    <!-- Viewer -->
-    <div class="glass-card viewer-card">
+    <!-- 3D views slideshow: 1) lysozyme structure (PDB 1AKI)  2) protein–ligand binding animation (PDB 1HEW) -->
+    <div class="glass-card viewer-card viewer-slides" id="viewerSlides" data-active="0">
+      <div class="vslides-bar">
+        <div class="vslides-tabs" role="tablist" aria-label="3D molecular views">
+          <button type="button" role="tab" id="vtab-0" aria-controls="vslide-0" aria-selected="true"><span class="vt-num">01</span> Lysozyme in 3D</button>
+          <button type="button" role="tab" id="vtab-1" aria-controls="vslide-1" aria-selected="false" tabindex="-1"><span class="vt-num">02</span> Ligand Binding</button>
+        </div>
+        <div class="vslides-progress" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="vslides-stage">
+        <div class="slide is-active" id="vslide-0" role="tabpanel" aria-labelledby="vtab-0">
       <div class="viewer-copy">
         <div class="research-small-tag">Interactive Molecular Structure</div>
         <h3>Lysozyme Protein <span class="viewer-title-gradient">in 3D</span></h3>
@@ -651,10 +660,8 @@
         <div class="viewer-label"><span class="viewer-live-dot"></span> LIVE STRUCTURE</div>
         <div id="viewer-mount"><div class="viewer-loading">loading molecular structure…</div></div>
       </div>
-    </div>
-
-    <!-- Protein–ligand binding animation (PDB 1HEW, drawn by app.js → createBindingScene) -->
-    <div class="glass-card viewer-card bind-card">
+        </div>
+        <div class="slide" id="vslide-1" role="tabpanel" aria-labelledby="vtab-1" aria-hidden="true" inert>
       <div class="viewer-copy">
         <div class="research-small-tag">Protein–Ligand Interaction</div>
         <h3>Ligand Binding <span class="viewer-title-gradient">in Motion</span></h3>
@@ -670,6 +677,8 @@
       <div class="viewer-visual">
         <div class="viewer-label"><span class="viewer-live-dot"></span> LIVE BINDING · PDB 1HEW</div>
         <div id="bind-mount" role="img" aria-label="Animation: the sugar ligand (GlcNAc)3 docks into the binding cleft of hen egg-white lysozyme; hydrogen bonds form with Asn59, Trp62, Trp63, Asp101, Asn103 and Ala107."><div class="viewer-loading">loading binding animation…</div></div>
+      </div>
+        </div>
       </div>
     </div>
 
