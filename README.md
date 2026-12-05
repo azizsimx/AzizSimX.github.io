@@ -1,31 +1,65 @@
-<h1 align="center">Hi 👋, I'm Abdul Aziz Mandal</h1>
-<h3 align="center">A passionate researcher on computational chemistry from India</h3>
+# AzizSimX — Abdul Aziz Mandal
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=azizsimx&label=Profile%20views&color=0e75b6&style=flat" alt="azizsimx" /> </p>
+**Personal academic website · [azizsimx.github.io](https://azizsimx.github.io/)**
 
-- 🔭 I’m currently working on **Investigated amyloid aggregation of single amino acids and its inhibition using small molecules, with a focus on tannin compounds; also studied the eﬀect of pH on amyloid aggregation propensity. Aimed to contribute insights toward the development of therapeutic strategies for amyloid-related diseases**
+I am a PhD research scholar (Senior Research Fellow) in Computational (Bio)Physical Chemistry at the
+[S. N. Bose National Centre for Basic Sciences (SNBNCBS)](https://www.bose.res.in/), Kolkata, working with Prof. Ranjit Biswas.
+My research uses atomistic molecular dynamics (MD) simulations, enhanced sampling and machine learning to understand
+how peptides and proteins aggregate (amyloid self-assembly) and how small molecules can inhibit it.
 
-- 🌱 I’m currently learning **AI/ML methods to predict the aggregation of peptide molecules and their inhibition using small molecule.**
+## What's on the website
 
-- 👯 I’m looking to collaborate on **ombination of AI and MD simulations is revolutionizing drug discovery and protein dynamics, making computational research more efficient and predictive than ever before.**
+| Page | Contents |
+|---|---|
+| **Home** | Research summary, latest news, CV download |
+| **About** | Background, education, awards, fellowships and conferences |
+| **Research** | Research themes and a live 3D protein viewer (3Dmol.js) |
+| **Publications** | Journal articles, preprints and conference posters, with one-click APA / BibTeX citations |
+| **People** | Supervisor, mentors, lab members and collaborators |
+| **Software & Tutorials** | My own web apps and a curated list of MD resources |
+| **Contact** | Address, email and profiles |
 
-- 🤝 I’m looking for help with **aggregation of small molecules and their changes in aggregation on pH using the help of AI/ML method.**
+## Web apps
 
-- 👨‍💻 All of my projects are available at [https://github.com/AzizSimX](https://github.com/AzizSimX) / https://azizsimx.github.io/
+Free, browser-based tools for molecular simulation and scientific figures. Nothing to install.
 
-- 📫 How to reach me **abdulazizcaluniv@gmail.com**
+- **[MD Protocol Wizard](https://azizsimx.github.io/MD%20Protocol%20Wizard.html)**: simulation set-up for GROMACS and AMBER, from a raw PDB through topology, solvation, minimisation, NVT/NPT equilibration and production to analysis.
+- **[VAMD](https://azizsimx.github.io/vamd.html)**: visual analysis of MD; view PDB, SDF, MOL2 and XYZ structures and multi-model trajectories in the browser.
+- **[Scientific Unit Converter](https://azizsimx.github.io/Scientific%20Unit%20Converter.html)**: everyday MD quantities with exact SI definitions and CODATA 2018 constants (k<sub>B</sub>T, box volumes, molecules for a target concentration).
+- **[VIBGYOR Color Studio](https://azizsimx.github.io/VIBGYOR.html)**: a colour library for manuscript figures, graded for contrast, with colour-blind previews and export to matplotlib, VMD, PyMOL, ChimeraX, CSS or JSON.
+- **[Figure Palette Lab](https://azizsimx.github.io/Palette_Lab.html)**: colour-blind-safe palettes and colormaps for plots, energy maps and contact maps.
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/https://www.linkedin.com/in/abdul-aziz-mandal-804a48206" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="https://www.linkedin.com/in/abdul-aziz-mandal-804a48206" height="30" width="40" /></a>
-<a href="https://discord.gg/abdulaziz_63362" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/discord.svg" alt="abdulaziz_63362" height="30" width="40" /></a>
-</p>
+## Selected publication
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://jekyllrb.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/jekyllrb/jekyllrb-icon.svg" alt="jekyll" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> <a href="https://www.mathworks.com/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" alt="matlab" width="40" height="40"/> </a> <a href="https://opencv.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/opencv/opencv-icon.svg" alt="opencv" width="40" height="40"/> </a> <a href="https://pandas.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/2ae2a900d2f041da66e950e4d48052658d850630/icons/pandas/pandas-original.svg" alt="pandas" width="40" height="40"/> </a> <a href="https://www.photoshop.com/en" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/photoshop/photoshop-line.svg" alt="photoshop" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://pytorch.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/pytorch/pytorch-icon.svg" alt="pytorch" width="40" height="40"/> </a> <a href="https://scikit-learn.org/" target="_blank" rel="noreferrer"> <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" alt="scikit_learn" width="40" height="40"/> </a> <a href="https://seaborn.pydata.org/" target="_blank" rel="noreferrer"> <img src="https://seaborn.pydata.org/_images/logo-mark-lightbg.svg" alt="seaborn" width="40" height="40"/> </a> <a href="https://www.tensorflow.org" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg" alt="tensorflow" width="40" height="40"/> </a> </p>
+Mandal, A. A.; Mitra, S.; Chakrabarty, S.; Biswas, R. Mechanistic Role of Different Functional Groups in Inhibiting
+Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds.
+*J. Phys. Chem. B* **2026**, *130* (35), 8794–8804. [doi:10.1021/acs.jpcb.6c03238](https://doi.org/10.1021/acs.jpcb.6c03238)
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=azizsimx&show_icons=true&locale=en&layout=compact" alt="azizsimx" /></p>
+## Profiles
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=azizsimx&show_icons=true&locale=en" alt="azizsimx" /></p>
+[Google Scholar](https://scholar.google.com/citations?user=kKbvQUEAAAAJ&hl=en) ·
+[ORCID](https://orcid.org/0009-0007-1778-5261) ·
+[ResearchGate](https://www.researchgate.net/profile/Abdul-Mandal) ·
+[LinkedIn](https://www.linkedin.com/in/abdul-aziz-mandal-804a48206) ·
+[GitHub](https://github.com/AzizSimX) ·
+[X](https://x.com/abdulazizmandal/)
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=azizsimx&" alt="azizsimx" /></p>
+**Email:** abdulazizcaluniv@gmail.com · abdulaziz.mandal@bose.res.in
+
+## How this site is built
+
+Plain HTML, CSS and JavaScript on GitHub Pages: no framework and no build step.
+
+| File | What it does |
+|---|---|
+| `content.js` | **All the text**: news, publications, education, people, apps, resources. Edit this to update the site. |
+| `index.html` | Page structure, plus a ready-made copy of `content.js` for search engines and AI tools that don't run JavaScript |
+| `app.js` | Builds each section from `content.js`, plus page navigation, citations and filters |
+| `style.css`, `future.css` | The look (dark and light themes) |
+| `future.js` | The animated molecular background |
+| `404.html`, `sitemap.xml`, `robots.txt` | Not-found page and files for search engines |
+
+## License
+
+The website code is released under the MIT License (see `LICENSE`).
+The text, photos, CV and publications are © Abdul Aziz Mandal and are not covered by that licence.
