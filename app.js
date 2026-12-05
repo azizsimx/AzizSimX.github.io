@@ -328,8 +328,11 @@ function showPage(id, mode) {
   if (id === 'research') {
     if (viewerState === 'error') viewerState = 'idle'; // retry automatically on each visit
     initViewer();
+    if (bindState === 'error') bindState = 'idle';
+    initBinding();
   } else {
     pauseViewer(); // don't keep spinning (and using the GPU) on other pages
+    pauseBinding();
   }
 }
 
@@ -351,6 +354,7 @@ function toggleTheme() {
     try { localStorage.setItem('theme', next); } catch (e) {}
     updateThemeButton();
     applyViewerTheme();
+    if (bindScene) bindScene.retheme();
     layoutHeroChars();
   };
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -480,6 +484,7 @@ const VIEWER_LIB_SOURCES = [
   'https://3Dmol.org/build/3Dmol-min.js'
 ];
 let molViewer = null, viewerState = 'idle', viewerPdb = null; // idle | loading | loaded | ready | error
+let viewerOnScreen = true, viewerObserver = null; // the spin pauses while the viewer is scrolled out of sight
 
 const isDarkTheme = () => document.documentElement.getAttribute('data-theme') === 'dark';
 const viewerStageColor = () => (isDarkTheme() ? 0x0b1222 : 0xf3f7fc);
@@ -548,14 +553,11 @@ async function fetchStructure() {
   throw new Error('The structure (PDB ' + VIEWER_PDB_ID + ') could not be downloaded from the Protein Data Bank.');
 }
 
-function buildViewer() {
-  const mount = document.getElementById('viewer-mount');
-  if (!mount) return;
-  mount.innerHTML = '';
-  // 3Dmol draws through an OffscreenCanvas that only tries WebGL2. Where that is missing
-  // (older Safari, blocklisted GPUs, remote desktops) it silently draws nothing, so hide
-  // OffscreenCanvas while the viewer is created: 3Dmol then uses a normal canvas,
-  // which also falls back to WebGL1.
+// 3Dmol draws through an OffscreenCanvas that only tries WebGL2. Where that is missing
+// (older Safari, blocklisted GPUs, remote desktops) it silently draws nothing, so hide
+// OffscreenCanvas while a viewer is created: 3Dmol then uses a normal canvas,
+// which also falls back to WebGL1.
+function makeViewer(mount) {
   const OC = window.OffscreenCanvas;
   const hideOC = !!OC && !offscreenWebgl2Supported();
   if (hideOC) window.OffscreenCanvas = undefined;
@@ -563,6 +565,14 @@ function buildViewer() {
   try { viewer = $3Dmol.createViewer(mount, { backgroundColor: viewerStageColor(), antialias: true }); }
   finally { if (hideOC) window.OffscreenCanvas = OC; }
   if (!viewer) throw new Error('The 3D view could not start in this browser.');
+  return viewer;
+}
+
+function buildViewer() {
+  const mount = document.getElementById('viewer-mount');
+  if (!mount) return;
+  mount.innerHTML = '';
+  const viewer = makeViewer(mount);
   viewer.addModel(viewerPdb, 'pdb');
   viewer.setStyle({}, { cartoon: { color: 'spectrum' } });
   molViewer = viewer;
@@ -571,6 +581,13 @@ function buildViewer() {
   viewer.render();
   viewerState = 'ready';
   viewerStatus(null);
+  if (!viewerObserver && 'IntersectionObserver' in window) {
+    viewerObserver = new IntersectionObserver(entries => {
+      viewerOnScreen = entries.some(e => e.isIntersecting);
+      if (viewerOnScreen && researchVisible()) resumeViewer(); else pauseViewer();
+    }, { rootMargin: '100px 0px' });
+    viewerObserver.observe(mount);
+  }
   resumeViewer();
 }
 
@@ -599,7 +616,7 @@ function resumeViewer() {
   if (!molViewer) return;
   try { molViewer.resize(); } catch (e) {}
   molViewer.spin(false);
-  if (!prefersReducedMotion()) molViewer.spin('y', 0.6);
+  if (!prefersReducedMotion() && viewerOnScreen && !document.hidden) molViewer.spin('y', 0.6);
   molViewer.render();
 }
 function pauseViewer() { if (molViewer) molViewer.spin(false); }
@@ -611,6 +628,258 @@ function applyViewerTheme() {
   try { molViewer.setViewStyle({ style: 'outline', color: isDarkTheme() ? '#000000' : '#1e293b', width: 0.04 }); } catch (e) {}
   molViewer.render();
 }
+
+// ---------- Protein–ligand binding animation (Research page) ----------
+// Real coordinates from PDB 1HEW (hen egg-white lysozyme + tri-N-acetylchitotriose).
+// The ligand is shown approaching along an illustrative path and settling into its crystal pose;
+// binding-site residues and hydrogen bonds are worked out from the crystal coordinates in the browser.
+function createBindingScene(mount, pdbText, opts) {
+  opts = opts || {};
+  const dark = () => (opts.isDark ? opts.isDark() : true);
+  const parse = line => ({
+    rec: line.slice(0, 6).trim(), name: line.slice(12, 16).trim(), resn: line.slice(17, 20).trim(),
+    chain: line.slice(21, 22), resi: parseInt(line.slice(22, 26), 10),
+    x: parseFloat(line.slice(30, 38)), y: parseFloat(line.slice(38, 46)), z: parseFloat(line.slice(46, 54)),
+    el: (line.slice(76, 78).trim() || line.slice(12, 14).trim()).replace(/[^A-Za-z]/g, '').toUpperCase(), line
+  });
+  const lines = pdbText.split(/\r?\n/);
+  const protein = [], ligand = [];
+  for (const l of lines) {
+    if (l.startsWith('ATOM')) { const a = parse(l); if (a.el !== 'H' && (l[16] === ' ' || l[16] === 'A')) protein.push(a); }
+    else if (l.startsWith('HETATM') && l.slice(17, 20) === (opts.ligand || 'NAG')) { const a = parse(l); if (a.el !== 'H') ligand.push(a); }
+  }
+  if (!protein.length || !ligand.length) throw new Error('The binding structure could not be read.');
+
+  // geometry helpers
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const len = v => Math.hypot(v[0], v[1], v[2]);
+  const norm = v => { const l = len(v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const P = a => [a.x, a.y, a.z];
+  const centroid = list => { const c = [0, 0, 0]; list.forEach(a => { c[0] += a.x; c[1] += a.y; c[2] += a.z; }); return c.map(v => v / list.length); };
+  const rotMat = (axis, ang) => { const [x, y, z] = norm(axis), c = Math.cos(ang), s = Math.sin(ang), t = 1 - c;
+    return [[t*x*x + c, t*x*y - s*z, t*x*z + s*y], [t*x*y + s*z, t*y*y + c, t*y*z - s*x], [t*x*z - s*y, t*y*z + s*x, t*z*z + c]]; };
+  const apply = (M, v) => [M[0][0]*v[0] + M[0][1]*v[1] + M[0][2]*v[2], M[1][0]*v[0] + M[1][1]*v[1] + M[1][2]*v[2], M[2][0]*v[0] + M[2][1]*v[1] + M[2][2]*v[2]];
+
+  // 1. which way does the binding cleft open? (from the nearby protein atoms towards the ligand)
+  const Lc = centroid(ligand);
+  const near = protein.filter(p => ligand.some(l => len(sub(P(p), P(l))) < 8));
+  const out = norm(sub(Lc, centroid(near.length ? near : protein)));
+  // 2. turn everything so the cleft opens upwards and slightly towards the viewer
+  const target = norm([0, 0.8, 0.6]);
+  const ax = cross(out, target), axLen = len(ax);
+  const M = axLen < 1e-6 ? [[1, 0, 0], [0, 1, 0], [0, 0, 1]] : rotMat(ax, Math.acos(Math.max(-1, Math.min(1, dot(out, target)))));
+  const place = a => { const v = apply(M, sub(P(a), Lc)); a.x = v[0]; a.y = v[1]; a.z = v[2]; };
+  protein.forEach(place); ligand.forEach(place);
+
+  // 3. contacts in the crystal pose
+  const polar = a => a.el === 'N' || a.el === 'O';
+  const pocketKeys = new Set(), hbonds = [];
+  for (const p of protein) for (const l of ligand) {
+    const d = len(sub(P(p), P(l)));
+    if (d <= 4.0) pocketKeys.add(p.resi);
+    if (d <= 3.3 && polar(p) && polar(l)) hbonds.push({ p, l, d });
+  }
+  const pocket = [...pocketKeys].sort((a, b) => a - b);
+  const resName = {};
+  protein.forEach(a => { resName[a.resi] = a.resn; });
+  const three = r => r.charAt(0) + r.slice(1).toLowerCase();
+  const hbondRes = [...new Set(hbonds.map(h => h.p.resi))];
+  // narrow stages: label the tryptophans and residues bonding through their side chains (backbone-only contacts skipped)
+  const sideHb = [...new Set(hbonds.filter(h => !['N', 'O'].includes(h.p.name)).map(h => h.p.resi))];
+  const labelRes = pocket.filter(r => resName[r] === 'TRP' || (opts.compact && opts.compact() ? sideHb : hbondRes).includes(r));
+
+  // 4. write PDB text: protein once, ligand as frames along the approach path (frame 0 = far, last = bound)
+  const fmt = (n, w, d) => n.toFixed(d).padStart(w);
+  const atomLine = (a, x, y, z) => a.line.slice(0, 30) + fmt(x, 8, 3) + fmt(y, 8, 3) + fmt(z, 8, 3) + a.line.slice(54);
+  const proteinText = protein.map(a => atomLine(a, a.x, a.y, a.z)).join('\n') + '\nEND\n';
+  const FRAMES = opts.frames || 36, DIST = opts.distance || 15, TURN = opts.turn || 2.4;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let ligText = '';
+  for (let f = 0; f < FRAMES; f++) {
+    const s = 1 - ease(f / (FRAMES - 1));      // 1 → 0 : far → bound
+    const R = rotMat([0.3, 1, 0.2], TURN * s);  // the ligand tumbles a little on the way in
+    const shift = [0, DIST * 0.8 * s, DIST * 0.6 * s];
+    ligText += 'MODEL ' + (f + 1) + '\n';
+    ligand.forEach(a => { const v = apply(R, [a.x, a.y, a.z]); ligText += atomLine(a, v[0] + shift[0], v[1] + shift[1], v[2] + shift[2]) + '\n'; });
+    ligText += 'ENDMDL\n';
+  }
+
+  // 5. scene
+  const viewer = makeViewer(mount);
+  const prot = viewer.addModel(proteinText, 'pdb');
+  const lig = viewer.addModelsAsFrames(ligText, 'pdb');
+  const theme = () => dark()
+    ? { cartoon: '#7f93bd', pocket: 'cyanCarbon', trp: 'orangeCarbon', lig: 'magentaCarbon', hb: '#facc15', label: '#e2e8f0', labelBg: '#0b1222', surf: '#38bdf8' }
+    : { cartoon: '#94a3b8', pocket: 'cyanCarbon', trp: 'orangeCarbon', lig: 'magentaCarbon', hb: '#ca8a04', label: '#0f172a', labelBg: '#ffffff', surf: '#0891b2' };
+  function style() {
+    const t = theme();
+    prot.setStyle({}, { cartoon: { color: t.cartoon, opacity: 0.95, thickness: 0.35 } });
+    prot.setStyle({ resi: pocket }, { cartoon: { color: t.cartoon, opacity: 0.95, thickness: 0.35 }, stick: { colorscheme: t.pocket, radius: 0.14 } });
+    prot.setStyle({ resi: pocket, resn: 'TRP' }, { cartoon: { color: t.cartoon, opacity: 0.95, thickness: 0.35 }, stick: { colorscheme: t.trp, radius: 0.16 } });
+    lig.setStyle({}, { stick: { colorscheme: t.lig, radius: 0.24 }, sphere: { colorscheme: t.lig, scale: 0.22 } });
+  }
+  style();
+
+  let bound = false;
+  function showContacts(on) {
+    viewer.removeAllShapes(); viewer.removeAllLabels(); bound = on;
+    if (!on) return;
+    const t = theme();
+    hbonds.forEach(h => viewer.addCylinder({ start: { x: h.p.x, y: h.p.y, z: h.p.z }, end: { x: h.l.x, y: h.l.y, z: h.l.z },
+      radius: 0.07, color: t.hb, dashed: true, dashLength: 0.25, gapLength: 0.18, fromCap: 1, toCap: 1 }));
+    labelRes.forEach(r => {
+      const side = protein.filter(a => a.resi === r && !['N', 'C', 'O', 'CA'].includes(a.name));
+      const c = centroid(side.length ? side : protein.filter(a => a.resi === r));
+      viewer.addLabel(three(resName[r]) + r, { position: { x: c[0], y: c[1], z: c[2] }, fontSize: 11, fontColor: t.label,
+        backgroundColor: t.labelBg, backgroundOpacity: 0.78, borderThickness: 0, inFront: true, alignment: 'center' });
+    });
+  }
+
+  // camera: the pocket plus the start of the approach path
+  // camera: measure where the bound ligand and the start of its path land on screen, then zoom and pan
+  // so the path spans about half the stage and the pocket sits in its lower part (works for any stage size)
+  const farPoint = { x: 0, y: DIST * 0.8, z: DIST * 0.6 }, bindPoint = { x: 0, y: 0, z: 0 };
+  function fit() {
+    lig.setFrame(FRAMES - 1);
+    viewer.zoomTo({ within: { distance: 12, sel: { model: lig } } });
+    const W = mount.clientWidth || 600, H = mount.clientHeight || 400;
+    const scr = p => { const o = viewer.canvasOffset(), s = viewer.modelToScreen(p); return { x: s.x - o.left, y: s.y - o.top }; };
+    let sign = 1;
+    for (let k = 0; k < 4; k++) {
+      const b0 = scr(bindPoint), f0 = scr(farPoint);
+      const span = Math.hypot(b0.x - f0.x, b0.y - f0.y) || 1;
+      viewer.zoom((H * (opts.span || 0.5)) / span);
+      const b1 = scr(bindPoint), f1 = scr(farPoint);
+      const want = { x: W / 2, y: H * (opts.midY || 0.42) };
+      const mid = { x: (b1.x + f1.x) / 2, y: (b1.y + f1.y) / 2 };
+      viewer.translate(sign * (want.x - mid.x), sign * (want.y - mid.y));
+      const b2 = scr(bindPoint), f2 = scr(farPoint), mid2 = { x: (b2.x + f2.x) / 2, y: (b2.y + f2.y) / 2 };
+      if (Math.hypot(want.x - mid2.x, want.y - mid2.y) > Math.hypot(want.x - mid.x, want.y - mid.y) + 1) { sign = -sign; viewer.translate(2 * sign * (want.x - mid.x), 2 * sign * (want.y - mid.y)); }
+    }
+  }
+  fit();
+  viewer.render();
+
+  // 6. timeline: approach → bound (contacts shown) → leave → pause, looping; gentle rocking
+  const T = { in: 2600, hold: 4600, out: 1700, gap: 600 };
+  const CYCLE = T.in + T.hold + T.out + T.gap;
+  let running = false, raf = 0, t0 = 0, lastFrame = -1, lastTick = 0, rockPrev = 0;
+  const fpsGap = 1000 / (opts.fps || 30);
+  function frameAt(ms) {
+    if (ms < T.in) return Math.round((ms / T.in) * (FRAMES - 1));
+    if (ms < T.in + T.hold) return FRAMES - 1;
+    if (ms < T.in + T.hold + T.out) { const s = (ms - T.in - T.hold) / T.out; return Math.round((1 - s * s) * (FRAMES - 1)); }
+    return 0;
+  }
+  function tick(now) {
+    if (!running) return;
+    raf = requestAnimationFrame(tick);
+    if (now - lastTick < fpsGap) return;
+    lastTick = now;
+    const ms = (now - t0) % CYCLE;
+    const f = frameAt(ms);
+    const wantBound = ms >= T.in && ms < T.in + T.hold;
+    let dirty = false;
+    if (f !== lastFrame) { lig.setFrame(f); lastFrame = f; dirty = true; }
+    if (wantBound !== bound) { showContacts(wantBound); dirty = true; }
+    const rock = Math.sin((now - t0) / 9000 * 2 * Math.PI) * 10;
+    if (Math.abs(rock - rockPrev) > 0.05) { viewer.rotate(rock - rockPrev, 'y'); rockPrev = rock; dirty = true; }
+    if (dirty) viewer.render();
+  }
+  return {
+    viewer, pocket, hbonds, labelRes: labelRes.map(r => three(resName[r]) + r),
+    start() { if (running) return; if (opts.still && opts.still()) { this.still(); return; } running = true; t0 = performance.now(); lastTick = 0; raf = requestAnimationFrame(tick); },
+    stop() { running = false; cancelAnimationFrame(raf); },
+    still() { this.stop(); lig.setFrame(FRAMES - 1); lastFrame = FRAMES - 1; showContacts(true); viewer.render(); },
+    retheme() { try { viewer.setBackgroundColor(opts.stageColor ? opts.stageColor() : 0x0b1222, 1); } catch (e) {} style(); if (bound) showContacts(true); viewer.render(); },
+    resize() { try { viewer.resize(); const f = lastFrame; fit(); if (f >= 0) lig.setFrame(f); viewer.render(); } catch (e) {} }
+  };
+}
+
+// Loads the binding animation only when the Research page is open and the card is near the screen;
+// runs it only while the card is visible (and the tab is in front); visitors who prefer reduced motion
+// get the bound pose with its contacts, standing still.
+const BIND_PDB_ID = '1HEW';
+const BIND_PDB_SOURCES = [
+  '1HEW.pdb', // trimmed copy next to index.html (protein + ligand, no water) — fastest
+  'https://files.rcsb.org/view/1HEW.pdb',
+  'https://files.rcsb.org/download/1HEW.pdb',
+  'https://www.ebi.ac.uk/pdbe/entry-files/download/pdb1hew.ent'
+];
+let bindScene = null, bindState = 'idle', bindVisible = false, bindObserver = null;
+const isPhoneStill = () => document.documentElement.classList.contains('fl-still');
+
+async function fetchFirstPdb(sources, id) {
+  for (const url of sources) {
+    const ctrl = 'AbortController' in window ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : 0;
+    try {
+      const res = await fetch(url, ctrl ? { signal: ctrl.signal } : {});
+      if (res.ok) { const text = await res.text(); if (/^(ATOM|HETATM)/m.test(text)) return text; }
+    } catch (e) { console.warn('[binding viewer] could not fetch', url); }
+    finally { clearTimeout(timer); }
+  }
+  throw new Error('The structure (PDB ' + id + ') could not be downloaded from the Protein Data Bank.');
+}
+function bindMessage(text, retry) {
+  const mount = document.getElementById('bind-mount');
+  if (!mount) return;
+  mount.innerHTML = '';
+  const box = document.createElement('div');
+  box.className = 'viewer-loading';
+  box.textContent = text;
+  if (retry) {
+    const b = document.createElement('button');
+    b.className = 'btn-outline'; b.textContent = 'Try again';
+    b.onclick = () => { bindState = 'idle'; initBinding(); };
+    box.appendChild(document.createElement('br')); box.appendChild(b);
+  }
+  mount.appendChild(box);
+}
+function initBinding() {
+  const mount = document.getElementById('bind-mount');
+  if (!mount) return;
+  if (!bindObserver && 'IntersectionObserver' in window) {
+    bindObserver = new IntersectionObserver(entries => {
+      bindVisible = entries.some(e => e.isIntersecting);
+      if (bindVisible) startBinding(); else pauseBinding();
+    }, { rootMargin: '150px 0px' });
+    bindObserver.observe(mount);
+  } else if (!('IntersectionObserver' in window)) { bindVisible = true; }
+  if (bindVisible) startBinding();
+}
+async function startBinding() {
+  if (!researchVisible()) return;
+  if (bindState === 'ready') { if (!document.hidden) bindScene.start(); return; }
+  if (bindState === 'loading') return;
+  bindState = 'loading';
+  bindMessage('loading binding animation · PDB ' + BIND_PDB_ID + '…');
+  try {
+    if (!webglSupported()) throw new Error('3D graphics (WebGL) are turned off in this browser, so the animation can’t be drawn.');
+    const [, pdb] = await Promise.all([load3Dmol(), fetchFirstPdb(BIND_PDB_SOURCES, BIND_PDB_ID)]);
+    const mount = document.getElementById('bind-mount');
+    mount.innerHTML = '';
+    bindScene = createBindingScene(mount, pdb, { isDark: isDarkTheme, stageColor: viewerStageColor, still: prefersReducedMotion,
+      fps: isPhoneStill() ? 24 : 30, distance: 14, span: 0.42, midY: 0.29,
+      compact: () => mount.clientWidth < 460 });
+    bindState = 'ready';
+    if (bindVisible && researchVisible() && !document.hidden) bindScene.start(); else bindScene.still();
+  } catch (err) {
+    bindState = 'error';
+    console.error('[binding viewer]', err);
+    bindMessage((err && err.message) || 'The binding animation could not be loaded.', true);
+  }
+}
+function pauseBinding() { if (bindScene) bindScene.stop(); }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { pauseBinding(); pauseViewer(); return; }
+  if (bindState === 'ready' && bindVisible && researchVisible()) bindScene.start();
+  if (viewerState === 'ready' && researchVisible()) resumeViewer();
+});
+let bindResizeTimer = 0;
+window.addEventListener('resize', () => { clearTimeout(bindResizeTimer); bindResizeTimer = setTimeout(() => { if (bindScene) bindScene.resize(); }, 200); });
 
 // Publication Filtering Logic
 function setupPublicationFilters() {
