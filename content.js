@@ -24,11 +24,12 @@ const SITE = {
   ],
 
   /* ---------- Latest news (Home page) — newest first, shown one at a time ---------- */
-  // page: opens a section of this site (home, about, research, publications, team, positions, collaborators, contact)
+  // page: opens a section of this site (home, about, research, publications, tools, resources, team, collaborators, contact)
   // link: opens a web address instead
   news: [
-    { date: 'Oct 2026', text: 'Poster at Frontiers of Physical Chemistry (FPC 2026), SNBNCBS', page: 'publications' },
-    { date: 'Sep 2026', text: 'Best Poster Award at IEM Gurukul Campus', page: 'about' },
+    { date: 'Dec 2026', text: 'New Scientific Tools page: 5 free web apps for MD and figures', page: 'tools' },
+    { date: 'Oct 2026', text: 'Poster at Frontier of Physical Chemistry (FPC 2026), SNBNCBS', page: 'publications' },
+    { date: 'Sep 2026', text: 'Best Poster Award at IEM, Gurukul Campus', page: 'about' },
     { date: 'Aug 2026', text: 'First-author paper published in J. Phys. Chem. B', link: 'https://doi.org/10.1021/acs.jpcb.6c03238' },
     { date: 'Mar 2026', text: 'Oral talk at BOSE FEST 2026', page: 'about' }
   ],
@@ -71,7 +72,7 @@ const SITE = {
 
   // newest first
   awards: [
-    { year: '2026', type: 'Award',         title: 'Best Poster Award',   desc: 'Frontier Research in Basic Sciences &amp; Development of Advanced Technologies in India, IEM Gurukul Campus — for work on inhibiting tryptophan self-assembly.' },
+    { year: '2026', type: 'Award',         title: 'Best Poster Award',   desc: 'Awarded at Frontier Research in Basic Sciences and Development of Advanced Technologies in India (IEM, Gurukul Campus) for work on inhibiting tryptophan self-assembly.' },
     { year: '2023', type: 'Fellowship',    title: 'INSPIRE Fellowship',  desc: 'Awarded Junior Research Fellowship (JRF) for doctoral studies at SNBNCBS, Kolkata.' },
     { year: '2017', type: 'Scholarship',   title: 'INSPIRE Scholarship', desc: 'Awarded for ranking among the top 1% of students in the Higher Secondary Examination, West Bengal.' }
     // A course certificate is not an honour, so it is hidden here. To show it again, remove the // in front of the next line
@@ -81,11 +82,11 @@ const SITE = {
 
   // award: optional text → gold card + 🏆 badge · newest first
   conferences: [
-    { day: '30', month: 'OCT', year: '2026', type: 'Poster Presentation', event: 'Frontier of Physical Chemistry, 2026',
+    { day: '30', month: 'OCT', year: '2026', type: 'Poster Presentation', event: 'Frontier of Physical Chemistry (FPC 2026)',
       title: 'Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds',
       location: 'SNBNCBS' },
     { day: '13', month: 'SEP', year: '2026', type: 'Poster Presentation', award: 'Best Poster Award',
-      event: 'Frontier Research in Basic Sciences &amp; Advanced Technologies in India',
+      event: 'Frontier Research in Basic Sciences and Development of Advanced Technologies in India',
       title: 'ট্রিপটোফ্যান স্ব-সংযোজন প্রতিরোধে বিভিন্ন কার্যকরী গ্রুপের প্রক্রিয়াগত ভূমিকা:অ্যারোম্যাটিক ও নন-অ্যারোম্যাটিক হাইড্রক্সিল-সমৃদ্ধ যৌগের তুলনামূলক অধ্যয়ন (Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds)',
       location: 'IEM, Gurukul Campus' },
     { day: '24', month: 'MAR', year: '2026', type: 'Oral Presentation', event: 'BOSE FEST 2026',
@@ -94,6 +95,31 @@ const SITE = {
   ],
 
   /* =================== RESEARCH PAGE =================== */
+  // Selected Research: a short summary card per finished project (newest first). Only title is required.
+  //   summary: 1–2 sentences · figure: image file in the repo · stats: [big number, short label]
+  //   method / methods / next: go in the small "How it was done" panel, closed by default
+  //   outputs: [button label, link] — a link that starts with # opens that page of this site (#about …)
+  projects: [
+    { kicker: 'Published · J. Phys. Chem. B · 2026',
+      title: 'What Stops Tryptophan from Self-Assembling: <span>Aromatic Rings or Hydroxyl Groups?</span>',
+      summary: 'Tannic acid carries both aromatic rings and hydroxyl groups. Our simulations show the rings do the work: long-lived π–π stacking keeps tryptophan as monomers, while OH-only polyols (sorbitol, mannitol) fall short even at ten molecules per tannic acid.',
+      figure: 'research_trp_ta.webp', figureW: 1400, figureH: 450,
+      figureAlt: 'Schematic: a tryptophan oligomer meets one of two inhibitors. Tannic acid, which has aromatic rings and OH groups, gives strong inhibition and mostly tryptophan monomers. Polyols, which have OH groups only, give weak inhibition and the oligomers persist.',
+      stats: [
+        ['~50% <small>vs</small> ~6%', 'Tryptophan monomers with tannic acid vs without'],
+        ['1.36 ns <small>vs</small> 39 ps', 'π–π stacking vs H-bond lifetime'],
+        ['≈ −4.5 <small>kcal/mol</small>', 'Binding well (PMF) for tannic acid only']
+      ],
+      method: 'All-atom MD of 24 tryptophan with one tannic acid or 1–10 sorbitol / mannitol molecules, 500 ns × 3 replicas each, plus umbrella-sampling free-energy profiles.',
+      methods: ['GROMACS 2022.5', 'GAFF + RESP', 'TIP3P water', 'Umbrella sampling + WHAM'],
+      next: 'Use the binding well and the π–π lifetime as descriptors to screen new inhibitors by their functional groups.',
+      outputs: [
+        ['Read the Paper', 'https://doi.org/10.1021/acs.jpcb.6c03238'],
+        ['Poster PDF', 'AAM_FPC2026.pdf'],
+        ['🏆 Best Poster Award', '#about']
+      ] }
+  ],
+
   // icon = inner SVG (24×24 viewBox). Numbers 01, 02… are added automatically.
   research: [
     { label: 'Molecular Aggregation', title: 'Amyloid Aggregation', sub: '&amp; Inhibition',
@@ -159,14 +185,14 @@ const SITE = {
       badge: 'Poster Presentation',
       title: 'Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds',
       authors: ['Abdul Aziz Mandal*', 'Sudipta Mitra', 'Suman Chakrabarty', 'Ranjit Biswas'],
-      venue: 'Frontiers of Physical Chemistry (FPC 2026)', details: 'SNBNCBS',
+      venue: 'Frontier of Physical Chemistry (FPC 2026)', details: 'SNBNCBS',
       link: 'AAM_FPC2026.pdf', linkLabel: 'View Poster PDF' },
     { category: 'conference', day: '13', month: 'SEP', year: '2026',
       badge: 'Poster Presentation', award: 'Best Poster Award',
       title: 'ট্রিপটোফ্যান স্ব-সংযোজন প্রতিরোধে বিভিন্ন কার্যকরী গ্রুপের প্রক্রিয়াগত ভূমিকা: অ্যারোম্যাটিক ও নন-অ্যারোম্যাটিক হাইড্রক্সিল-সমৃদ্ধ যৌগের তুলনামূলক অধ্যয়ন',
       translation: '(Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds)',
       authors: ['Abdul Aziz Mandal*', 'Sudipta Mitra', 'Suman Chakrabarty', 'Ranjit Biswas'],
-      venue: 'Frontier Research in Basic Sciences &amp; Development of Advanced Technologies', details: 'IEM, Gurukul Campus',
+      venue: 'Frontier Research in Basic Sciences and Development of Advanced Technologies in India', details: 'IEM, Gurukul Campus',
       link: 'AAM_A0_Bengali_TRP_Poster.pdf', linkLabel: 'View Poster PDF' }
   ],
 
@@ -176,10 +202,10 @@ const SITE = {
     { wide: true, photo: 'pic_git.webp', name: 'Abdul Aziz Mandal', role: 'PhD Scholar',
       desc: 'PhD student working on Computational (Bio)physical Chemistry.',
       link: 'https://github.com/AzizSimX', linkLabel: 'Visit Me →' },
-    { photo: 'pic_Ranjit-Sir_git.jpg.webp', name: 'Prof. Ranjit Biswas', role: 'Principal Investigator',
+    { photo: 'pic_Ranjit-Sir_git.jpg.webp', name: 'Prof. Ranjit Biswas', role: 'PhD Supervisor',
       desc: 'Professor at S. N. Bose National Centre for Basic Sciences. Research interests span ultrafast spectroscopy, ionic liquids, and biophysical chemistry of complex systems.',
       link: 'https://pccplab.yolasite.com', linkLabel: 'Lab Website →' },
-    { photo: 'pic_sumansir_git.webp', name: 'Prof. Suman Chakrabarty', role: 'Mentor',
+    { photo: 'pic_sumansir_git.webp', name: 'Prof. Suman Chakrabarty', role: 'Research Mentor',
       desc: 'Guiding on research direction and simulation methodology.',
       link: 'https://www.teamsuman.org', linkLabel: 'Lab Website →' },
     { photo: 'Pic_Sudipta-Sir_git.jpg.webp', name: 'Dr. Sudipta Mitra', role: 'Senior Lab Member',
@@ -198,11 +224,11 @@ const SITE = {
     { name: 'Scientific Unit Converter', subtitle: 'Unit Conversion for Molecular Dynamics',
       desc: 'Everyday MD quantities with exact SI definitions and CODATA 2018 constants: k<sub>B</sub>T at any temperature, box volumes, molecules or ions for a target concentration, and ΔG° ⇄ K<sub>d</sub>.',
       url: 'Scientific Unit Converter.html', button: 'Open Unit Converter' },
-    { name: 'VIBGYOR Color Studio', subtitle: 'Colour Library for Manuscript Figures',
-      desc: 'Every colour graded for contrast on white, with colour-blind previews. Build a palette and export it straight to matplotlib, VMD, PyMOL, ChimeraX, CSS or JSON.',
+    { name: 'VIBGYOR Color Studio', subtitle: 'Step 1 · Pick Your Colours',
+      desc: 'A colour library for choosing individual colours. Browse every shade in rainbow order, each graded A / B / C for contrast on white, see it as colour-blind and grayscale readers would, then export your picks to matplotlib, VMD, PyMOL, ChimeraX, CSS or JSON.',
       url: 'VIBGYOR.html', button: 'Open Color Studio' },
-    { name: 'Figure Palette Lab', subtitle: 'Colour-blind-safe Palettes for Figures',
-      desc: 'One colour per data series, checked for normal and colour-blind readers, plus viridis / cividis-style colormaps for energy and contact maps. Export the figure as SVG or 600-dpi PNG.',
+    { name: 'Figure Palette Lab', subtitle: 'Step 2 · Check the Whole Figure',
+      desc: 'A checker for a finished plot. Give each data series a colour, watch a live figure preview, and let the publication check flag any two series that clash for colour-blind readers and fix them. Adds viridis / cividis-style colormaps for energy and contact maps; export SVG or 600-dpi PNG.',
       url: 'Palette_Lab.html', button: 'Open Palette Lab' }
   ],
 

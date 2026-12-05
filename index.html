@@ -135,8 +135,9 @@
     <li><button onclick="showPage('about')" data-page="about">About</button></li>
     <li><button onclick="showPage('research')" data-page="research">Research</button></li>
     <li><button onclick="showPage('publications')" data-page="publications">Publications</button></li>
-    <li><button onclick="showPage('team')" data-page="team">People</button></li>
-    <li><button onclick="showPage('positions')" data-page="positions">Software &amp; Tutorials</button></li>
+    <li><button onclick="showPage('tools')" data-page="tools">Tools</button></li>
+    <li><button onclick="showPage('resources')" data-page="resources">Resources</button></li>
+    <li><button onclick="showPage('team')" data-page="team" aria-label="People &amp; Collaborations">People</button></li>
     <li><button onclick="showPage('contact')" data-page="contact">Contact</button></li>
   </ul>
   <div class="nav-actions">
@@ -153,8 +154,9 @@
   <button onclick="showPage('about');toggleMobile()" data-mob="about">About</button>
   <button onclick="showPage('research');toggleMobile()" data-mob="research">Research</button>
   <button onclick="showPage('publications');toggleMobile()" data-mob="publications">Publications</button>
-  <button onclick="showPage('team');toggleMobile()" data-mob="team">People</button>
-  <button onclick="showPage('positions');toggleMobile()" data-mob="positions">Software &amp; Tutorials</button>
+  <button onclick="showPage('tools');toggleMobile()" data-mob="tools">Scientific Tools</button>
+  <button onclick="showPage('resources');toggleMobile()" data-mob="resources">Resources</button>
+  <button onclick="showPage('team');toggleMobile()" data-mob="team">People &amp; Collaborations</button>
   <button onclick="showPage('contact');toggleMobile()" data-mob="contact">Contact</button>
 </div>
 
@@ -318,7 +320,7 @@
         <button class="btn-primary" onclick="showPage('publications')">Publications &amp; Preprints</button>
         <a class="btn-outline cv-btn" href="AAM.pdf" target="_blank" rel="noopener">⤓ Download CV</a>
       </div>
-      <div class="news-pill" id="newsPill"><!--baked:newsPill--><span class="news-tag">Latest</span><span class="news-track"><a class="news-item is-on" href="#publications" data-go="publications"><span class="news-date">Oct 2026</span> <span class="news-text">Poster at Frontiers of Physical Chemistry (FPC 2026), SNBNCBS</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="#about" data-go="about" aria-hidden="true" tabindex="-1"><span class="news-date">Sep 2026</span> <span class="news-text">Best Poster Award at IEM Gurukul Campus</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="https://doi.org/10.1021/acs.jpcb.6c03238" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><span class="news-date">Aug 2026</span> <span class="news-text">First-author paper published in J. Phys. Chem. B</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="#about" data-go="about" aria-hidden="true" tabindex="-1"><span class="news-date">Mar 2026</span> <span class="news-text">Oral talk at BOSE FEST 2026</span> <span class="news-arrow" aria-hidden="true">→</span></a></span><!--/baked--></div>
+      <div class="news-pill" id="newsPill"><!--baked:newsPill--><span class="news-tag">Latest</span><span class="news-track"><a class="news-item is-on" href="#tools" data-go="tools"><span class="news-date">Dec 2026</span> <span class="news-text">New Scientific Tools page: 5 free web apps for MD and figures</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="#publications" data-go="publications" aria-hidden="true" tabindex="-1"><span class="news-date">Oct 2026</span> <span class="news-text">Poster at Frontier of Physical Chemistry (FPC 2026), SNBNCBS</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="#about" data-go="about" aria-hidden="true" tabindex="-1"><span class="news-date">Sep 2026</span> <span class="news-text">Best Poster Award at IEM, Gurukul Campus</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="https://doi.org/10.1021/acs.jpcb.6c03238" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><span class="news-date">Aug 2026</span> <span class="news-text">First-author paper published in J. Phys. Chem. B</span> <span class="news-arrow" aria-hidden="true">→</span></a><a class="news-item" href="#about" data-go="about" aria-hidden="true" tabindex="-1"><span class="news-date">Mar 2026</span> <span class="news-text">Oral talk at BOSE FEST 2026</span> <span class="news-arrow" aria-hidden="true">→</span></a></span><!--/baked--></div>
     </div>
 
     <div class="home-photo-card">
@@ -331,7 +333,6 @@
     </div>
   </div>
 
-  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
 </div>
 
 <!-- ================= SECTION: ABOUT ================= -->
@@ -529,7 +530,7 @@
         <div class="award-year">2026</div><div class="award-type">Award</div>
       </div>
       <div class="award-title">Best Poster Award</div>
-      <div class="award-description">Frontier Research in Basic Sciences &amp; Development of Advanced Technologies in India, IEM Gurukul Campus — for work on inhibiting tryptophan self-assembly.</div>
+      <div class="award-description">Awarded at Frontier Research in Basic Sciences and Development of Advanced Technologies in India (IEM, Gurukul Campus) for work on inhibiting tryptophan self-assembly.</div>
     </div>
 
     <div class="glass-card award-card">
@@ -569,7 +570,7 @@
         <div class="conference-heading">
           <div class="conference-type">Poster Presentation</div>
           
-          <div class="conference-event">Frontier of Physical Chemistry, 2026</div>
+          <div class="conference-event">Frontier of Physical Chemistry (FPC 2026)</div>
         </div>
       </div>
       <div class="conference-title">Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds</div>
@@ -590,7 +591,7 @@
           <div class="award-badge">
             <span class="trophy">🏆</span> Best Poster Award
           </div>
-          <div class="conference-event">Frontier Research in Basic Sciences &amp; Advanced Technologies in India</div>
+          <div class="conference-event">Frontier Research in Basic Sciences and Development of Advanced Technologies in India</div>
         </div>
       </div>
       <div class="conference-title">ট্রিপটোফ্যান স্ব-সংযোজন প্রতিরোধে বিভিন্ন কার্যকরী গ্রুপের প্রক্রিয়াগত ভূমিকা:অ্যারোম্যাটিক ও নন-অ্যারোম্যাটিক হাইড্রক্সিল-সমৃদ্ধ যৌগের তুলনামূলক অধ্যয়ন (Mechanistic Role of Different Functional Groups in Inhibiting Tryptophan Self-Assembly: Comparison between Aromatic and Nonaromatic Hydroxyl Moiety-Rich Chemical Compounds)</div>
@@ -681,6 +682,50 @@
         </div>
       </div>
     </div>
+
+    <!-- Selected Research: finished projects (question → approach → evidence → outputs) -->
+    <div class="research-section-heading">
+      <div>
+        <div class="research-small-tag">Featured Project</div>
+        <h2 class="research-section-title">Selected <em>Research</em></h2>
+      </div>
+      <p>A finished project in brief: what we asked, what we found, and where it was published.</p>
+    </div>
+
+    <div class="proj-list" id="projectList"><!--baked:projectList-->
+    <article class="glass-card proj-card">
+      <header class="proj-head">
+        <div class="research-small-tag proj-kicker">Published · J. Phys. Chem. B · 2026</div>
+        <h3 class="proj-title">What Stops Tryptophan from Self-Assembling: <span>Aromatic Rings or Hydroxyl Groups?</span></h3>
+      </header>
+      <div class="proj-main">
+        <p class="proj-summary">Tannic acid carries both aromatic rings and hydroxyl groups. Our simulations show the rings do the work: long-lived π–⁠π stacking keeps tryptophan as monomers, while OH-only polyols (sorbitol, mannitol) fall short even at ten molecules per tannic acid.</p>
+        <figure class="proj-figure">
+          <a class="proj-fig-link" href="research_trp_ta.webp" target="_blank" rel="noopener noreferrer" title="Open the full-size figure"><img src="research_trp_ta.webp" alt="Schematic: a tryptophan oligomer meets one of two inhibitors. Tannic acid, which has aromatic rings and OH groups, gives strong inhibition and mostly tryptophan monomers. Polyols, which have OH groups only, give weak inhibition and the oligomers persist." width="1400" height="450" loading="lazy" decoding="async"></a>
+          <figcaption class="proj-zoom-hint">Tap the figure to enlarge it.</figcaption>
+        </figure>
+      </div>
+      <div class="proj-stats" role="list" aria-label="Key results">
+        <div class="proj-stat" role="listitem"><strong>~50% <small>vs</small> ~6%</strong><span>Tryptophan monomers with tannic acid vs without</span></div>
+        <div class="proj-stat" role="listitem"><strong>1.36 ns <small>vs</small> 39 ps</strong><span>π–⁠π stacking vs H-bond lifetime</span></div>
+        <div class="proj-stat" role="listitem"><strong>≈ −4.5 <small>kcal/mol</small></strong><span>Binding well (PMF) for tannic acid only</span></div>
+      </div>
+      <div class="proj-foot">
+        <div class="proj-outputs">
+          <a href="https://doi.org/10.1021/acs.jpcb.6c03238" target="_blank" rel="noopener noreferrer" class="btn-primary">Read the Paper <span aria-hidden="true">↗</span></a>
+          <a href="AAM_FPC2026.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Poster PDF <span aria-hidden="true">↗</span></a>
+          <a href="#about" data-go="about" class="btn-outline">🏆 Best Poster Award <span aria-hidden="true">→</span></a>
+        </div>
+        <details class="proj-more">
+          <summary>How it was done</summary>
+          <div class="proj-more-body">
+            <p>All-atom MD of 24 tryptophan with one tannic acid or 1–⁠10 sorbitol / mannitol molecules, 500 ns × 3 replicas each, plus umbrella-sampling free-energy profiles.</p>
+            <div class="proj-methods"><span>GROMACS 2022.5</span> <span>GAFF + RESP</span> <span>TIP3P water</span> <span>Umbrella sampling + WHAM</span></div>
+            <p class="proj-next"><b>Next step</b> Use the binding well and the π–⁠π lifetime as descriptors to screen new inhibitors by their functional groups.</p>
+          </div>
+        </details>
+      </div>
+    </article><!--/baked--></div>
 
     <!-- Themes Grid -->
     <div class="research-section-heading">
@@ -852,7 +897,7 @@
         </div>
         <div class="pub-bottom">
           <div class="journal-info">
-            <span class="journal-name">Frontiers of Physical Chemistry (FPC 2026)</span>
+            <span class="journal-name">Frontier of Physical Chemistry (FPC 2026)</span>
             <span class="journal-details">SNBNCBS</span>
           </div>
           <div class="pub-actions">
@@ -882,7 +927,7 @@
         </div>
         <div class="pub-bottom">
           <div class="journal-info">
-            <span class="journal-name">Frontier Research in Basic Sciences &amp; Development of Advanced Technologies</span>
+            <span class="journal-name">Frontier Research in Basic Sciences and Development of Advanced Technologies in India</span>
             <span class="journal-details">IEM, Gurukul Campus</span>
           </div>
           <div class="pub-actions">
@@ -903,11 +948,113 @@
   </div>
 </div>
 
+<!-- ================= SECTION: SCIENTIFIC TOOLS (my own web apps) ================= -->
+<div class="page" id="page-tools">
+  <div class="page-header">
+    <p class="section-label">Built by Me</p>
+    <h1 class="page-title">Scientific <em>Tools</em></h1>
+    <p class="page-sub">Free browser apps I built for everyday simulation and figure work: set up MD runs, view structures and trajectories, convert units, and pick colour-blind-safe colours. Nothing to install. The interactive 3D protein views are on the <a href="#research" onclick="showPage('research'); return false;">Research page</a>.</p>
+  </div>
+  <div class="page-body">
+    <div class="positions-grid" id="appGrid"><!--baked:appGrid-->
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">MD Protocol Wizard</h3>
+    <p>
+      <strong>Simulation Set-up for GROMACS &amp; AMBER</strong> <br>
+      Commands and input files for every stage, from a raw PDB through topology, solvation, minimisation, NVT/NPT equilibration and production to analysis. Change one setting and every command, .mdp and mdin file rewrites itself; copy the whole pipeline as one bash script.
+    </p>
+    <a href="MD Protocol Wizard.html" target="_blank" class="btn-outline">Open MD Wizard</a>
+  </div>
+
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">VAMD</h3>
+    <p>
+      <strong>Visual Analysis of Molecular Dynamics</strong> <br>
+      A browser-based structure &amp; trajectory viewer: fetch any PDB ID or load PDB, SDF, MOL2 and XYZ files, view as cartoon, surface or ball-and-stick, play multi-model trajectories, measure distances and export PNGs — no install.
+    </p>
+    <a href="vamd.html" target="_blank" class="btn-outline">Open VAMD</a>
+  </div>
+
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">Scientific Unit Converter</h3>
+    <p>
+      <strong>Unit Conversion for Molecular Dynamics</strong> <br>
+      Everyday MD quantities with exact SI definitions and CODATA 2018 constants: k<sub>B</sub>T at any temperature, box volumes, molecules or ions for a target concentration, and ΔG° ⇄ K<sub>d</sub>.
+    </p>
+    <a href="Scientific Unit Converter.html" target="_blank" class="btn-outline">Open Unit Converter</a>
+  </div>
+
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">VIBGYOR Color Studio</h3>
+    <p>
+      <strong>Step 1 · Pick Your Colours</strong> <br>
+      A colour library for choosing individual colours. Browse every shade in rainbow order, each graded A / B / C for contrast on white, see it as colour-blind and grayscale readers would, then export your picks to matplotlib, VMD, PyMOL, ChimeraX, CSS or JSON.
+    </p>
+    <a href="VIBGYOR.html" target="_blank" class="btn-outline">Open Color Studio</a>
+  </div>
+
+  <div class="glass-card position-card">
+    <span class="pill">Custom Web App</span>
+    <h3 style="margin-top:1rem;">Figure Palette Lab</h3>
+    <p>
+      <strong>Step 2 · Check the Whole Figure</strong> <br>
+      A checker for a finished plot. Give each data series a colour, watch a live figure preview, and let the publication check flag any two series that clash for colour-blind readers and fix them. Adds viridis / cividis-style colormaps for energy and contact maps; export SVG or 600-dpi PNG.
+    </p>
+    <a href="Palette_Lab.html" target="_blank" class="btn-outline">Open Palette Lab</a>
+  </div><!--/baked--></div>
+  </div>
+</div>
+
+<!-- ================= SECTION: RESOURCES (external links) ================= -->
+<div class="page" id="page-resources">
+  <div class="page-header">
+    <p class="section-label">Resources</p>
+    <h1 class="page-title">Software, Tutorials &amp; <em>Databases</em></h1>
+    <p class="page-sub">Hand-picked external links for MD simulation, system setup, analysis, structures and writing, grouped by task.</p>
+  </div>
+  <div class="page-body">
+    <div class="positions-grid" id="resourceGrid"><!--baked:resourceGrid--><h3 class="res-group">MD Engines &amp; Tutorials <span>6</span></h3>
+<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">GROMACS Tutorials</h3><p>Step-by-step molecular dynamics tutorials for beginners and advanced users.</p><a href="http://www.mdtutorials.com/gmx/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">AmberTools Tutorials</h3><p>Amber is a suite of biomolecular simulation programs.</p><a href="https://ambermd.org/tutorials/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">LAMMPS Tutorials</h3><p>Official tutorials, examples, and user guides for molecular dynamics simulations using LAMMPS.</p><a href="https://docs.lammps.org/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">OpenMM Tutorials</h3><p>Step-by-step molecular dynamics tutorials and documentation for beginners and advanced OpenMM users.</p><a href="https://openmm.org/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">GROMACS</span><h3 style="margin-top:1rem;">All GROMACS Versions</h3><p>Official archive containing all released versions of GROMACS.</p><a href="https://ftp.gromacs.org/pub/gromacs/" target="_blank" class="btn-outline">Download</a></div>
+<div class="glass-card position-card"><span class="pill">Coarse-Grained MD</span><h3 style="margin-top:1rem;">MARTINI Tutorials</h3><p>Tutorials and examples for MARTINI coarse-grained simulations.</p><a href="https://cgmartini.nl" target="_blank" class="btn-outline">Open Tutorial</a></div>
+<h3 class="res-group">System Setup &amp; Force Fields <span>7</span></h3>
+<div class="glass-card position-card"><span class="pill">Force Field Generation</span><h3 style="margin-top:1rem;">Force Field</h3><p>Generate topology and parameter files for small molecules using AMBER, OPLS-AA, CHARMM, and GROMOS force fields.</p><a href="https://www.bio2byte.be/acpype/" target="_blank" class="btn-outline">ACPYPE (AMBER)</a><a href="https://ambermd.org/" target="_blank" class="btn-outline">AmberTools</a><a href="https://traken.chem.yale.edu/ligpargen/" target="_blank" class="btn-outline">LigParGen (OPLS-AA)</a><a href="https://academiccharmm.org/" target="_blank" class="btn-outline">CHARMM</a><a href="https://www.charmm-gui.org/?doc=input/ligandrm" target="_blank" class="btn-outline">CHARMM-GUI Ligand Reader</a><a href="https://cgenff.com/" target="_blank" class="btn-outline">CGenFF (CHARMM)</a><a href="https://atb.uq.edu.au/" target="_blank" class="btn-outline">ATB (GROMOS)</a></div>
+<div class="glass-card position-card"><span class="pill">System Preparation</span><h3 style="margin-top:1rem;">Packmol</h3><p>Generate initial configurations for molecular dynamics simulations by packing molecules into simulation boxes using geometric optimization.</p><a href="https://m3g.github.io/packmol/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">Amino Acid Mutation</span><h3 style="margin-top:1rem;">PMX Tutorials</h3><p>Generate hybrid structures and topologies for amino acid mutations and perform alchemical free energy calculations using PMX.</p><a href="https://github.com/deGrootLab/pmx" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">System Builder</span><h3 style="margin-top:1rem;">CHARMM-GUI</h3><p>Web-based platform for preparing simulation-ready biomolecular systems.</p><a href="https://www.charmm-gui.org" target="_blank" class="btn-outline">Open Website</a></div>
+<div class="glass-card position-card"><span class="pill">Nucleic Acids</span><h3 style="margin-top:1rem;">Build DNA/RNA Structures</h3><p>Create custom DNA and RNA PDB structures from user-defined sequences.</p><a href="https://mmb.irbbarcelona.org/NAFlex/" target="_blank" class="btn-outline">NAFlex</a></div>
+<div class="glass-card position-card"><span class="pill">Nucleic Acids</span><h3 style="margin-top:1rem;">DNA Builder</h3><p>Generate canonical DNA structures for simulations and modeling.</p><a href="https://scfbio-iitd.res.in/software/drugdesign/bdna.jsp" target="_blank" class="btn-outline">Open Tool</a></div>
+<div class="glass-card position-card"><span class="pill">Force Fields</span><h3 style="margin-top:1rem;">CHARMM FF for GROMACS</h3><p>Official CHARMM force-field distributions compatible with GROMACS.</p><a href="http://mackerell.umaryland.edu/charmm_ff.shtml#gromacs" target="_blank" class="btn-outline">Download FF</a></div>
+<h3 class="res-group">Analysis, Sampling &amp; Free Energy <span>4</span></h3>
+<div class="glass-card position-card"><span class="pill">Visualization</span><h3 style="margin-top:1rem;">VMD / QwikMD Tutorials</h3><p>Learn molecular visualization, trajectory analysis, and simulation setup.</p><a href="https://www.ks.uiuc.edu/Training/Tutorials/" target="_blank" class="btn-outline">Open Tutorial</a></div>
+<div class="glass-card position-card"><span class="pill">MD Analysis</span><h3 style="margin-top:1rem;">MDAnalysis Tutorials</h3><p>Python module for post-processing, analyzing, and visualizing molecular dynamics trajectories and simulation data.</p><a href="https://www.mdanalysis.org/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">gmx_MMPBSA</span><h3 style="margin-top:1rem;">gmx_MMPBSA Tutorials</h3><p>gmx_MMPBSA is a tool based on AMBER's MMPBSA.py, built to perform end-state free energy calculations with GROMACS files.</p><a href="https://valdes-tresanco-ms.github.io/gmx_MMPBSA/dev/" target="_blank" class="btn-outline">Open Resource</a></div>
+<div class="glass-card position-card"><span class="pill">Enhanced Sampling</span><h3 style="margin-top:1rem;">PLUMED Documentation</h3><p>Comprehensive documentation for collective variables and enhanced sampling methods.</p><a href="https://www.plumed.org/doc-v2.10/user-doc/html/index.html" target="_blank" class="btn-outline">Read Docs</a></div>
+<h3 class="res-group">Structures &amp; Protein Prediction <span>4</span></h3>
+<div class="glass-card position-card"><span class="pill">RCSB Protein Data Bank</span><h3 style="margin-top:1rem;">RCSB PDB</h3><p>Single worldwide archive of structural data of biological macromolecules.</p><a href="https://www.rcsb.org/" target="_blank" class="btn-outline">Open Website</a></div>
+<div class="glass-card position-card"><span class="pill">Protein Structure</span><h3 style="margin-top:1rem;">AlphaFold Database</h3><p>Predicted protein structures generated using AlphaFold.</p><a href="https://alphafold.ebi.ac.uk" target="_blank" class="btn-outline">Browse Database</a></div>
+<div class="glass-card position-card"><span class="pill">Protein Analysis</span><h3 style="margin-top:1rem;">MetaDisorder</h3><p>Predict intrinsically disordered regions in proteins.</p><a href="https://iimcb.genesilico.pl/metadisorder/" target="_blank" class="btn-outline">Run Prediction</a></div>
+<div class="glass-card position-card"><span class="pill">Phase Separation</span><h3 style="margin-top:1rem;">PSPredictor</h3><p>Predict liquid–liquid phase separation propensity of proteins.</p><a href="http://www.pkumdl.cn:8000/PSPredictor/" target="_blank" class="btn-outline">Run Prediction</a></div>
+<h3 class="res-group">Writing &amp; Science News <span>3</span></h3>
+<div class="glass-card position-card"><span class="pill">Chemistry News</span><h3 style="margin-top:1rem;">C&amp;EN</h3><p>Latest news and developments in chemistry and related sciences.</p><a href="https://cen.acs.org" target="_blank" class="btn-outline">Read News</a></div>
+<div class="glass-card position-card"><span class="pill">LaTeX</span><h3 style="margin-top:1rem;">Tables Generator</h3><p>Create publication-quality LaTeX tables online.</p><a href="https://www.tablesgenerator.com" target="_blank" class="btn-outline">Open Tool</a></div>
+<div class="glass-card position-card"><span class="pill">LaTeX</span><h3 style="margin-top:1rem;">Special Characters Guide</h3><p>Reference for LaTeX symbols and special character formatting.</p><a href="https://en.wikibooks.org/wiki/LaTeX/Special_Characters" target="_blank" class="btn-outline">View Guide</a></div><!--/baked--></div>
+  </div>
+</div>
+
 <!-- ================= SECTION: TEAM ================= -->
 <div class="page" id="page-team">
   <div class="page-header">
     <p class="section-label">People</p>
-    <h1 class="page-title">Team &amp; <em>Collaborators</em></h1>
+    <h1 class="page-title">People &amp; <em>Collaborations</em></h1>
+    <p class="page-sub">My PhD supervisor, research mentor and lab colleagues at S. N. Bose National Centre for Basic Sciences, and the researchers I collaborate with.</p>
   </div>
   <div class="page-body">
     <div class="team-grid" id="teamGrid"><!--baked:teamGrid-->
@@ -927,7 +1074,7 @@
         <div class="avatar-ring">
           <div class="avatar-inner"><img src="pic_Ranjit-Sir_git.jpg.webp" alt="Ranjit Biswas" class="profile-pic" loading="lazy" decoding="async"></div>
         </div>
-        <div class="team-role">Principal Investigator</div>
+        <div class="team-role">PhD Supervisor</div>
         <div class="team-name">Prof. Ranjit Biswas</div>
         <div class="team-desc">Professor at S. N. Bose National Centre for Basic Sciences. Research interests span ultrafast spectroscopy, ionic liquids, and biophysical chemistry of complex systems.</div>
         <a href="https://pccplab.yolasite.com" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size:0.72rem; padding:0.55rem 1.2rem;">Lab Website →</a>
@@ -937,7 +1084,7 @@
         <div class="avatar-ring">
           <div class="avatar-inner"><img src="pic_sumansir_git.webp" alt="Suman Chakrabarty" class="profile-pic" loading="lazy" decoding="async"></div>
         </div>
-        <div class="team-role">Mentor</div>
+        <div class="team-role">Research Mentor</div>
         <div class="team-name">Prof. Suman Chakrabarty</div>
         <div class="team-desc">Guiding on research direction and simulation methodology.</div>
         <a href="https://www.teamsuman.org" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size:0.72rem; padding:0.55rem 1.2rem;">Lab Website →</a>
@@ -973,102 +1120,6 @@
         <a href="https://sites.google.com/site/dranirbanbhuniaslab/website-builder" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size:0.72rem; padding:0.55rem 1.2rem;">Lab Website →</a>
       </div><!--/baked--></div>
     </section>
-  </div>
-</div>
-
-<!-- ================= SECTION: RESOURCES ================= -->
-<div class="page" id="page-positions">
-  <div class="page-header">
-    <p class="section-label">Resources</p>
-    <h1 class="page-title">Software &amp; <em>Tutorials</em></h1>
-  </div>
-  <div class="page-body">
-    
-    <!-- MY CUSTOM APP SECTION -->
-<h2 style="margin-bottom: 1.5rem; margin-top: 1rem;">My Applications</h2>
-<div class="positions-grid" id="appGrid" style="margin-bottom: 3rem;"><!--baked:appGrid-->
-  <div class="glass-card position-card">
-    <span class="pill">Custom Web App</span>
-    <h3 style="margin-top:1rem;">MD Protocol Wizard</h3>
-    <p>
-      <strong>Simulation Set-up for GROMACS &amp; AMBER</strong> <br>
-      Commands and input files for every stage, from a raw PDB through topology, solvation, minimisation, NVT/NPT equilibration and production to analysis. Change one setting and every command, .mdp and mdin file rewrites itself; copy the whole pipeline as one bash script.
-    </p>
-    <a href="MD Protocol Wizard.html" target="_blank" class="btn-outline">Open MD Wizard</a>
-  </div>
-
-  <div class="glass-card position-card">
-    <span class="pill">Custom Web App</span>
-    <h3 style="margin-top:1rem;">VAMD</h3>
-    <p>
-      <strong>Visual Analysis of Molecular Dynamics</strong> <br>
-      A browser-based structure &amp; trajectory viewer: fetch any PDB ID or load PDB, SDF, MOL2 and XYZ files, view as cartoon, surface or ball-and-stick, play multi-model trajectories, measure distances and export PNGs — no install.
-    </p>
-    <a href="vamd.html" target="_blank" class="btn-outline">Open VAMD</a>
-  </div>
-
-  <div class="glass-card position-card">
-    <span class="pill">Custom Web App</span>
-    <h3 style="margin-top:1rem;">Scientific Unit Converter</h3>
-    <p>
-      <strong>Unit Conversion for Molecular Dynamics</strong> <br>
-      Everyday MD quantities with exact SI definitions and CODATA 2018 constants: k<sub>B</sub>T at any temperature, box volumes, molecules or ions for a target concentration, and ΔG° ⇄ K<sub>d</sub>.
-    </p>
-    <a href="Scientific Unit Converter.html" target="_blank" class="btn-outline">Open Unit Converter</a>
-  </div>
-
-  <div class="glass-card position-card">
-    <span class="pill">Custom Web App</span>
-    <h3 style="margin-top:1rem;">VIBGYOR Color Studio</h3>
-    <p>
-      <strong>Colour Library for Manuscript Figures</strong> <br>
-      Every colour graded for contrast on white, with colour-blind previews. Build a palette and export it straight to matplotlib, VMD, PyMOL, ChimeraX, CSS or JSON.
-    </p>
-    <a href="VIBGYOR.html" target="_blank" class="btn-outline">Open Color Studio</a>
-  </div>
-
-  <div class="glass-card position-card">
-    <span class="pill">Custom Web App</span>
-    <h3 style="margin-top:1rem;">Figure Palette Lab</h3>
-    <p>
-      <strong>Colour-blind-safe Palettes for Figures</strong> <br>
-      One colour per data series, checked for normal and colour-blind readers, plus viridis / cividis-style colormaps for energy and contact maps. Export the figure as SVG or 600-dpi PNG.
-    </p>
-    <a href="Palette_Lab.html" target="_blank" class="btn-outline">Open Palette Lab</a>
-  </div><!--/baked--></div>
-
-     
-    <!-- EXTERNAL RESOURCES SECTION -->
-    <h2 style="margin-bottom: 1.5rem;">External Software &amp; Tools</h2>
-    <div class="positions-grid" id="resourceGrid"><!--baked:resourceGrid--><h3 class="res-group">MD Engines &amp; Tutorials <span>6</span></h3>
-<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">GROMACS Tutorials</h3><p>Step-by-step molecular dynamics tutorials for beginners and advanced users.</p><a href="http://www.mdtutorials.com/gmx/" target="_blank" class="btn-outline">Open Resource</a></div>
-<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">AmberTools Tutorials</h3><p>Amber is a suite of biomolecular simulation programs.</p><a href="https://ambermd.org/tutorials/" target="_blank" class="btn-outline">Open Resource</a></div>
-<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">LAMMPS Tutorials</h3><p>Official tutorials, examples, and user guides for molecular dynamics simulations using LAMMPS.</p><a href="https://docs.lammps.org/" target="_blank" class="btn-outline">Open Resource</a></div>
-<div class="glass-card position-card"><span class="pill">MD Simulations</span><h3 style="margin-top:1rem;">OpenMM Tutorials</h3><p>Step-by-step molecular dynamics tutorials and documentation for beginners and advanced OpenMM users.</p><a href="https://openmm.org/" target="_blank" class="btn-outline">Open Resource</a></div>
-<div class="glass-card position-card"><span class="pill">GROMACS</span><h3 style="margin-top:1rem;">All GROMACS Versions</h3><p>Official archive containing all released versions of GROMACS.</p><a href="https://ftp.gromacs.org/pub/gromacs/" target="_blank" class="btn-outline">Download</a></div>
-<div class="glass-card position-card"><span class="pill">Coarse-Grained MD</span><h3 style="margin-top:1rem;">MARTINI Tutorials</h3><p>Tutorials and examples for MARTINI coarse-grained simulations.</p><a href="https://cgmartini.nl" target="_blank" class="btn-outline">Open Tutorial</a></div>
-<h3 class="res-group">System Setup &amp; Force Fields <span>7</span></h3>
-<div class="glass-card position-card"><span class="pill">Force Field Generation</span><h3 style="margin-top:1rem;">Force Field</h3><p>Generate topology and parameter files for small molecules using AMBER, OPLS-AA, CHARMM, and GROMOS force fields.</p><a href="https://www.bio2byte.be/acpype/" target="_blank" class="btn-outline">ACPYPE (AMBER)</a><a href="https://ambermd.org/" target="_blank" class="btn-outline">AmberTools</a><a href="https://traken.chem.yale.edu/ligpargen/" target="_blank" class="btn-outline">LigParGen (OPLS-AA)</a><a href="https://academiccharmm.org/" target="_blank" class="btn-outline">CHARMM</a><a href="https://www.charmm-gui.org/?doc=input/ligandrm" target="_blank" class="btn-outline">CHARMM-GUI Ligand Reader</a><a href="https://cgenff.com/" target="_blank" class="btn-outline">CGenFF (CHARMM)</a><a href="https://atb.uq.edu.au/" target="_blank" class="btn-outline">ATB (GROMOS)</a></div>
-<div class="glass-card position-card"><span class="pill">System Preparation</span><h3 style="margin-top:1rem;">Packmol</h3><p>Generate initial configurations for molecular dynamics simulations by packing molecules into simulation boxes using geometric optimization.</p><a href="https://m3g.github.io/packmol/" target="_blank" class="btn-outline">Open Resource</a></div>
-<div class="glass-card position-card"><span class="pill">Amino Acid Mutation</span><h3 style="margin-top:1rem;">PMX Tutorials</h3><p>Generate hybrid structures and topologies for amino acid mutations and perform alchemical free energy calculations using PMX.</p><a href="https://github.com/deGrootLab/pmx" target="_blank" class="btn-outline">Open Resource</a></div>
-<div class="glass-card position-card"><span class="pill">System Builder</span><h3 style="margin-top:1rem;">CHARMM-GUI</h3><p>Web-based platform for preparing simulation-ready biomolecular systems.</p><a href="https://www.charmm-gui.org" target="_blank" class="btn-outline">Open Website</a></div>
-<div class="glass-card position-card"><span class="pill">Nucleic Acids</span><h3 style="margin-top:1rem;">Build DNA/RNA Structures</h3><p>Create custom DNA and RNA PDB structures from user-defined sequences.</p><a href="https://mmb.irbbarcelona.org/NAFlex/" target="_blank" class="btn-outline">NAFlex</a></div>
-<div class="glass-card position-card"><span class="pill">Nucleic Acids</span><h3 style="margin-top:1rem;">DNA Builder</h3><p>Generate canonical DNA structures for simulations and modeling.</p><a href="https://scfbio-iitd.res.in/software/drugdesign/bdna.jsp" target="_blank" class="btn-outline">Open Tool</a></div>
-<div class="glass-card position-card"><span class="pill">Force Fields</span><h3 style="margin-top:1rem;">CHARMM FF for GROMACS</h3><p>Official CHARMM force-field distributions compatible with GROMACS.</p><a href="http://mackerell.umaryland.edu/charmm_ff.shtml#gromacs" target="_blank" class="btn-outline">Download FF</a></div>
-<h3 class="res-group">Analysis, Sampling &amp; Free Energy <span>4</span></h3>
-<div class="glass-card position-card"><span class="pill">Visualization</span><h3 style="margin-top:1rem;">VMD / QwikMD Tutorials</h3><p>Learn molecular visualization, trajectory analysis, and simulation setup.</p><a href="https://www.ks.uiuc.edu/Training/Tutorials/" target="_blank" class="btn-outline">Open Tutorial</a></div>
-<div class="glass-card position-card"><span class="pill">MD Analysis</span><h3 style="margin-top:1rem;">MDAnalysis Tutorials</h3><p>Python module for post-processing, analyzing, and visualizing molecular dynamics trajectories and simulation data.</p><a href="https://www.mdanalysis.org/" target="_blank" class="btn-outline">Open Resource</a></div>
-<div class="glass-card position-card"><span class="pill">gmx_MMPBSA</span><h3 style="margin-top:1rem;">gmx_MMPBSA Tutorials</h3><p>gmx_MMPBSA is a tool based on AMBER's MMPBSA.py, built to perform end-state free energy calculations with GROMACS files.</p><a href="https://valdes-tresanco-ms.github.io/gmx_MMPBSA/dev/" target="_blank" class="btn-outline">Open Resource</a></div>
-<div class="glass-card position-card"><span class="pill">Enhanced Sampling</span><h3 style="margin-top:1rem;">PLUMED Documentation</h3><p>Comprehensive documentation for collective variables and enhanced sampling methods.</p><a href="https://www.plumed.org/doc-v2.10/user-doc/html/index.html" target="_blank" class="btn-outline">Read Docs</a></div>
-<h3 class="res-group">Structures &amp; Protein Prediction <span>4</span></h3>
-<div class="glass-card position-card"><span class="pill">RCSB Protein Data Bank</span><h3 style="margin-top:1rem;">RCSB PDB</h3><p>Single worldwide archive of structural data of biological macromolecules.</p><a href="https://www.rcsb.org/" target="_blank" class="btn-outline">Open Website</a></div>
-<div class="glass-card position-card"><span class="pill">Protein Structure</span><h3 style="margin-top:1rem;">AlphaFold Database</h3><p>Predicted protein structures generated using AlphaFold.</p><a href="https://alphafold.ebi.ac.uk" target="_blank" class="btn-outline">Browse Database</a></div>
-<div class="glass-card position-card"><span class="pill">Protein Analysis</span><h3 style="margin-top:1rem;">MetaDisorder</h3><p>Predict intrinsically disordered regions in proteins.</p><a href="https://iimcb.genesilico.pl/metadisorder/" target="_blank" class="btn-outline">Run Prediction</a></div>
-<div class="glass-card position-card"><span class="pill">Phase Separation</span><h3 style="margin-top:1rem;">PSPredictor</h3><p>Predict liquid–liquid phase separation propensity of proteins.</p><a href="http://www.pkumdl.cn:8000/PSPredictor/" target="_blank" class="btn-outline">Run Prediction</a></div>
-<h3 class="res-group">Writing &amp; Science News <span>3</span></h3>
-<div class="glass-card position-card"><span class="pill">Chemistry News</span><h3 style="margin-top:1rem;">C&amp;EN</h3><p>Latest news and developments in chemistry and related sciences.</p><a href="https://cen.acs.org" target="_blank" class="btn-outline">Read News</a></div>
-<div class="glass-card position-card"><span class="pill">LaTeX</span><h3 style="margin-top:1rem;">Tables Generator</h3><p>Create publication-quality LaTeX tables online.</p><a href="https://www.tablesgenerator.com" target="_blank" class="btn-outline">Open Tool</a></div>
-<div class="glass-card position-card"><span class="pill">LaTeX</span><h3 style="margin-top:1rem;">Special Characters Guide</h3><p>Reference for LaTeX symbols and special character formatting.</p><a href="https://en.wikibooks.org/wiki/LaTeX/Special_Characters" target="_blank" class="btn-outline">View Guide</a></div><!--/baked--></div>
   </div>
 </div>
 
@@ -1142,6 +1193,9 @@
     </div>
   </div>
 </div>
+
+<!-- Home "Scroll" hint: pinned to the bottom of the screen, shown only on Home while there is more below (app.js) -->
+<button type="button" class="scroll-hint is-gone" aria-label="Scroll down to more"><span>Scroll</span><div class="scroll-line"></div></button>
 
 <!-- ================= GLOBAL FOOTER ================= -->
 <footer>

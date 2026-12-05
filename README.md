@@ -13,10 +13,11 @@ how peptides and proteins aggregate (amyloid self-assembly) and how small molecu
 |---|---|
 | **Home** | Research summary, latest news, CV download |
 | **About** | Background, education, awards, fellowships and conferences |
-| **Research** | Research themes and a live 3D protein viewer (3Dmol.js) |
+| **Research** | Research themes, a featured project summary and live 3D protein views (3Dmol.js) |
 | **Publications** | Journal articles, preprints and conference posters, with one-click APA / BibTeX citations |
-| **People** | Supervisor, mentors, lab members and collaborators |
-| **Software & Tutorials** | My own web apps and a curated list of MD resources |
+| **Scientific Tools** | My own free web apps for MD set-up, structure viewing, unit conversion and figure colours |
+| **Resources** | A curated list of MD software, tutorials and databases, grouped by task |
+| **People & Collaborations** | PhD supervisor, research mentor, lab members and collaborators |
 | **Contact** | Address, email and profiles |
 
 ## Web apps

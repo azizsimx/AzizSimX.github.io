@@ -138,6 +138,48 @@ const T = {
       <div class="research-keywords">${r.tags.map(t => `<span class="research-tag">${t}</span>`).join('')}</div>
     </div>`,
 
+  project: p => {
+    // keep "TA–TRP", "π–π", "1–10" on one line (a word joiner after the dash stops the line break there)
+    const nb = t => String(t || '').replace(/(\S)–(?=\S)/g, '$1–\u2060');
+    const out = (p.outputs || []).map(([label, url], i) => {
+      const cls = i ? 'btn-outline' : 'btn-primary';
+      return url.charAt(0) === '#'
+        ? `<a href="${url}" data-go="${url.slice(1)}" class="${cls}">${label} <span aria-hidden="true">→</span></a>`
+        : `<a href="${url}" ${EXT} class="${cls}">${label} <span aria-hidden="true">↗</span></a>`;
+    }).join('\n          ');
+    const more = p.method || (p.methods && p.methods.length) || p.next;
+    return `
+    <article class="glass-card proj-card">
+      <header class="proj-head">
+        ${p.kicker ? `<div class="research-small-tag proj-kicker">${p.kicker}</div>` : ''}
+        <h3 class="proj-title">${p.title}</h3>
+      </header>
+      <div class="proj-main${p.figure ? '' : ' no-fig'}">${p.summary ? `
+        <p class="proj-summary">${nb(p.summary)}</p>` : ''}${p.figure ? `
+        <figure class="proj-figure">
+          <a class="proj-fig-link" href="${p.figure}" ${EXT} title="Open the full-size figure"><img src="${p.figure}" alt="${p.figureAlt || ''}"${p.figureW ? ` width="${p.figureW}" height="${p.figureH}"` : ''} loading="lazy" decoding="async"></a>
+          <figcaption class="proj-zoom-hint">Tap the figure to enlarge it.</figcaption>
+        </figure>` : ''}
+      </div>${p.stats && p.stats.length ? `
+      <div class="proj-stats" role="list" aria-label="Key results">${p.stats.map(([v, l]) => `
+        <div class="proj-stat" role="listitem"><strong>${v}</strong><span>${nb(l)}</span></div>`).join('')}
+      </div>` : ''}
+      <div class="proj-foot">${out ? `
+        <div class="proj-outputs">
+          ${out}
+        </div>` : ''}${more ? `
+        <details class="proj-more">
+          <summary>How it was done</summary>
+          <div class="proj-more-body">${p.method ? `
+            <p>${nb(p.method)}</p>` : ''}${p.methods && p.methods.length ? `
+            <div class="proj-methods">${p.methods.map(m => `<span>${m}</span>`).join(' ')}</div>` : ''}${p.next ? `
+            <p class="proj-next"><b>Next step</b> ${nb(p.next)}</p>` : ''}
+          </div>
+        </details>` : ''}
+      </div>
+    </article>`;
+  },
+
   tool: t =>
     `<div class="tool-chip"><span class="tool-symbol${t.small ? ' code-symbol' : ''}">${t.svg ? svg24(t.svg) : t.symbol}</span><span class="tool-info"><strong>${t.name}</strong><small>${t.info}</small></span></div>`,
 
@@ -271,6 +313,7 @@ function renderSite() {
   fill('educationList', SITE.education, T.education);
   fill('awardList', SITE.awards, T.award);
   fill('conferenceList', SITE.conferences, T.conference);
+  fill('projectList', SITE.projects || [], T.project);
   fill('researchGrid', SITE.research, T.research);
   fill('toolsGrid', SITE.tools, T.tool);
   fill('teamGrid', SITE.team, T.team);
@@ -295,11 +338,17 @@ function renderSite() {
   if (pubs) pubs.outerHTML = spaceBr(SITE.publications.map(T.publication).join('\n'));
 }
 renderSite();
+// Buttons on the Selected Research card that point to another page of this site open it in place
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('#projectList a[data-go]');
+  if (a) { e.preventDefault(); showPage(a.getAttribute('data-go')); }
+});
 
 /* ---------------- 4. Site behaviour (your original script, unchanged) ---------------- */
-const PAGES = ['home','about','research','publications','team','positions','contact'];
-// Old links to #collaborators open the People page (Team & Collaborators) at its collaborators section
-const PAGE_ALIASES = { collaborators: 'team' };
+const PAGES = ['home','about','research','publications','tools','resources','team','contact'];
+// Old links keep working: #collaborators opens the People page at its collaborators section, and the former
+// "Software & Tutorials" page (#positions) now opens Scientific Tools (the external links are on Resources)
+const PAGE_ALIASES = { collaborators: 'team', positions: 'tools' };
 let mobileOpen = false;
 
 // Page Navigation Logic
@@ -325,6 +374,7 @@ function showPage(id, mode) {
   if (mode === 'replace') history.replaceState(null, '', '#' + id);
   else if (mode !== 'history' && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
   updateNavIndicator();
+  setTimeout(updateScrollHint, 60);
   if (id === 'research') {
     if (viewerState === 'error') viewerState = 'idle'; // retry automatically on each visit
     initSlides();
@@ -828,6 +878,8 @@ function bindMessage(text, retry) {
   const mount = document.getElementById('bind-mount');
   if (!mount) return;
   mount.innerHTML = '';
+  // a "Try again" button can't sit inside role="img" (screen readers would skip it), so the role is dropped while it shows
+  if (retry) mount.removeAttribute('role'); else mount.setAttribute('role', 'img');
   const box = document.createElement('div');
   box.className = 'viewer-loading';
   box.textContent = text;
@@ -862,6 +914,7 @@ async function startBinding() {
     const [, pdb] = await Promise.all([load3Dmol(), fetchFirstPdb(BIND_PDB_SOURCES, BIND_PDB_ID)]);
     const mount = document.getElementById('bind-mount');
     mount.innerHTML = '';
+    mount.setAttribute('role', 'img');
     bindScene = createBindingScene(mount, pdb, { isDark: isDarkTheme, stageColor: viewerStageColor, still: prefersReducedMotion,
       fps: isPhoneStill() ? 24 : 30, distance: 14, span: 0.42, midY: 0.29,
       compact: () => mount.clientWidth < 460 });
@@ -938,6 +991,36 @@ function initSlides() {
   if (!prefersReducedMotion()) { slidesAutoplay = true; root.classList.add('autoplay'); }
   setSlide(0, false);
 }
+
+// ---------- Home "Scroll" hint ----------
+// Pinned to the bottom of the screen on arrival (desktop), only while there is more below;
+// fades out once the visitor scrolls; a click glides down to the buttons.
+function updateScrollHint() {
+  const hint = document.querySelector('.scroll-hint');
+  if (!hint) return;
+  {
+    const home = document.getElementById('page-home');
+    const moreBelow = home && home.classList.contains('active') && document.documentElement.scrollHeight - innerHeight > 80;
+    const cta = document.querySelector('.home-cta');
+    let ctaBottom = 0; // layout position, ignoring the buttons' slide-in animation
+    for (let el = cta; el; el = el.offsetParent) ctaBottom += el.offsetTop;
+    const buttonsInView = !!cta && ctaBottom + cta.offsetHeight - scrollY <= innerHeight - 8; // big screens: nothing hidden that matters
+    hint.classList.toggle('is-gone', !moreBelow || buttonsInView || scrollY > 40);
+  }
+}
+(function scrollHint() {
+  const hint = document.querySelector('.scroll-hint');
+  if (!hint) return;
+  const update = updateScrollHint;
+  hint.addEventListener('click', () => {
+    const target = document.querySelector('.home-cta') || document.getElementById('newsPill');
+    if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+  });
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  addEventListener('load', update);
+  update();
+})();
 
 // Publication Filtering Logic
 function setupPublicationFilters() {
