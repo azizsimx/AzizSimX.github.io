@@ -55,7 +55,89 @@ function citeFor(p) {
 }
 
 /* ---------------- 2. Card templates (one per kind of card) ---------------- */
+// small line icons for the Home "Selected work" list
+const LINE = {
+  paper:   '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  flask:   '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.4-1.2-1.6-1.2-2.8 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/>',
+  cube:    '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  chart:   '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-5 3 3 5-7"/>',
+  store:   '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9c0 1.4 1.1 2.5 2.5 2.5S9 10.4 9 9c0 1.4 1.1 2.5 2.5 2.5h1C13.9 11.5 15 10.4 15 9c0 1.4 1.1 2.5 2.5 2.5S20 10.4 20 9"/><path d="M5.5 11.5V20h13v-8.5M10 20v-4.5h4V20"/>'
+};
+const lineIcon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LINE[n] || LINE.paper}</svg>`;
+const isInternal = url => url.charAt(0) === '#';
+const linkAttrs = url => isInternal(url) ? `href="${url}" data-go="${url.slice(1)}"` : `href="${encodeURI(url).replace(/%25/g, '%')}"${/^https?:/.test(url) ? ' ' + EXT : ''}`;
+
+// pictures for the "What I do" cards (drawn here, so they follow the light / dark theme)
+const ART = {
+  aggregation: () => `<svg class="wid-svg" viewBox="0 0 360 240" role="img" aria-label="Drawing: single peptide strands drift together into an aggregate, while a small inhibitor molecule caps it">
+      <defs><linearGradient id="gStrand" x1="0" x2="1"><stop offset="0" stop-color="var(--g-a1)"/><stop offset="1" stop-color="var(--g-a2)"/></linearGradient></defs>
+      <g class="wid-float f1"><rect x="18" y="34" width="86" height="16" rx="8" fill="url(#gStrand)" opacity=".85" transform="rotate(-14 61 42)"/></g>
+      <g class="wid-float f2"><rect x="40" y="170" width="78" height="16" rx="8" fill="url(#gStrand)" opacity=".7" transform="rotate(18 79 178)"/></g>
+      <g class="wid-float f3"><rect x="226" y="34" width="80" height="16" rx="8" fill="url(#gStrand)" opacity=".75" transform="rotate(12 266 42)"/></g>
+      <g class="wid-stack">${[0, 1, 2, 3, 4].map(i => `<rect x="${150 - i * 3}" y="${78 + i * 22}" width="${118 + i * 6}" height="14" rx="7" fill="url(#gStrand)" opacity="${0.95 - i * 0.08}"/>`).join('')}
+        ${[0, 1, 2, 3].map(i => `<line x1="${170 + i * 26}" y1="92" x2="${170 + i * 26}" y2="166" stroke="var(--g-line)" stroke-width="1.4" stroke-dasharray="3 4"/>`).join('')}</g>
+      <g class="wid-float f4"><polygon points="300,170 314,178 314,194 300,202 286,194 286,178" fill="none" stroke="var(--g-a3)" stroke-width="3"/><circle cx="300" cy="186" r="3.5" fill="var(--g-a3)"/></g>
+      <text x="196" y="226" text-anchor="middle" class="wid-cap">peptides → aggregate</text><text x="300" y="226" text-anchor="middle" class="wid-cap" dx="18">inhibitor</text>
+    </svg>`,
+  pmf: () => `<svg class="wid-svg" viewBox="0 0 360 240" role="img" aria-label="Free-energy profile: tannic acid shows a binding well of about minus 4.5 kilocalories per mole; polyols show an almost flat curve">
+      <line x1="44" y1="24" x2="44" y2="196" stroke="var(--g-axis)" stroke-width="1.5"/><line x1="44" y1="196" x2="340" y2="196" stroke="var(--g-axis)" stroke-width="1.5"/>
+      <line x1="44" y1="78" x2="340" y2="78" stroke="var(--g-line)" stroke-dasharray="4 5"/>
+      <text x="20" y="110" class="wid-cap" transform="rotate(-90 20 110)" text-anchor="middle">PMF</text><text x="192" y="222" class="wid-cap" text-anchor="middle">distance ξ</text>
+      <path d="M52 34 C70 160, 92 172, 116 172 C142 172, 160 104, 200 86 C240 74, 290 78, 336 78" fill="none" stroke="var(--g-a1)" stroke-width="3.2" stroke-linecap="round" class="wid-draw"/>
+      <path d="M52 40 C70 92, 92 86, 120 84 C160 82, 250 80, 336 79" fill="none" stroke="var(--g-muted)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 6"/>
+      <circle cx="116" cy="172" r="5" fill="var(--g-a1)"/><text x="128" y="186" class="wid-val">≈ −4.5 kcal/mol</text>
+      <rect x="228" y="118" width="12" height="3" rx="1.5" fill="var(--g-a1)"/><text x="246" y="123" class="wid-cap">tannic acid</text>
+      <rect x="228" y="138" width="12" height="3" rx="1.5" fill="var(--g-muted)"/><text x="246" y="143" class="wid-cap">polyols</text>
+    </svg>`,
+  ml: () => `<svg class="wid-svg" viewBox="0 0 360 240" role="img" aria-label="Drawing: a molecule's features feed a small neural network that predicts how strongly it inhibits aggregation">
+      <g class="wid-float f1"><polygon points="40,96 58,86 76,96 76,116 58,126 40,116" fill="none" stroke="var(--g-a3)" stroke-width="3"/><circle cx="58" cy="106" r="4" fill="var(--g-a3)"/></g>
+      ${[[120, [60, 106, 152]], [200, [40, 82, 124, 166]], [280, [84, 128]]].map(([x, ys], li, L) => ys.map(y => (L[li + 1] ? L[li + 1][1].map(y2 => `<line x1="${x}" y1="${y}" x2="${L[li + 1][0]}" y2="${y2}" stroke="var(--g-line2)" stroke-width="1.3"/>`).join('') : '')).join('')).join('')}
+      ${[60, 106, 152].map(y => `<line x1="80" y1="106" x2="120" y2="${y}" stroke="var(--g-line2)" stroke-width="1.3"/>`).join('')}
+      ${[[120, [60, 106, 152], 'var(--g-a1)'], [200, [40, 82, 124, 166], 'var(--g-a2)'], [280, [84, 128], 'var(--g-a3)']].map(([x, ys, c]) => ys.map((y, k) => `<circle class="wid-node" style="--k:${k}" cx="${x}" cy="${y}" r="9" fill="var(--g-card)" stroke="${c}" stroke-width="3"/>`).join('')).join('')}
+      <text x="58" y="148" text-anchor="middle" class="wid-cap">molecule</text><text x="200" y="198" text-anchor="middle" class="wid-cap">model</text>
+      <text x="300" y="90" class="wid-val">ΔG</text><text x="300" y="134" class="wid-val">inhibitor ✓</text>
+    </svg>`
+};
+
 const T = {
+  hero: h => `
+      <div class="hero-text">
+        <p class="eyebrow">${h.eyebrow}</p>
+        <h1 class="home-title">${h.title}</h1>
+        <h2 class="home-name">${h.name}</h2>
+        <p class="home-desc">${h.desc}</p>
+        <div class="hero-m2m" data-m2m-slot></div>
+        <div class="home-cta">${(h.buttons || []).map(([l, u]) => `
+          <a ${linkAttrs(u)} class="btn-primary">${l}</a>`).join('')}${h.cv ? `
+          <a class="btn-outline cv-btn" ${linkAttrs(h.cv[1])} target="_blank" rel="noopener">${h.cv[0]}</a>` : ''}
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-photo"><img src="${h.photo}" alt="Abdul Aziz Mandal" width="900" height="952" fetchpriority="high" decoding="async"></div>
+        <div class="home-info-chips">${(h.chips || []).map(c => `
+          <div class="chip"><div class="chip-dot"></div>${c}</div>`).join('')}
+        </div>
+      </div>`,
+  highlight: ([v, l]) => `<div class="hero-stat"><strong>${v}</strong><span>${l}</span></div>`,
+  featured: f => `
+        <a class="sw-row" ${linkAttrs(f.link)}>
+          <span class="sw-icon">${lineIcon(f.icon)}</span>
+          <span class="sw-title">${f.title}</span>
+          <span class="sw-desc">${f.desc}</span>
+          <span class="sw-thumb"><img src="${f.thumb}" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+          <span class="sw-arrow" aria-hidden="true">↗</span>
+        </a>`,
+  whatIDo: (w, i) => `
+        <article class="wid-card" style="--i:${i}">
+          <span class="wid-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <div class="wid-copy">
+            <p class="wid-kicker">${String(i + 1).padStart(2, '0')} · ${w.kicker}</p>
+            <h3>${w.title}</h3>
+            <ul>${w.points.map(pt => `<li>${pt}</li>`).join('')}</ul>
+          </div>
+          <div class="wid-art">${(ART[w.art] || (() => ''))()}</div>
+        </article>`,
   social: (s, size, cls) =>
     `<a href="${s.url}" ${EXT}${cls ? ` class="${cls}"` : ''} aria-label="${s.label}">${icon(s.icon, s.icon === 'x' ? size - 1 : size)}</a>`,
 
@@ -307,6 +389,14 @@ function fill(id, items, template, joiner = '\n') {
   if (el) el.innerHTML = spaceBr(items.map(template).join(joiner));
 }
 function renderSite() {
+  // Home (new layout)
+  const hero = document.getElementById('homeHero');
+  if (hero && SITE.hero) hero.innerHTML = spaceBr(T.hero(SITE.hero));
+  fill('heroStats', SITE.highlights || [], T.highlight);
+  fill('featuredList', SITE.featured || [], T.featured);
+  fill('homeSocial', SITE.social, s => T.social(s, 18, 'sw-social'));
+  const wid = document.getElementById('whatIDoList');
+  if (wid) wid.innerHTML = spaceBr((SITE.whatIDo || []).map(T.whatIDo).join('\n'));
   fill('aboutSocial', SITE.social.filter(s => !s.contactOnly), s => T.social(s, 21));
   fill('snapshotGrid', SITE.snapshots, T.snapshot);
   fill('interestList', SITE.interests, T.interest);
@@ -338,9 +428,14 @@ function renderSite() {
   if (pubs) pubs.outerHTML = spaceBr(SITE.publications.map(T.publication).join('\n'));
 }
 renderSite();
+// the MD → ML animation lives in the third "What I do" card
+(function () {
+  const slot = document.querySelector('[data-m2m-slot]'), card = document.querySelector('.m2m-holder .m2m-card');
+  if (slot && card) { slot.appendChild(card); document.querySelector('.m2m-holder').remove(); }
+})();
 // Buttons on the Selected Research card that point to another page of this site open it in place
 document.addEventListener('click', e => {
-  const a = e.target.closest && e.target.closest('#projectList a[data-go]');
+  const a = e.target.closest && e.target.closest('a[data-go]:not(.news-item)');
   if (a) { e.preventDefault(); showPage(a.getAttribute('data-go')); }
 });
 

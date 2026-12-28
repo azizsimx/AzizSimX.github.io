@@ -493,4 +493,9 @@ html[data-theme="light"] .proj-next b{ color:#a21caf; }
   .proj-outputs a{ flex:1 1 auto; justify-content:center; } }
 @media (prefers-reduced-motion:reduce){ .proj-more > summary::after{ transition:none; } }
 
+/* ---------- 26. Home animation header: full words on wide screens, short "MD → ML" on phones ---------- */
+.m2m-head .m2m-tag{ display:none; }
+.m2m-head > span:first-child{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+@media (max-width:520px){ .m2m-head .m2m-tag{ display:inline; } }
+
 /* ===== end future.css ===== */

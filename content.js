@@ -11,6 +11,59 @@ const SITE = {
 
   me: 'Abdul Aziz Mandal',           // your name is auto-bolded in publication author lists
 
+  /* =================== HOME PAGE =================== */
+  // The big introduction at the top of the Home page (your original Home text)
+  hero: {
+    eyebrow: 'Computational (Bio)physical Chemistry · SNBNCBS · Est. 2023',
+    title: 'Decode Life <br>at the <br>Molecular Level',
+    name: 'Abdul Aziz Mandal — Research Scholar',
+    desc: 'Working at the intersection of computational (bio)physical chemistry, biophysics and machine learning (ML) to unravel molecular aggregation pathways and interactions in complex biological systems at S. N. Bose National Centre for Basic Sciences, Kolkata.',
+    buttons: [ ['About Me', '#about'], ['Explore Research', '#research'], ['Publications &amp; Preprints', '#publications'] ],   // [label, link]
+    cv: ['⤓ Download CV', 'AAM.pdf'],
+    chips: [ 'PhD Scholar, S. N. Bose National Centre for Basic Sciences', 'Kolkata, India', 'MD Simulation · ML · Enhanced Sampling' ],   // under the photo
+    photo: 'aziz_cutout.webp'                            // photo with a see-through background
+  },
+
+  // The row of key facts at the bottom of the introduction: [big value, small label]
+  highlights: [
+    ['JPCB 2026',   'First-author paper'],
+    ['Best Poster', 'Award · 2026'],
+    ['3',           'Talks & posters'],
+    ['6',           'Free apps & tools']
+  ],
+
+  // "Selected work": a short list of your best work, each with a picture (480 × 300) and a link
+  // icon: paper | store | flask | palette | cube | chart · link: a page of this site (#research …) or a web address
+  featured: [
+    { icon: 'paper',   title: 'Tryptophan Self-Assembly', thumb: 'thumb_trp.webp',
+      desc: 'Why aromatic rings, not hydroxyl groups, make tannic acid a strong inhibitor. Published in J. Phys. Chem. B.', link: '#research' },
+    { icon: 'store',   title: 'DMG Store', thumb: 'thumb_dmgstore.webp',
+      desc: 'A free app store for the Mac: about 3,900 open-source apps, including GROMACS, PyMOL and MDAnalysis, each installed with one button.', link: 'https://github.com/azizsimx/DMG-Store' },
+    { icon: 'flask',   title: 'MD Protocol Wizard', thumb: 'thumb_mdwizard.webp',
+      desc: 'Every command and input file for a GROMACS or AMBER run, from a raw PDB to analysis.', link: 'MD Protocol Wizard.html' },
+    { icon: 'palette', title: 'Figure Palette Lab', thumb: 'thumb_palette.webp',
+      desc: 'Check a whole figure for colour-blind readers, then export it at 600 dpi.', link: 'Palette_Lab.html' }
+  ],
+
+  // "What I do": the numbered cards that stack as you scroll · art: aggregation | pmf | ml
+  whatIDo: [
+    { kicker: 'Simulation', title: 'Molecular Dynamics of Aggregation', art: 'aggregation', points: [
+      'Atomistic MD of disease-linked peptide and protein aggregation',
+      'How small organic molecules and metal ions modulate self-assembly',
+      'Solvation and water-mediated interactions along aggregation pathways',
+      'GROMACS, AMBER, MDAnalysis and VMD, with analysis in Python' ] },
+    { kicker: 'Mechanism', title: 'Binding &amp; Free Energy', art: 'pmf', points: [
+      'Protein–ligand and inhibitor–peptide interactions',
+      'Free-energy profiles from umbrella sampling and WHAM',
+      'Lifetimes of π–π stacking and hydrogen bonds',
+      'Published: the functional groups that stop tryptophan self-assembly' ] },
+    { kicker: 'Learning', title: 'Machine Learning &amp; Enhanced Sampling', art: 'ml', points: [
+      'Machine-learning-based molecular potentials (DeePMD)',
+      'Metadynamics, replica exchange and OPES with PLUMED',
+      'Simulation descriptors to screen better inhibitors',
+      'Free browser tools that speed up everyday MD work' ] }
+  ],
+
   /* ---------- Social links (About sidebar + Contact page) ---------- */
   // icon: github | linkedin | x | scholar | researchgate | orcid
   // contactOnly: true → shown only on the Contact page
@@ -27,6 +80,7 @@ const SITE = {
   // page: opens a section of this site (home, about, research, publications, tools, resources, team, collaborators, contact)
   // link: opens a web address instead
   news: [
+    { date: 'Dec 2026', text: 'DMG Store: a free Mac app store with about 3,900 open-source apps', link: 'https://github.com/azizsimx/DMG-Store' },
     { date: 'Dec 2026', text: 'New Scientific Tools page: 5 free web apps for MD and figures', page: 'tools' },
     { date: 'Oct 2026', text: 'Poster at Frontier of Physical Chemistry (FPC 2026), SNBNCBS', page: 'publications' },
     { date: 'Sep 2026', text: 'Best Poster Award at IEM, Gurukul Campus', page: 'about' },
