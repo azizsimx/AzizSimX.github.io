@@ -11,11 +11,11 @@ how peptides and proteins aggregate (amyloid self-assembly) and how small molecu
 
 | Page | Contents |
 |---|---|
-| **Home** | Research summary, latest news, CV download |
+| **Home** | Introduction, latest news, key figures, selected work (paper, DMG Store, web apps) and an animated “What I do” overview |
 | **About** | Background, education, awards, fellowships and conferences |
 | **Research** | Research themes, a featured project summary and live 3D protein views (3Dmol.js) |
 | **Publications** | Journal articles, preprints and conference posters, with one-click APA / BibTeX citations |
-| **Scientific Tools** | My own free web apps for MD set-up, structure viewing, unit conversion and figure colours |
+| **Scientific Tools** | My own free apps: DMG Store (a Mac app store) and web apps for MD set-up, structure viewing, unit conversion and figure colours |
 | **Resources** | A curated list of MD software, tutorials and databases, grouped by task |
 | **People & Collaborations** | PhD supervisor, research mentor, lab members and collaborators |
 | **Contact** | Address, email and profiles |
@@ -53,11 +53,12 @@ Plain HTML, CSS and JavaScript on GitHub Pages: no framework and no build step.
 
 | File | What it does |
 |---|---|
-| `content.js` | **All the text**: news, publications, education, people, apps, resources. Edit this to update the site. |
+| `content.js` | **All the text**: Home (hero, highlights, selected work, “What I do”), news, publications, education, people, apps, resources. Edit this to update the site. |
 | `index.html` | Page structure, plus a ready-made copy of `content.js` for search engines and AI tools that don't run JavaScript |
 | `app.js` | Builds each section from `content.js`, plus page navigation, citations and filters |
 | `style.css`, `future.css` | The look (dark and light themes) |
 | `future.js` | The animated molecular background |
+| `home.css`, `home.js` | The Home page layout and its effects (stacking cards, animations, counting figures) |
 | `404.html`, `sitemap.xml`, `robots.txt` | Not-found page and files for search engines |
 
 ## License

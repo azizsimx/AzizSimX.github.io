@@ -70,16 +70,22 @@ const linkAttrs = url => isInternal(url) ? `href="${url}" data-go="${url.slice(1
 
 // pictures for the "What I do" cards (drawn here, so they follow the light / dark theme)
 const ART = {
-  aggregation: () => `<svg class="wid-svg" viewBox="0 0 360 240" role="img" aria-label="Drawing: single peptide strands drift together into an aggregate, while a small inhibitor molecule caps it">
-      <defs><linearGradient id="gStrand" x1="0" x2="1"><stop offset="0" stop-color="var(--g-a1)"/><stop offset="1" stop-color="var(--g-a2)"/></linearGradient></defs>
-      <g class="wid-float f1"><rect x="18" y="34" width="86" height="16" rx="8" fill="url(#gStrand)" opacity=".85" transform="rotate(-14 61 42)"/></g>
-      <g class="wid-float f2"><rect x="40" y="170" width="78" height="16" rx="8" fill="url(#gStrand)" opacity=".7" transform="rotate(18 79 178)"/></g>
-      <g class="wid-float f3"><rect x="226" y="34" width="80" height="16" rx="8" fill="url(#gStrand)" opacity=".75" transform="rotate(12 266 42)"/></g>
-      <g class="wid-stack">${[0, 1, 2, 3, 4].map(i => `<rect x="${150 - i * 3}" y="${78 + i * 22}" width="${118 + i * 6}" height="14" rx="7" fill="url(#gStrand)" opacity="${0.95 - i * 0.08}"/>`).join('')}
-        ${[0, 1, 2, 3].map(i => `<line x1="${170 + i * 26}" y1="92" x2="${170 + i * 26}" y2="166" stroke="var(--g-line)" stroke-width="1.4" stroke-dasharray="3 4"/>`).join('')}</g>
-      <g class="wid-float f4"><polygon points="300,170 314,178 314,194 300,202 286,194 286,178" fill="none" stroke="var(--g-a3)" stroke-width="3"/><circle cx="300" cy="186" r="3.5" fill="var(--g-a3)"/></g>
-      <text x="196" y="226" text-anchor="middle" class="wid-cap">peptides → aggregate</text><text x="300" y="226" text-anchor="middle" class="wid-cap" dx="18">inhibitor</text>
-    </svg>`,
+  aggregation: () => {
+    const strand = (cls, y) => `<g class="agg ${cls}"><rect x="150" y="${y}" width="120" height="14" rx="7" fill="url(#gStrand)"/>${[166, 190, 214, 238, 254].map((x, k) => `<circle cx="${x}" cy="${k % 2 ? y + 18 : y - 4}" r="3" fill="var(--g-a2)" opacity=".75"/>`).join('')}</g>`;
+    return `<svg class="wid-svg wid-agg" viewBox="0 0 360 240" role="img" aria-label="Animation: peptide strands dock one by one into a stacked aggregate; an inhibitor then caps the stack and the next strand is turned away">
+      <defs><linearGradient id="gStrand" x1="0" x2="1"><stop offset="0" stop-color="var(--g-a1)"/><stop offset="1" stop-color="var(--g-a2)"/></linearGradient>
+        <radialGradient id="gCap"><stop offset="0" stop-color="var(--g-a3)" stop-opacity=".55"/><stop offset="1" stop-color="var(--g-a3)" stop-opacity="0"/></radialGradient></defs>
+      <line x1="140" y1="186" x2="280" y2="186" stroke="var(--g-line2)" stroke-width="1.5" stroke-dasharray="2 5"/>
+      ${strand('s1', 158)}${strand('s2', 134)}${strand('s3', 110)}
+      <g class="agg-hb hb1">${[172, 200, 228, 252].map(x => `<line x1="${x}" y1="149" x2="${x}" y2="157" stroke="var(--g-a1)" stroke-width="1.6" stroke-dasharray="2 2.5"/>`).join('')}</g>
+      <g class="agg-hb hb2">${[172, 200, 228, 252].map(x => `<line x1="${x}" y1="125" x2="${x}" y2="133" stroke="var(--g-a1)" stroke-width="1.6" stroke-dasharray="2 2.5"/>`).join('')}</g>
+      ${strand('s4', 86)}
+      <g class="agg-cap"><circle cx="210" cy="92" r="24" fill="url(#gCap)" class="agg-glow"/><polygon points="210,79 221,85.5 221,98.5 210,105 199,98.5 199,85.5" fill="var(--g-card)" stroke="var(--g-a3)" stroke-width="3"/><circle cx="210" cy="92" r="3.5" fill="var(--g-a3)"/></g>
+      <g class="agg-x"><line x1="226" y1="58" x2="236" y2="68" stroke="var(--g-a3)" stroke-width="3" stroke-linecap="round"/><line x1="236" y1="58" x2="226" y2="68" stroke="var(--g-a3)" stroke-width="3" stroke-linecap="round"/></g>
+      <text x="210" y="214" text-anchor="middle" class="wid-cap agg-t1">peptides stack into an aggregate</text>
+      <text x="210" y="214" text-anchor="middle" class="wid-cap agg-t2">inhibitor caps it · growth blocked</text>
+    </svg>`;
+  },
   pmf: () => `<svg class="wid-svg" viewBox="0 0 360 240" role="img" aria-label="Free-energy profile: tannic acid shows a binding well of about minus 4.5 kilocalories per mole; polyols show an almost flat curve">
       <line x1="44" y1="24" x2="44" y2="196" stroke="var(--g-axis)" stroke-width="1.5"/><line x1="44" y1="196" x2="340" y2="196" stroke="var(--g-axis)" stroke-width="1.5"/>
       <line x1="44" y1="78" x2="340" y2="78" stroke="var(--g-line)" stroke-dasharray="4 5"/>
@@ -90,14 +96,20 @@ const ART = {
       <rect x="228" y="118" width="12" height="3" rx="1.5" fill="var(--g-a1)"/><text x="246" y="123" class="wid-cap">tannic acid</text>
       <rect x="228" y="138" width="12" height="3" rx="1.5" fill="var(--g-muted)"/><text x="246" y="143" class="wid-cap">polyols</text>
     </svg>`,
-  ml: () => `<svg class="wid-svg" viewBox="0 0 360 240" role="img" aria-label="Drawing: a molecule's features feed a small neural network that predicts how strongly it inhibits aggregation">
-      <g class="wid-float f1"><polygon points="40,96 58,86 76,96 76,116 58,126 40,116" fill="none" stroke="var(--g-a3)" stroke-width="3"/><circle cx="58" cy="106" r="4" fill="var(--g-a3)"/></g>
-      ${[[120, [60, 106, 152]], [200, [40, 82, 124, 166]], [280, [84, 128]]].map(([x, ys], li, L) => ys.map(y => (L[li + 1] ? L[li + 1][1].map(y2 => `<line x1="${x}" y1="${y}" x2="${L[li + 1][0]}" y2="${y2}" stroke="var(--g-line2)" stroke-width="1.3"/>`).join('') : '')).join('')).join('')}
-      ${[60, 106, 152].map(y => `<line x1="80" y1="106" x2="120" y2="${y}" stroke="var(--g-line2)" stroke-width="1.3"/>`).join('')}
-      ${[[120, [60, 106, 152], 'var(--g-a1)'], [200, [40, 82, 124, 166], 'var(--g-a2)'], [280, [84, 128], 'var(--g-a3)']].map(([x, ys, c]) => ys.map((y, k) => `<circle class="wid-node" style="--k:${k}" cx="${x}" cy="${y}" r="9" fill="var(--g-card)" stroke="${c}" stroke-width="3"/>`).join('')).join('')}
-      <text x="58" y="148" text-anchor="middle" class="wid-cap">molecule</text><text x="200" y="198" text-anchor="middle" class="wid-cap">model</text>
-      <text x="300" y="90" class="wid-val">ΔG</text><text x="300" y="134" class="wid-val">inhibitor ✓</text>
-    </svg>`
+  ml: () => {
+    const L = [[112, [66, 120, 174]], [184, [46, 94, 146, 194]], [250, [96, 148]]];
+    const edges = (cls) => [[64, [120]], ...L].map(([x, ys], li, A) => A[li + 1] ? ys.map(y => A[li + 1][1].map(y2 =>
+      `<line class="${cls} l${li}" x1="${x}" y1="${y}" x2="${A[li + 1][0]}" y2="${y2}" pathLength="100"/>`).join('')).join('') : '').join('');
+    return `<svg class="wid-svg wid-ml" viewBox="0 0 360 240" role="img" aria-label="Animation: features of a molecule pass through a small neural network, layer by layer, which then predicts a binding free energy and flags the molecule as an inhibitor">
+      <g class="ml-edges">${edges('ml-e')}</g>
+      <g class="ml-pulses">${edges('ml-p')}</g>
+      <g class="ml-mol"><polygon points="52,104 66,112 66,128 52,136 38,128 38,112" fill="none" stroke="var(--g-a3)" stroke-width="3"/><circle cx="52" cy="120" r="4" fill="var(--g-a3)"/><line x1="66" y1="112" x2="76" y2="106" stroke="var(--g-a3)" stroke-width="2.5"/><line x1="38" y1="128" x2="28" y2="134" stroke="var(--g-a3)" stroke-width="2.5"/></g>
+      ${L.map(([x, ys], li) => ys.map(y => `<circle class="ml-n n${li}" cx="${x}" cy="${y}" r="9" stroke="${['var(--g-a1)', 'var(--g-a2)', 'var(--g-a3)'][li]}"/>`).join('')).join('')}
+      <text x="268" y="101" class="wid-val ml-out o1">ΔG ≈ −4.5</text>
+      <text x="268" y="153" class="wid-val ml-out o2">inhibitor ✓</text>
+      <text x="52" y="160" text-anchor="middle" class="wid-cap">molecule</text><text x="184" y="224" text-anchor="middle" class="wid-cap">model</text><text x="296" y="190" text-anchor="middle" class="wid-cap">prediction</text>
+    </svg>`;
+  }
 };
 
 const T = {
@@ -114,7 +126,7 @@ const T = {
         </div>
       </div>
       <div class="hero-side">
-        <div class="hero-photo"><img src="${h.photo}" alt="Abdul Aziz Mandal" width="900" height="952" fetchpriority="high" decoding="async"></div>
+        <div class="hero-photo"><img src="${h.photo}"${h.photoSet ? ` srcset="${h.photoSet}" sizes="(max-width: 980px) min(80vw, 360px), 520px"` : ''} alt="Abdul Aziz Mandal" width="900" height="952" fetchpriority="high" decoding="async"></div>
         <div class="home-info-chips">${(h.chips || []).map(c => `
           <div class="chip"><div class="chip-dot"></div>${c}</div>`).join('')}
         </div>

@@ -21,7 +21,8 @@ const SITE = {
     buttons: [ ['About Me', '#about'], ['Explore Research', '#research'], ['Publications &amp; Preprints', '#publications'] ],   // [label, link]
     cv: ['⤓ Download CV', 'AAM.pdf'],
     chips: [ 'PhD Scholar, S. N. Bose National Centre for Basic Sciences', 'Kolkata, India', 'MD Simulation · ML · Enhanced Sampling' ],   // under the photo
-    photo: 'aziz_cutout.webp'                            // photo with a see-through background
+    photo: 'aziz_cutout.webp',                           // photo with a see-through background
+    photoSet: 'aziz_cutout_560.webp 560w, aziz_cutout_700.webp 700w, aziz_cutout.webp 900w'   // smaller copies for phones
   },
 
   // The row of key facts at the bottom of the introduction: [big value, small label]
@@ -81,7 +82,7 @@ const SITE = {
   // link: opens a web address instead
   news: [
     { date: 'Dec 2026', text: 'DMG Store: a free Mac app store with about 3,900 open-source apps', link: 'https://github.com/azizsimx/DMG-Store' },
-    { date: 'Dec 2026', text: 'New Scientific Tools page: 5 free web apps for MD and figures', page: 'tools' },
+    { date: 'Dec 2026', text: 'Scientific Tools: DMG Store and 5 free web apps for MD and figures', page: 'tools' },
     { date: 'Oct 2026', text: 'Poster at Frontier of Physical Chemistry (FPC 2026), SNBNCBS', page: 'publications' },
     { date: 'Sep 2026', text: 'Best Poster Award at IEM, Gurukul Campus', page: 'about' },
     { date: 'Aug 2026', text: 'First-author paper published in J. Phys. Chem. B', link: 'https://doi.org/10.1021/acs.jpcb.6c03238' },
