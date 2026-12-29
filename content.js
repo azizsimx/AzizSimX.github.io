@@ -269,6 +269,11 @@ const SITE = {
   /* =================== SOFTWARE & TUTORIALS PAGE =================== */
   myApps: [
 
+    { name: 'DMG Store', tag: 'Mac App · Open Source', icon: 'dmgstore_icon.webp', subtitle: 'A Free App Store for the Mac',
+      desc: 'About 3,900 free apps in one place: press Get and the app is checked and installed in Applications, with updates on one page. It also carries simulation tools such as GROMACS, OpenMM, PyMOL and MDAnalysis. For Apple-silicon Macs with macOS 13 or newer; MIT licence.',
+      url: 'https://github.com/azizsimx/DMG-Store/releases/latest', button: 'Download for Mac',
+      links: [['View on GitHub', 'https://github.com/azizsimx/DMG-Store']] },
+
     { name: 'MD Protocol Wizard', subtitle: 'Simulation Set-up for GROMACS &amp; AMBER',
       desc: 'Commands and input files for every stage, from a raw PDB through topology, solvation, minimisation, NVT/NPT equilibration and production to analysis. Change one setting and every command, .mdp and mdin file rewrites itself; copy the whole pipeline as one bash script.',
       url: 'MD Protocol Wizard.html', button: 'Open MD Wizard' },

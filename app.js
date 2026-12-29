@@ -347,14 +347,16 @@ const T = {
   },
 
   app: a => `
-  <div class="glass-card position-card">
-    <span class="pill">Custom Web App</span>
+  <div class="glass-card position-card${a.icon ? ' has-icon' : ''}">${a.icon ? `
+    <img class="app-icon" src="${a.icon}" alt="" width="56" height="56" loading="lazy" decoding="async">` : ''}
+    <span class="pill">${a.tag || 'Custom Web App'}</span>
     <h3 style="margin-top:1rem;">${a.name}</h3>
     <p>
       <strong>${a.subtitle}</strong><br>
       ${a.desc}
     </p>
-    <a href="${a.url}" target="_blank" class="btn-outline">${a.button}</a>
+    <a href="${a.url}" target="_blank" class="btn-outline">${a.button}</a>${(a.links || []).map(([l, u]) => `
+    <a href="${u}" ${EXT} class="btn-outline">${l}</a>`).join('')}
   </div>`,
 
   resource: r =>
