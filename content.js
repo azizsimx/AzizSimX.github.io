@@ -58,11 +58,11 @@ const SITE = {
       'Free-energy profiles from umbrella sampling and WHAM',
       'Lifetimes of π–π stacking and hydrogen bonds',
       'Published: the functional groups that stop tryptophan self-assembly' ] },
-    { kicker: 'Learning', title: 'Machine Learning &amp; Enhanced Sampling', art: 'ml', points: [
-      'Machine-learning-based molecular potentials (DeePMD)',
-      'Metadynamics, replica exchange and OPES with PLUMED',
-      'Simulation descriptors to screen better inhibitors',
-      'Free browser tools that speed up everyday MD work' ] }
+    { kicker: 'Learning', title: 'Expanding into ML &amp; Enhanced Sampling', art: 'ml', points: [
+      'Now learning: machine-learning molecular potentials (DeePMD)',
+      'Now learning: metadynamics, replica exchange and OPES with PLUMED',
+      'Next goal: simulation descriptors to screen better inhibitors',
+      'Already built: free browser tools for everyday MD work' ] }
   ],
 
   /* ---------- Social links (About sidebar + Contact page) ---------- */
@@ -271,24 +271,30 @@ const SITE = {
   myApps: [
 
     { name: 'DMG Store', tag: 'Mac App · Open Source', icon: 'dmgstore_icon.webp', subtitle: 'A Free App Store for the Mac',
-      desc: 'About 3,900 free apps in one place: press Get and the app is checked and installed in Applications, with updates on one page. It also carries simulation tools such as GROMACS, OpenMM, PyMOL and MDAnalysis. For Apple-silicon Macs with macOS 13 or newer; MIT licence.',
+      desc: 'About 3,900 free Mac apps, checked and installed in one click, with one page for updates. Includes GROMACS, OpenMM, PyMOL and MDAnalysis. Apple-silicon Macs, macOS 13+; MIT licence.',
+      shot: 'thumb_dmgstore.webp',
       url: 'https://github.com/azizsimx/DMG-Store/releases/latest', button: 'Download for Mac',
       links: [['View on GitHub', 'https://github.com/azizsimx/DMG-Store']] },
 
     { name: 'MD Protocol Wizard', subtitle: 'Simulation Set-up for GROMACS &amp; AMBER',
-      desc: 'Commands and input files for every stage, from a raw PDB through topology, solvation, minimisation, NVT/NPT equilibration and production to analysis. Change one setting and every command, .mdp and mdin file rewrites itself; copy the whole pipeline as one bash script.',
+      desc: 'Commands and input files for every stage, from a raw PDB to production and analysis. Change one setting and every command, .mdp and mdin file updates; copy it all as one bash script.',
+      shot: 'shot_mdwizard.webp',
       url: 'MD Protocol Wizard.html', button: 'Open MD Wizard' },
     { name: 'VAMD', subtitle: 'Visual Analysis of Molecular Dynamics',
-      desc: 'A browser-based structure &amp; trajectory viewer: fetch any PDB ID or load PDB, SDF, MOL2 and XYZ files, view as cartoon, surface or ball-and-stick, play multi-model trajectories, measure distances and export PNGs — no install.',
+      desc: 'Fetch a PDB ID or load PDB, SDF, MOL2 or XYZ files; view as cartoon, surface or ball-and-stick, play trajectories, measure distances and export PNGs. No install.',
+      shot: 'shot_vamd.webp',
       url: 'vamd.html', button: 'Open VAMD' },
     { name: 'Scientific Unit Converter', subtitle: 'Unit Conversion for Molecular Dynamics',
       desc: 'Everyday MD quantities with exact SI definitions and CODATA 2018 constants: k<sub>B</sub>T at any temperature, box volumes, molecules or ions for a target concentration, and ΔG° ⇄ K<sub>d</sub>.',
+      shot: 'shot_units.webp',
       url: 'Scientific Unit Converter.html', button: 'Open Unit Converter' },
     { name: 'VIBGYOR Color Studio', subtitle: 'Step 1 · Pick Your Colours',
-      desc: 'A colour library for choosing individual colours. Browse every shade in rainbow order, each graded A / B / C for contrast on white, see it as colour-blind and grayscale readers would, then export your picks to matplotlib, VMD, PyMOL, ChimeraX, CSS or JSON.',
+      desc: 'Every shade in rainbow order, graded A / B / C for contrast on white and previewed as colour-blind readers see it. Export picks to matplotlib, VMD, PyMOL, ChimeraX or CSS.',
+      shot: 'shot_vibgyor.webp',
       url: 'VIBGYOR.html', button: 'Open Color Studio' },
     { name: 'Figure Palette Lab', subtitle: 'Step 2 · Check the Whole Figure',
-      desc: 'A checker for a finished plot. Give each data series a colour, watch a live figure preview, and let the publication check flag any two series that clash for colour-blind readers and fix them. Adds viridis / cividis-style colormaps for energy and contact maps; export SVG or 600-dpi PNG.',
+      desc: 'Give each data series a colour, preview the figure live, and fix any two series that clash for colour-blind readers. Colormaps for energy and contact maps; export SVG or 600-dpi PNG.',
+      shot: 'shot_palette.webp',
       url: 'Palette_Lab.html', button: 'Open Palette Lab' }
   ],
 

@@ -359,7 +359,8 @@ const T = {
   },
 
   app: a => `
-  <div class="glass-card position-card${a.icon ? ' has-icon' : ''}">${a.icon ? `
+  <div class="glass-card position-card${a.icon && !a.shot ? ' has-icon' : ''}${a.shot ? ' has-shot' : ''}">${a.shot ? `
+    <a class="app-shot" href="${a.url}" target="_blank" tabindex="-1" aria-hidden="true"><img src="${a.shot}" alt="" width="640" height="400" loading="lazy" decoding="async"></a>` : ''}${a.icon && !a.shot ? `
     <img class="app-icon" src="${a.icon}" alt="" width="56" height="56" loading="lazy" decoding="async">` : ''}
     <span class="pill">${a.tag || 'Custom Web App'}</span>
     <h3 style="margin-top:1rem;">${a.name}</h3>
